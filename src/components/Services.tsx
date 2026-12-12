@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
+import { mediaUrl } from "@/lib/media";
 
 type Offer = {
   id: string;
@@ -12,7 +13,7 @@ type Offer = {
 };
 
 type FeaturedOffer = Offer & {
-  visual: "hotel" | "school" | "payments";
+  visual: "training" | "computer-support" | "hotel";
 };
 
 const whatsappBase = "https://wa.me/254798303978?text=";
@@ -260,164 +261,45 @@ function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): Featu
 }
 
 const featuredOffers = [
+  selectFeaturedOffer("digital-skills-training", "training"),
+  selectFeaturedOffer("computer-network-repairs", "computer-support"),
   selectFeaturedOffer("hotel-management-systems", "hotel"),
-  selectFeaturedOffer("school-management-systems", "school"),
-  selectFeaturedOffer("payment-money-management", "payments"),
 ];
 
-function FeatureArtwork({ offer }: { offer: FeaturedOffer }) {
-  const labels = {
-    hotel:
-      "Illustrative concept for a proposed hotel management system: bookings, rooms, housekeeping, point-of-sale, inventory, and reporting.",
-    school:
-      "Illustrative concept for a proposed school management system: admissions, student records, attendance, timetables, exams, fees, and parent communications.",
-    payments:
-      "Illustrative concept for a proposed payment and money-management system: invoices, payment links, receipts, reconciliation, expenses, and financial reports.",
+const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
+  training: "Digital-skills training",
+  "computer-support": "Computer & network support",
+  hotel: "Hotel management",
+};
+
+function FeaturedImage({ offer }: { offer: FeaturedOffer }) {
+  const images: Record<FeaturedOffer["visual"], { src: string; alt: string }> = {
+    training: {
+      src: "/images/services/digital-skills-training-featured.jpg",
+      alt: "Illustrative photo of an instructor guiding adult learners during digital-skills training.",
+    },
+    "computer-support": {
+      src: "/images/services/computer-network-support-featured.jpg",
+      alt: "Illustrative photo of a technician setting up a computer network in a small office.",
+    },
+    hotel: {
+      src: "/images/services/hotel-management-featured.jpg",
+      alt: "Illustrative photo of hotel staff reviewing operations at a reception desk.",
+    },
   };
+  const image = images[offer.visual];
 
   return (
-    <div
-      role="img"
-      aria-label={labels[offer.visual]}
-      className="aspect-[4/3] overflow-hidden bg-[#F0EEE8] p-4 sm:p-5"
-    >
-      <div
-        aria-hidden="true"
-        className="flex h-full flex-col border border-black/15 bg-[#FBFAF7] p-4 sm:p-5"
-      >
-        <div className="flex items-center justify-between border-b border-black/10 pb-3">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/60">
-            Illustrative concept
-          </span>
-          <span className="border border-[#D4A017] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-black">
-            Proposed
-          </span>
-        </div>
-
-        {offer.visual === "hotel" && (
-          <>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
-              Hotel operations
-            </p>
-            <div className="mt-3 grid min-h-0 flex-1 grid-cols-[1fr_0.92fr] gap-2">
-              <div className="flex flex-col border border-black/10 bg-[#F2F0E9] p-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
-                  Rooms & bookings
-                </span>
-                <div className="mt-3 grid flex-1 grid-cols-2 gap-1.5">
-                  <span className="border border-black/10 bg-white" />
-                  <span className="border border-black/10 bg-[#E9D9A9]" />
-                  <span className="border border-black/10 bg-white" />
-                  <span className="border border-black/10 bg-white" />
-                </div>
-                <span className="mt-3 text-[10px] leading-snug text-black/60">Housekeeping</span>
-              </div>
-              <div className="flex flex-col justify-between border border-black/10 p-3">
-                <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
-                    Operations
-                  </span>
-                  <p className="mt-3 border-l-2 border-[#D4A017] pl-2 text-[10px] leading-relaxed">
-                    Point of sale
-                  </p>
-                  <p className="mt-2 border-l-2 border-black/15 pl-2 text-[10px] leading-relaxed">
-                    Inventory
-                  </p>
-                  <p className="mt-2 border-l-2 border-black/15 pl-2 text-[10px] leading-relaxed">
-                    Reporting
-                  </p>
-                </div>
-                <span className="mt-3 h-1 w-2/3 bg-[#D4A017]" />
-              </div>
-            </div>
-          </>
-        )}
-
-        {offer.visual === "school" && (
-          <>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
-              School administration
-            </p>
-            <div className="mt-3 grid min-h-0 flex-1 grid-cols-[0.9fr_1.1fr] gap-2">
-              <div className="flex flex-col justify-between border border-black/10 bg-[#F2F0E9] p-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
-                  Student records
-                </span>
-                <div className="space-y-2">
-                  <span className="block h-1 w-full bg-black/15" />
-                  <span className="block h-1 w-4/5 bg-black/10" />
-                  <span className="block h-1 w-3/5 bg-[#D4A017]" />
-                </div>
-                <span className="text-[10px] leading-snug text-black/60">
-                  Admissions · attendance
-                </span>
-              </div>
-              <div className="grid grid-rows-2 gap-2">
-                <div className="border border-black/10 p-3">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
-                    Timetables · exams
-                  </span>
-                  <div className="mt-3 grid grid-cols-3 gap-1">
-                    <span className="h-4 bg-[#E9D9A9]" />
-                    <span className="h-4 bg-black/5" />
-                    <span className="h-4 bg-black/10" />
-                    <span className="h-4 bg-black/5" />
-                    <span className="h-4 bg-[#E9D9A9]" />
-                    <span className="h-4 bg-black/5" />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between border border-black/10 bg-[#F2F0E9] p-3">
-                  <span className="max-w-[70%] text-[10px] font-semibold uppercase tracking-[0.1em]">
-                    Fees & parent communications
-                  </span>
-                  <span className="h-7 w-7 border border-[#D4A017]" />
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {offer.visual === "payments" && (
-          <>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
-              Payment & money management
-            </p>
-            <div className="mt-3 flex min-h-0 flex-1 flex-col justify-between gap-2">
-              <div className="grid grid-cols-3 gap-2">
-                {["Invoices", "Payment links", "Receipts"].map((label, index) => (
-                  <div key={label} className="min-h-14 border border-black/10 bg-[#F2F0E9] p-2">
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.08em]">
-                      {label}
-                    </span>
-                    <span
-                      className={`mt-3 block h-1 ${index === 0 ? "w-full bg-[#D4A017]" : "w-2/3 bg-black/15"}`}
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="mx-auto h-3 w-px bg-[#D4A017]" />
-              <div className="grid grid-cols-2 gap-2">
-                <div className="border border-black/10 p-2.5">
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.08em]">
-                    Reconciliation
-                  </span>
-                  <span className="mt-3 block h-1 w-3/4 bg-black/15" />
-                </div>
-                <div className="border border-black/10 p-2.5">
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.08em]">
-                    Expenses
-                  </span>
-                  <span className="mt-3 block h-1 w-1/2 bg-[#D4A017]" />
-                </div>
-              </div>
-              <div className="border-l-2 border-[#D4A017] bg-[#F2F0E9] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.1em]">
-                Financial reports
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-    </div>
+    <img
+      src={mediaUrl(image.src)}
+      alt={image.alt}
+      width={1200}
+      height={900}
+      loading="lazy"
+      decoding="async"
+      sizes="(min-width: 1280px) 370px, (min-width: 640px) 50vw, 100vw"
+      className="aspect-[4/3] w-full rounded-2xl object-cover"
+    />
   );
 }
 
@@ -464,13 +346,14 @@ function OfferDetails({ offer }: { offer: Offer }) {
 function FeaturedCard({ offer }: { offer: FeaturedOffer }) {
   return (
     <article className="min-w-0">
-      <FeatureArtwork offer={offer} />
+      <FeaturedImage offer={offer} />
       <div className="pt-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
           {offer.status}
         </p>
         <h3 className="mt-3 text-xl font-semibold leading-tight tracking-tight text-black sm:text-2xl">
-          {offer.title}
+          <span className="sr-only">{offer.title}</span>
+          <span aria-hidden="true">{featuredCardTitles[offer.visual]}</span>
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-black/65 sm:text-base">{offer.summary}</p>
         <OfferDetails offer={offer} />
@@ -519,31 +402,19 @@ export function Services() {
       aria-labelledby="services-heading"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <header className="mb-12 grid gap-8 lg:mb-16 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.72fr)] lg:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5F4A12]">
-              Vexnova Labs · Services and systems
-            </p>
-            <h2
-              id="services-heading"
-              className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.04] tracking-tight text-black sm:text-5xl lg:text-[3.25rem]"
-            >
-              Find practical technology for your business
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-black/65 sm:text-lg">
-              Search services, business systems, and training. Featured systems below are proposed,
-              not available products.
-            </p>
-          </div>
+        <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
+          <h2
+            id="services-heading"
+            className="text-4xl font-semibold leading-[1.04] tracking-tight text-black sm:text-5xl lg:text-[3.25rem]"
+          >
+            Find practical technology for your business
+          </h2>
 
-          <div role="search" className="w-full">
-            <label
-              htmlFor="services-search"
-              className="mb-2 block text-sm font-semibold text-black"
-            >
+          <div role="search" className="mx-auto mt-8 w-full max-w-2xl sm:mt-10">
+            <label htmlFor="services-search" className="sr-only">
               Search Vexnova offerings
             </label>
-            <div className="flex min-h-14 items-center gap-3 border-b-2 border-black/70 bg-[#F7F6F2] px-4 transition-colors focus-within:border-[#D4A017]">
+            <div className="flex min-h-14 items-center gap-3 rounded-full border border-black/20 bg-[#F7F6F2] px-5 transition-colors focus-within:border-[#D4A017] focus-within:ring-1 focus-within:ring-[#D4A017]">
               <Search className="h-5 w-5 shrink-0 text-black/55" aria-hidden="true" />
               <input
                 id="services-search"
@@ -559,14 +430,14 @@ export function Services() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear service search"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-black/65 transition-colors hover:text-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-black/65 transition-colors hover:bg-black/5 hover:text-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-black/55">
-              Search the full 13-offer list by name, service, or feature.
+            <p className="mt-3 text-center text-xs leading-relaxed text-black/55">
+              Search all 13 offerings by name, service, or feature.
             </p>
           </div>
         </header>
@@ -603,23 +474,10 @@ export function Services() {
             )}
           </section>
         ) : (
-          <section aria-labelledby="featured-systems-heading">
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-black/15 pb-5">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
-                  Three featured systems
-                </p>
-                <h3
-                  id="featured-systems-heading"
-                  className="mt-2 text-2xl font-semibold tracking-tight text-black sm:text-3xl"
-                >
-                  Designed around everyday operations
-                </h3>
-              </div>
-              <p className="max-w-md text-sm leading-relaxed text-black/60">
-                Each is marked proposed. “Read more” opens its scope and enquiry option.
-              </p>
-            </div>
+          <section aria-labelledby="featured-offerings-heading">
+            <h3 id="featured-offerings-heading" className="sr-only">
+              Featured offerings
+            </h3>
             <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
               {featuredOffers.map((offer) => (
                 <FeaturedCard key={offer.id} offer={offer} />
