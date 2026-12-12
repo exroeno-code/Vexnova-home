@@ -1,202 +1,633 @@
-import { mediaUrl } from '@/lib/media'
-import { Check } from 'lucide-react'
+import { useState } from "react";
+import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 
-type Service = {
-  title: string
-  description: string
-  image: string
-  alt: string
-  items: string[]
+type Offer = {
+  id: string;
+  title: string;
+  summary: string;
+  status: string;
+  details: string[];
+  keywords: string[];
+  action: string;
+};
+
+type FeaturedOffer = Offer & {
+  visual: "hotel" | "school" | "payments";
+};
+
+const whatsappBase = "https://wa.me/254798303978?text=";
+
+const offers: Offer[] = [
+  {
+    id: "digital-skills-training",
+    title: "Online computer classes and digital-skills training",
+    summary: "Online computer classes and guided digital-skills training for individuals or teams.",
+    status: "Expressions of interest",
+    details: [
+      "Applications are open as expressions of interest only.",
+      "Class details, fees, accreditation, and start dates are not confirmed.",
+    ],
+    keywords: ["computer", "classes", "digital skills", "training", "learning", "education"],
+    action: "Ask about class interest",
+  },
+  {
+    id: "trading-education",
+    title: "Trading education",
+    summary: "Ask about possible classes or the trading group.",
+    status: "Concept stage",
+    details: [
+      "This offer is at concept stage.",
+      "Course details and dates are not confirmed.",
+      "Visitors may ask about classes or the trading group; no group invite link was provided.",
+    ],
+    keywords: ["trading", "education", "classes", "group", "markets"],
+    action: "Ask about classes or the group",
+  },
+  {
+    id: "hotel-management-systems",
+    title: "Hotel management systems",
+    summary: "A proposed setup for the systems behind hotel operations.",
+    status: "Proposed",
+    details: [
+      "Proposed setup and support for bookings, rooms, housekeeping, point-of-sale, inventory, and reporting.",
+    ],
+    keywords: [
+      "hotel",
+      "hospitality",
+      "bookings",
+      "rooms",
+      "housekeeping",
+      "point of sale",
+      "inventory",
+      "reporting",
+    ],
+    action: "Ask about a proposed setup",
+  },
+  {
+    id: "school-management-systems",
+    title: "School management systems",
+    summary: "A proposed setup for school administration and communication.",
+    status: "Proposed",
+    details: [
+      "Proposed setup and support for admissions, student records, attendance, timetables, exams, fees, and parent communications.",
+    ],
+    keywords: [
+      "school",
+      "admissions",
+      "students",
+      "records",
+      "attendance",
+      "timetables",
+      "exams",
+      "fees",
+      "parents",
+    ],
+    action: "Ask about a proposed setup",
+  },
+  {
+    id: "payment-money-management",
+    title: "Payment and money-management systems",
+    summary: "A proposed software setup for payments, expenses, and financial reporting.",
+    status: "Proposed",
+    details: [
+      "Proposed software setup for invoices, payment links, receipts, reconciliation, expenses, and financial reports.",
+      "Financial management is included in this offer, not listed as a separate system.",
+    ],
+    keywords: [
+      "payments",
+      "money",
+      "financial",
+      "finance",
+      "invoices",
+      "payment links",
+      "receipts",
+      "reconciliation",
+      "expenses",
+      "reports",
+      "accounting",
+    ],
+    action: "Ask about a proposed setup",
+  },
+  {
+    id: "business-websites",
+    title: "Business websites and online services",
+    summary: "Proposed websites for enquiries, bookings, admissions, appointments, or orders.",
+    status: "Proposed",
+    details: [
+      "Proposed websites can include booking, admissions, enquiry, appointment, or order forms, plus hosting and maintenance.",
+    ],
+    keywords: [
+      "website",
+      "websites",
+      "online",
+      "booking",
+      "admissions",
+      "enquiry",
+      "appointment",
+      "orders",
+      "hosting",
+      "maintenance",
+    ],
+    action: "Ask about a proposed website",
+  },
+  {
+    id: "business-automation",
+    title: "Business automation",
+    summary: "Proposed task flows for routine follow-ups, confirmations, and reporting.",
+    status: "Proposed",
+    details: [
+      "Proposed automation can cover reminders, enquiry follow-ups, booking confirmations, fee notifications, task flows, and recurring reports.",
+    ],
+    keywords: [
+      "automation",
+      "reminders",
+      "follow-ups",
+      "bookings",
+      "confirmations",
+      "fees",
+      "tasks",
+      "reports",
+    ],
+    action: "Ask about a proposed setup",
+  },
+  {
+    id: "software-setup-integration",
+    title: "Business software setup and integration",
+    summary: "Proposed help choosing and configuring suitable business software.",
+    status: "Proposed",
+    details: [
+      "Proposed selection and configuration of suitable hotel, school, accounting, inventory, or customer-management software.",
+      "Systems can be connected where the software supports it.",
+    ],
+    keywords: [
+      "software",
+      "integration",
+      "hotel",
+      "school",
+      "accounting",
+      "inventory",
+      "customer management",
+      "CRM",
+      "setup",
+    ],
+    action: "Ask about a proposed setup",
+  },
+  {
+    id: "it-cloud-cybersecurity",
+    title: "IT, cloud, and basic cybersecurity support",
+    summary: "Proposed support for work email, cloud files, access, backups, and staff guidance.",
+    status: "Proposed",
+    details: [
+      "Proposed support covers work email, cloud files, access controls, backups, updates, and staff security guidance.",
+    ],
+    keywords: [
+      "IT",
+      "cloud",
+      "cybersecurity",
+      "security",
+      "email",
+      "files",
+      "access controls",
+      "backups",
+      "updates",
+    ],
+    action: "Ask about a proposed setup",
+  },
+  {
+    id: "ai-assistant",
+    title: "AI assistant",
+    summary: "An idea-stage AI assistant with a waitlist for updates.",
+    status: "Idea-stage waitlist",
+    details: [
+      "This is not a usable product yet.",
+      "To ask for updates, contact Vexnova through the enquiry link.",
+    ],
+    keywords: ["AI", "assistant", "artificial intelligence", "waitlist", "updates"],
+    action: "Ask about updates",
+  },
+  {
+    id: "online-trading",
+    title: "Online trading",
+    summary: "An idea only, not an available trading or brokerage service.",
+    status: "Idea only",
+    details: ["Online trading is not currently an available trading or brokerage service."],
+    keywords: ["online trading", "brokerage", "investment", "markets"],
+    action: "Ask about the idea",
+  },
+  {
+    id: "computer-network-repairs",
+    title: "Computer setup, network installation, and repairs",
+    summary: "Computer and network support for schools, businesses, and others.",
+    status: "Availability to confirm",
+    details: [
+      "The listed scope is computer setup, network installation, and repairs for schools, businesses, and others.",
+      "Availability for this work was not explicitly confirmed in the service list; please ask before relying on it.",
+    ],
+    keywords: [
+      "computer",
+      "setup",
+      "network",
+      "networking",
+      "installation",
+      "repairs",
+      "hardware",
+      "schools",
+      "businesses",
+    ],
+    action: "Check availability",
+  },
+  {
+    id: "loan-provider-systems",
+    title: "Systems for loan providers",
+    summary: "A potential systems offering for loan providers, initially focused on Kenya.",
+    status: "Status to confirm",
+    details: [
+      "Kenya was named as the initial market.",
+      "Mogo, Watu Credit, and M-KOPA were mentioned as examples only; no client or partner relationship is implied.",
+      "The status and availability of this offering were not explicitly confirmed.",
+    ],
+    keywords: ["loan", "lending", "credit", "providers", "Kenya", "Mogo", "Watu Credit", "M-KOPA"],
+    action: "Ask about this concept",
+  },
+];
+
+function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): FeaturedOffer {
+  const offer = offers.find((candidate) => candidate.id === id);
+  if (!offer) {
+    throw new Error(`Featured offer "${id}" is missing from the catalogue`);
+  }
+  return { ...offer, visual };
 }
 
-const whatsappBase = 'https://wa.me/254798303978?text='
-const placeholderImage = '/placeholder.svg'
-const placeholderItems = ['Requirements discovery', 'Setup and configuration', 'Support and handover']
+const featuredOffers = [
+  selectFeaturedOffer("hotel-management-systems", "hotel"),
+  selectFeaturedOffer("school-management-systems", "school"),
+  selectFeaturedOffer("payment-money-management", "payments"),
+];
 
-const services: Service[] = [
-  {
-    title: 'Computer Setup',
-    description: 'Get a computer ready for work, study, or a growing team. We can configure essential software and make the handover clear.',
-    image: mediaUrl('/images/computer-setup.jpg'),
-    alt: 'A modern computer workstation prepared for business use',
-    items: ['Device setup and updates', 'Essential software configuration', 'User handover and basic guidance'],
-  },
-  {
-    title: 'Network Installation',
-    description: 'Set up dependable internet and local connectivity for your home office or business space.',
-    image: mediaUrl('/images/network-cabling.jpg'),
-    alt: 'Blue network cables connected to a network switch',
-    items: ['Router and Wi-Fi configuration', 'Network cabling and connection checks', 'Coverage and basic security review'],
-  },
-  {
-    title: 'Repairs',
-    description: 'Get practical help diagnosing computer and device issues, with clear next steps before work proceeds.',
-    image: mediaUrl('/images/hardware-repair.jpg'),
-    alt: 'A technician working on computer hardware at a repair bench',
-    items: ['Initial troubleshooting and diagnostics', 'Hardware and software repair options', 'Testing and service handover'],
-  },
-  {
-    title: 'AI Workflow Audit',
-    description: 'Review a business workflow to find realistic opportunities to reduce repetitive work with AI and automation.',
-    image: mediaUrl('/images/workflow-dashboard.jpg'),
-    alt: 'A laptop displaying a workflow dashboard',
-    items: ['Workflow discovery session', 'Opportunities and risks review', 'Prioritised next-step recommendations'],
-  },
-  {
-    title: 'Online computer classes and digital-skills training',
-    description: 'Build practical digital skills through online computer classes and guided training for individuals or teams.',
-    image: mediaUrl('/images/digital-skills-training.jpg'),
-    alt: 'An adult learner following an online computer-skills lesson at a home-office desk',
-    items: placeholderItems,
-  },
-  {
-    title: 'Trading education',
-    description: 'Ask about trading education, classes, and joining the trading group.',
-    image: mediaUrl('/images/trading-education.jpg'),
-    alt: 'An instructor explaining a market chart to a learner during an educational session',
-    items: placeholderItems,
-  },
-  {
-    title: 'Hotel management systems',
-    description: 'Set up and support systems for bookings, rooms, housekeeping, point-of-sale, inventory, and reporting.',
-    image: mediaUrl('/images/hotel-management-systems.jpg'),
-    alt: 'A hotel manager using a hospitality operations dashboard at the front desk',
-    items: placeholderItems,
-  },
-  {
-    title: 'School management systems',
-    description: 'Set up and support systems for admissions, student records, attendance, timetables, exams, fees, and parent communications.',
-    image: mediaUrl('/images/school-management-systems.jpg'),
-    alt: 'Two school staff members reviewing a management system in an office',
-    items: placeholderItems,
-  },
-  {
-    title: 'Payment and money-management systems',
-    description: 'Set up software for invoices, payment links, receipts, reconciliation, expenses, and financial reports.',
-    image: placeholderImage,
-    alt: 'Placeholder image for payment and money-management systems',
-    items: placeholderItems,
-  },
-  {
-    title: 'Financial management systems',
-    description: 'Organise financial workflows and reporting with software shaped around the needs of your organisation.',
-    image: placeholderImage,
-    alt: 'Placeholder image for financial management systems',
-    items: placeholderItems,
-  },
-  {
-    title: 'Business websites and online services',
-    description: 'Create websites with booking, admissions, enquiry, appointment, or order forms, plus hosting and maintenance.',
-    image: placeholderImage,
-    alt: 'Placeholder image for business websites and online services',
-    items: placeholderItems,
-  },
-  {
-    title: 'Business automation',
-    description: 'Improve recurring work with reminders, enquiry follow-ups, booking confirmations, fee notifications, task flows, and reports.',
-    image: placeholderImage,
-    alt: 'Placeholder image for business automation',
-    items: placeholderItems,
-  },
-  {
-    title: 'Business software setup and integration',
-    description: 'Select and configure suitable hotel, school, accounting, inventory, or customer-management software, connecting systems where supported.',
-    image: placeholderImage,
-    alt: 'Placeholder image for business software setup and integration',
-    items: placeholderItems,
-  },
-  {
-    title: 'IT, cloud, and basic cybersecurity support',
-    description: 'Support work email, cloud files, access controls, backups, updates, and staff security guidance.',
-    image: placeholderImage,
-    alt: 'Placeholder image for IT, cloud, and basic cybersecurity support',
-    items: placeholderItems,
-  },
-  {
-    title: 'AI assistant',
-    description: 'Follow the AI assistant idea and ask about future updates and availability.',
-    image: placeholderImage,
-    alt: 'Placeholder image for the AI assistant',
-    items: placeholderItems,
-  },
-  {
-    title: 'Online trading',
-    description: 'Learn more about the online trading idea and future updates.',
-    image: placeholderImage,
-    alt: 'Placeholder image for online trading',
-    items: placeholderItems,
-  },
-  {
-    title: 'Systems for loan providers',
-    description: 'Explore systems for Kenya-based loan providers, including lending workflows, customer records, repayments, and reporting.',
-    image: placeholderImage,
-    alt: 'Placeholder image for systems for loan providers',
-    items: placeholderItems,
-  },
-]
+function FeatureArtwork({ offer }: { offer: FeaturedOffer }) {
+  const labels = {
+    hotel:
+      "Illustrative concept for a proposed hotel management system: bookings, rooms, housekeeping, point-of-sale, inventory, and reporting.",
+    school:
+      "Illustrative concept for a proposed school management system: admissions, student records, attendance, timetables, exams, fees, and parent communications.",
+    payments:
+      "Illustrative concept for a proposed payment and money-management system: invoices, payment links, receipts, reconciliation, expenses, and financial reports.",
+  };
 
-const testimonials = [1, 2, 3]
-
-export function Services() {
   return (
-    <section id="services" className="relative bg-white py-20 text-black sm:py-28" aria-labelledby="services-heading">
-      <div className="container relative mx-auto px-4 sm:px-8 lg:px-12">
-        <header className="mb-12 grid gap-5 sm:mb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">Practical technology support</p>
-            <h2 id="services-heading" className="mt-4 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">Technology that works for your business</h2>
-          </div>
-          <p className="max-w-3xl text-base leading-relaxed text-black/60 sm:text-lg">From reliable computer setups to connected networks and better workflows, get hands-on support shaped around your needs.</p>
-        </header>
-
-        <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 sm:gap-y-8 xl:grid-cols-4">
-          {services.map(({ title, description, image, alt, items }) => (
-            <article key={title} className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-black/10 py-5 sm:flex sm:h-full sm:flex-col sm:overflow-hidden sm:rounded-2xl sm:border sm:bg-white sm:shadow-xs sm:transition sm:duration-300 sm:ease-out sm:hover:-translate-y-1 sm:hover:shadow-lg sm:hover:shadow-black/10">
-              <figure className="h-20 w-full shrink-0 overflow-hidden bg-black/[0.04] sm:h-40 lg:h-44">
-                <img
-                  src={image}
-                  alt={alt}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                  onError={(event) => { event.currentTarget.style.opacity = '0' }}
-                />
-              </figure>
-              <div className="relative z-10 flex min-w-0 flex-1 flex-col bg-white sm:p-5 lg:p-6">
-                <h3 className="text-base font-bold leading-snug sm:text-xl sm:leading-tight lg:text-2xl">{title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-black/65 sm:mt-3 sm:min-h-[4.5rem] sm:text-sm">{description}</p>
-                <ul className="mt-3 space-y-2 text-xs text-black/75 sm:mt-5 sm:space-y-3 sm:text-sm">
-                  {items.map((item) => <li key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" /><span>{item}</span></li>)}
-                </ul>
-                <a
-                  href={`${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${title}.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-9 w-fit items-center justify-center rounded-lg border border-black/50 px-3 py-2 text-center text-xs font-semibold text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black sm:mt-4 sm:min-h-11 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
-                >
-                  Ask about this service
-                </a>
-              </div>
-            </article>
-          ))}
+    <div
+      role="img"
+      aria-label={labels[offer.visual]}
+      className="aspect-[4/3] overflow-hidden bg-[#F0EEE8] p-4 sm:p-5"
+    >
+      <div
+        aria-hidden="true"
+        className="flex h-full flex-col border border-black/15 bg-[#FBFAF7] p-4 sm:p-5"
+      >
+        <div className="flex items-center justify-between border-b border-black/10 pb-3">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/60">
+            Illustrative concept
+          </span>
+          <span className="border border-[#D4A017] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-black">
+            Proposed
+          </span>
         </div>
 
-        <section className="mt-20 sm:mt-28" aria-labelledby="testimonials-heading">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">Customer feedback</p>
-            <h2 id="testimonials-heading" className="text-3xl font-black sm:text-4xl">What customers say</h2>
-            <p className="mt-3 text-sm text-black/60">These are placeholders, not real testimonials. Replace them with approved customer feedback before publication.</p>
+        {offer.visual === "hotel" && (
+          <>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
+              Hotel operations
+            </p>
+            <div className="mt-3 grid min-h-0 flex-1 grid-cols-[1fr_0.92fr] gap-2">
+              <div className="flex flex-col border border-black/10 bg-[#F2F0E9] p-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
+                  Rooms & bookings
+                </span>
+                <div className="mt-3 grid flex-1 grid-cols-2 gap-1.5">
+                  <span className="border border-black/10 bg-white" />
+                  <span className="border border-black/10 bg-[#E9D9A9]" />
+                  <span className="border border-black/10 bg-white" />
+                  <span className="border border-black/10 bg-white" />
+                </div>
+                <span className="mt-3 text-[10px] leading-snug text-black/60">Housekeeping</span>
+              </div>
+              <div className="flex flex-col justify-between border border-black/10 p-3">
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
+                    Operations
+                  </span>
+                  <p className="mt-3 border-l-2 border-[#D4A017] pl-2 text-[10px] leading-relaxed">
+                    Point of sale
+                  </p>
+                  <p className="mt-2 border-l-2 border-black/15 pl-2 text-[10px] leading-relaxed">
+                    Inventory
+                  </p>
+                  <p className="mt-2 border-l-2 border-black/15 pl-2 text-[10px] leading-relaxed">
+                    Reporting
+                  </p>
+                </div>
+                <span className="mt-3 h-1 w-2/3 bg-[#D4A017]" />
+              </div>
+            </div>
+          </>
+        )}
+
+        {offer.visual === "school" && (
+          <>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
+              School administration
+            </p>
+            <div className="mt-3 grid min-h-0 flex-1 grid-cols-[0.9fr_1.1fr] gap-2">
+              <div className="flex flex-col justify-between border border-black/10 bg-[#F2F0E9] p-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
+                  Student records
+                </span>
+                <div className="space-y-2">
+                  <span className="block h-1 w-full bg-black/15" />
+                  <span className="block h-1 w-4/5 bg-black/10" />
+                  <span className="block h-1 w-3/5 bg-[#D4A017]" />
+                </div>
+                <span className="text-[10px] leading-snug text-black/60">
+                  Admissions · attendance
+                </span>
+              </div>
+              <div className="grid grid-rows-2 gap-2">
+                <div className="border border-black/10 p-3">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
+                    Timetables · exams
+                  </span>
+                  <div className="mt-3 grid grid-cols-3 gap-1">
+                    <span className="h-4 bg-[#E9D9A9]" />
+                    <span className="h-4 bg-black/5" />
+                    <span className="h-4 bg-black/10" />
+                    <span className="h-4 bg-black/5" />
+                    <span className="h-4 bg-[#E9D9A9]" />
+                    <span className="h-4 bg-black/5" />
+                  </div>
+                </div>
+                <div className="flex items-center justify-between border border-black/10 bg-[#F2F0E9] p-3">
+                  <span className="max-w-[70%] text-[10px] font-semibold uppercase tracking-[0.1em]">
+                    Fees & parent communications
+                  </span>
+                  <span className="h-7 w-7 border border-[#D4A017]" />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {offer.visual === "payments" && (
+          <>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
+              Payment & money management
+            </p>
+            <div className="mt-3 flex min-h-0 flex-1 flex-col justify-between gap-2">
+              <div className="grid grid-cols-3 gap-2">
+                {["Invoices", "Payment links", "Receipts"].map((label, index) => (
+                  <div key={label} className="min-h-14 border border-black/10 bg-[#F2F0E9] p-2">
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.08em]">
+                      {label}
+                    </span>
+                    <span
+                      className={`mt-3 block h-1 ${index === 0 ? "w-full bg-[#D4A017]" : "w-2/3 bg-black/15"}`}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="mx-auto h-3 w-px bg-[#D4A017]" />
+              <div className="grid grid-cols-2 gap-2">
+                <div className="border border-black/10 p-2.5">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.08em]">
+                    Reconciliation
+                  </span>
+                  <span className="mt-3 block h-1 w-3/4 bg-black/15" />
+                </div>
+                <div className="border border-black/10 p-2.5">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.08em]">
+                    Expenses
+                  </span>
+                  <span className="mt-3 block h-1 w-1/2 bg-[#D4A017]" />
+                </div>
+              </div>
+              <div className="border-l-2 border-[#D4A017] bg-[#F2F0E9] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.1em]">
+                Financial reports
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function OfferDetails({ offer }: { offer: Offer }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const detailsId = `offer-details-${offer.id}`;
+  const enquiryHref = `${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${offer.title}.`)}`;
+
+  return (
+    <div className="mt-4">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={detailsId}
+        onClick={() => setIsOpen((open) => !open)}
+        className="inline-flex min-h-10 items-center gap-2 border-b border-[#D4A017] py-2 text-sm font-semibold text-black transition-colors hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+      >
+        <span>{isOpen ? "Read less" : "Read more"}</span>
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+      <div id={detailsId} hidden={!isOpen} className="pt-4">
+        <ul className="space-y-2 text-sm leading-relaxed text-black/70">
+          {offer.details.map((detail) => (
+            <li key={detail}>{detail}</li>
+          ))}
+        </ul>
+        <a
+          href={enquiryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex min-h-10 items-center gap-2 border-b border-black/30 py-2 text-sm font-semibold text-black transition-colors hover:border-[#D4A017] hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+        >
+          <span>{offer.action}</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function FeaturedCard({ offer }: { offer: FeaturedOffer }) {
+  return (
+    <article className="min-w-0">
+      <FeatureArtwork offer={offer} />
+      <div className="pt-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
+          {offer.status}
+        </p>
+        <h3 className="mt-3 text-xl font-semibold leading-tight tracking-tight text-black sm:text-2xl">
+          {offer.title}
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-black/65 sm:text-base">{offer.summary}</p>
+        <OfferDetails offer={offer} />
+      </div>
+    </article>
+  );
+}
+
+function SearchResult({ offer }: { offer: Offer }) {
+  return (
+    <article className="grid gap-3 border-t border-black/15 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5F4A12]">
+          {offer.status}
+        </p>
+        <h3 className="mt-2 text-lg font-semibold leading-snug text-black sm:text-xl">
+          {offer.title}
+        </h3>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-black/65 sm:text-base">
+          {offer.summary}
+        </p>
+      </div>
+      <div className="sm:min-w-32 sm:text-right">
+        <OfferDetails offer={offer} />
+      </div>
+    </article>
+  );
+}
+
+export function Services() {
+  const [query, setQuery] = useState("");
+  const trimmedQuery = query.trim().toLowerCase();
+  const matchingOffers = trimmedQuery
+    ? offers.filter((offer) =>
+        [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords]
+          .join(" ")
+          .toLowerCase()
+          .includes(trimmedQuery),
+      )
+    : [];
+
+  return (
+    <section
+      id="services"
+      className="scroll-mt-20 bg-white py-20 text-black sm:py-24 lg:py-28"
+      aria-labelledby="services-heading"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <header className="mb-12 grid gap-8 lg:mb-16 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.72fr)] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5F4A12]">
+              Vexnova Labs · Services and systems
+            </p>
+            <h2
+              id="services-heading"
+              className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.04] tracking-tight text-black sm:text-5xl lg:text-[3.25rem]"
+            >
+              Find practical technology for your business
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-black/65 sm:text-lg">
+              Search services, business systems, and training. Featured systems below are proposed,
+              not available products.
+            </p>
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {testimonials.map((number) => (
-              <figure key={number} className="rounded-2xl border border-dashed border-black/15 bg-black/[0.02] p-6 sm:p-7">
-                <p className="text-xs font-bold uppercase tracking-wider text-black/60">Placeholder — replace before publishing</p>
-                <blockquote className="mt-4 text-base leading-relaxed text-black/70">“[TESTIMONIAL — REPLACE WITH REAL CUSTOMER FEEDBACK]”</blockquote>
-                <figcaption className="mt-5 text-sm font-semibold text-black/55">[CLIENT NAME / BUSINESS]</figcaption>
-              </figure>
-            ))}
+
+          <div role="search" className="w-full">
+            <label
+              htmlFor="services-search"
+              className="mb-2 block text-sm font-semibold text-black"
+            >
+              Search Vexnova offerings
+            </label>
+            <div className="flex min-h-14 items-center gap-3 border-b-2 border-black/70 bg-[#F7F6F2] px-4 transition-colors focus-within:border-[#D4A017]">
+              <Search className="h-5 w-5 shrink-0 text-black/55" aria-hidden="true" />
+              <input
+                id="services-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search systems, services or training"
+                autoComplete="off"
+                className="min-w-0 flex-1 bg-transparent py-4 text-base text-black outline-none placeholder:text-black/45"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear service search"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-black/65 transition-colors hover:text-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-black/55">
+              Search the full 13-offer list by name, service, or feature.
+            </p>
           </div>
-        </section>
+        </header>
+
+        {trimmedQuery ? (
+          <section aria-labelledby="service-results-heading">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h3
+                id="service-results-heading"
+                className="text-2xl font-semibold tracking-tight text-black"
+              >
+                Search results
+              </h3>
+              <p className="text-sm text-black/60" role="status" aria-live="polite">
+                {matchingOffers.length} {matchingOffers.length === 1 ? "match" : "matches"} for “
+                {query.trim()}”
+              </p>
+            </div>
+            {matchingOffers.length > 0 ? (
+              <div className="border-b border-black/15">
+                {matchingOffers.map((offer) => (
+                  <SearchResult key={offer.id} offer={offer} />
+                ))}
+              </div>
+            ) : (
+              <div className="border-y border-black/15 py-10">
+                <p className="text-lg font-semibold text-black">
+                  No matching service or system found.
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-black/65">
+                  Try a term such as “school”, “payments”, “computer”, or “training”.
+                </p>
+              </div>
+            )}
+          </section>
+        ) : (
+          <section aria-labelledby="featured-systems-heading">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-black/15 pb-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
+                  Three featured systems
+                </p>
+                <h3
+                  id="featured-systems-heading"
+                  className="mt-2 text-2xl font-semibold tracking-tight text-black sm:text-3xl"
+                >
+                  Designed around everyday operations
+                </h3>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-black/60">
+                Each is marked proposed. “Read more” opens its scope and enquiry option.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
+              {featuredOffers.map((offer) => (
+                <FeaturedCard key={offer.id} offer={offer} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </section>
-  )
+  );
 }
