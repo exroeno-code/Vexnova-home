@@ -68,12 +68,26 @@ export function Footer() {
               >
                 <SiX size={17} aria-hidden="true" />
               </a>
-              <span role="img" aria-label="LinkedIn profile link not configured" title="LinkedIn profile link not configured" className={`${inactiveSocialClass} text-[#0A66C2]`}>
+              <a
+                href="https://www.linkedin.com/in/vexnova-labs-b42b87455/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className={`${inactiveSocialClass} text-[#0A66C2]`}
+              >
                 <FaLinkedinIn size={18} aria-hidden="true" />
-              </span>
-              <span role="img" aria-label="YouTube profile link not configured" title="YouTube profile link not configured" className={`${inactiveSocialClass} text-[#FF0033]`}>
+              </a>
+              <a
+                href="https://www.youtube.com/channel/UC94-DmQUwbBWkqjsHJ2bjCw"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                title="YouTube"
+                className={`${inactiveSocialClass} text-[#FF0033]`}
+              >
                 <SiYoutube size={20} aria-hidden="true" />
-              </span>
+              </a>
             </div>
           </section>
 
