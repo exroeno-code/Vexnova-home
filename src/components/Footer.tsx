@@ -49,7 +49,7 @@ export function Footer() {
                 <SiWhatsapp size={19} aria-hidden="true" />
               </a>
               <a
-                href="https://www.instagram.com/vexnova.labs/"
+                href="https://www.instagram.com/vexnova/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
