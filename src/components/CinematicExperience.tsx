@@ -116,12 +116,23 @@ export function CinematicExperience({ children }: CinematicExperienceProps) {
   return (
     <div ref={sequenceRef} className="relative isolate z-[110]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div ref={mediaFrameRef} className="absolute left-0 top-0 h-screen w-full overflow-hidden">
+        <div
+          ref={mediaFrameRef}
+          className="absolute left-0 top-0 h-screen w-full overflow-hidden bg-[#10191e]"
+        >
+          <img
+            src="/hero-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "100% center" }}
+          />
           <video
             id="hero-background-video"
             ref={videoRef}
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: "100% center" }}
+            style={{ objectPosition: "100% center", backgroundColor: "transparent" }}
             poster="/hero-poster.webp"
             preload="none"
             muted

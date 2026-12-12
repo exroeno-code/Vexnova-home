@@ -252,12 +252,7 @@ export function Hero() {
         )}
 
         {/* Big Studio Title - Lower Left */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 1.5 }}
-          className="absolute bottom-12 left-5 sm:left-8 lg:left-12 z-40 max-w-[calc(100vw-2.5rem)]"
-        >
+        <div className="absolute bottom-12 left-5 right-5 z-40 sm:left-8 sm:right-8 lg:left-12 lg:right-12">
           <div className="max-w-6xl">
             <h1
               aria-label="VEXNOVA LABS Technology for Your Business"
@@ -270,7 +265,7 @@ export function Hero() {
               Practical technology for everyday business needs.
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </LazyMotion>
   );
