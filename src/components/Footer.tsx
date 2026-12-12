@@ -58,9 +58,16 @@ export function Footer() {
               >
                 <SiInstagram size={19} aria-hidden="true" />
               </a>
-              <span role="img" aria-label="X profile link not configured" title="X profile link not configured" className={`${inactiveSocialClass} text-white`}>
+              <a
+                href="https://x.com/vexnovalabs"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                title="X"
+                className={`${inactiveSocialClass} text-white`}
+              >
                 <SiX size={17} aria-hidden="true" />
-              </span>
+              </a>
               <span role="img" aria-label="LinkedIn profile link not configured" title="LinkedIn profile link not configured" className={`${inactiveSocialClass} text-[#0A66C2]`}>
                 <FaLinkedinIn size={18} aria-hidden="true" />
               </span>
