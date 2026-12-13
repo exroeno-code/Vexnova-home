@@ -108,7 +108,13 @@ export function Footer() {
               Available services
             </h3>
             <ul className={linkListClass}>
-              {confirmedServices.map((service) => <li key={service}>{service}</li>)}
+              {confirmedServices.map((service) => (
+                <li key={service}>
+                  <a href="/#services" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    {service}
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
 
@@ -116,11 +122,17 @@ export function Footer() {
             <h3 id="footer-emerging" className={columnHeadingClass}>
               Areas we explore
             </h3>
-            <p className="mb-3 max-w-xs text-sm leading-relaxed text-background/45">
+            <a href="/#exploration-heading" className="mb-3 inline-block max-w-xs text-sm leading-relaxed text-background/45 transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
               Areas we can scope and develop with you.
-            </p>
+            </a>
             <ul className={linkListClass}>
-              {emergingSolutions.map((solution) => <li key={solution}>{solution}</li>)}
+              {emergingSolutions.map((solution) => (
+                <li key={solution}>
+                  <a href="/#exploration-heading" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    {solution}
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
 
@@ -129,9 +141,9 @@ export function Footer() {
               Community
             </h3>
             <ul className={linkListClass}>
-              <li>Creators</li>
-              <li>Developers</li>
-              <li>Businesses</li>
+              <li><a href="/team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Creators</a></li>
+              <li><a href="/team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Developers</a></li>
+              <li><a href="/team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Businesses</a></li>
             </ul>
           </section>
         </div>
