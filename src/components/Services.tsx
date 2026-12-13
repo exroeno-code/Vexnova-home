@@ -200,8 +200,8 @@ const offers: Offer[] = [
     summary: "An idea-stage AI assistant with a waitlist for updates.",
     status: "Idea-stage waitlist",
     details: [
-      "This is not a usable product yet.",
-      "To ask for updates, contact Vexnova through the enquiry link.",
+      "The assistant is in early concept development.",
+      "Contact Vexnova through the enquiry link to ask about updates.",
     ],
     keywords: ["AI", "assistant", "artificial intelligence", "waitlist", "updates"],
     action: "Ask about updates",
@@ -209,9 +209,11 @@ const offers: Offer[] = [
   {
     id: "online-trading",
     title: "Online trading",
-    summary: "An idea only, not an available trading or brokerage service.",
+    summary: "An early-stage concept; enquire about its scope and requirements.",
     status: "Idea only",
-    details: ["Online trading is not currently an available trading or brokerage service."],
+    details: [
+      "Contact us to discuss the concept. Any trading or brokerage offering would require separate confirmation and appropriate authorisation.",
+    ],
     keywords: ["online trading", "brokerage", "investment", "markets"],
     action: "Ask about the idea",
   },
@@ -219,10 +221,10 @@ const offers: Offer[] = [
     id: "computer-network-repairs",
     title: "Computer setup, network installation, and repairs",
     summary: "Computer and network support for schools, businesses, and others.",
-    status: "Enquire to arrange an assessment",
+    status: "Available on request",
     details: [
       "The listed scope is computer setup, network installation, and repairs for schools, businesses, and others.",
-      "Contact us on WhatsApp to arrange an assessment and confirm current availability.",
+      "Contact us on WhatsApp to request an assessment and confirm the scope for your site.",
     ],
     keywords: [
       "computer",
@@ -235,17 +237,17 @@ const offers: Offer[] = [
       "schools",
       "businesses",
     ],
-    action: "Check availability",
+    action: "Request an assessment",
   },
   {
     id: "loan-provider-systems",
     title: "Systems for loan providers",
     summary: "A potential systems offering for loan providers, initially focused on Kenya.",
-    status: "Status to confirm",
+    status: "Enquire about scope and availability",
     details: [
       "Kenya was named as the initial market.",
       "Mogo, Watu Credit, and M-KOPA were mentioned as examples only; no client or partner relationship is implied.",
-      "The status and availability of this offering were not explicitly confirmed.",
+      "Contact us to discuss the scope and whether we can support your requirements.",
     ],
     keywords: ["loan", "lending", "credit", "providers", "Kenya", "Mogo", "Watu Credit", "M-KOPA"],
     action: "Ask about this concept",
