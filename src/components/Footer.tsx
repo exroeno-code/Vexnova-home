@@ -34,7 +34,6 @@ export function Footer() {
               Useful ideas. Real-world progress.
             </p>
             <address className="mt-5 space-y-2 text-sm not-italic leading-relaxed text-background/70">
-              <p><a className="underline-offset-4 hover:underline" href="tel:+254798303978">Phone: +254 798 303 978</a></p>
               <p><a className="font-semibold text-[#25D366] underline-offset-4 hover:underline" href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a></p>
             </address>
             <div className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social profiles">

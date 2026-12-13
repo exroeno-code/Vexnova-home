@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, MessageCircle, MessagesSquare, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MessageCircle, MessagesSquare } from 'lucide-react'
 
 export const whatsappHref =
   'https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service.'
@@ -114,11 +114,11 @@ export function Contact() {
         >
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary">
-              <Phone className="h-5 w-5" aria-hidden="true" />
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm text-muted-foreground">Phone / WhatsApp</p>
-              <a href="tel:+254798303978" className="text-lg font-semibold hover:underline">+254 798 303 978</a>
+              <p className="text-sm text-muted-foreground">Contact</p>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold hover:underline">Message us on WhatsApp</a>
             </div>
           </div>
           <p className="text-sm text-muted-foreground">Based in Kenya · Replies on WhatsApp</p>
