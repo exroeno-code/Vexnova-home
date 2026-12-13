@@ -271,6 +271,12 @@ const productOffers = [
   selectFeaturedOffer("business-websites", "website"),
 ];
 
+// Set these URLs when the corresponding static site builds are added under public/previews/.
+const productPreviewSources: Record<string, string | null> = {
+  "hotel-management-systems": null,
+  "business-websites": null,
+};
+
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
@@ -278,7 +284,28 @@ const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   hotel: "Hotel management systems",
 };
 
-function FeaturedVisual({ offer }: { offer: FeaturedOffer }) {
+function FeaturedVisual({
+  offer,
+  previewSrc,
+}: {
+  offer: FeaturedOffer;
+  previewSrc?: string | undefined;
+}) {
+  if (previewSrc) {
+    return (
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]">
+        <iframe
+          src={previewSrc}
+          title={`${offer.title} live preview`}
+          loading="lazy"
+          sandbox="allow-scripts allow-forms allow-popups"
+          referrerPolicy="no-referrer"
+          className="h-full w-full border-0"
+        />
+      </div>
+    );
+  }
+
   if (offer.visual === "website") {
     return (
       <div
@@ -379,10 +406,16 @@ function OfferDetails({ offer }: { offer: Offer }) {
   );
 }
 
-function FeaturedCard({ offer }: { offer: FeaturedOffer }) {
+function FeaturedCard({
+  offer,
+  previewSrc,
+}: {
+  offer: FeaturedOffer;
+  previewSrc?: string | undefined;
+}) {
   return (
     <article className="min-w-0">
-      <FeaturedVisual offer={offer} />
+      <FeaturedVisual offer={offer} previewSrc={previewSrc} />
       <div className="pt-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
           {offer.status}
@@ -578,7 +611,11 @@ export function Services() {
               </h3>
               <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:gap-x-10">
                 {productOffers.map((offer) => (
-                  <FeaturedCard key={`product-${offer.id}`} offer={offer} />
+                  <FeaturedCard
+                    key={`product-${offer.id}`}
+                    offer={offer}
+                    previewSrc={productPreviewSources[offer.id] ?? undefined}
+                  />
                 ))}
               </div>
               <ProductMediaFeature />
