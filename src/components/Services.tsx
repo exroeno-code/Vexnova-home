@@ -574,7 +574,7 @@ export function Services() {
                 id="products-heading"
                 className="mx-auto mb-12 max-w-3xl text-center text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl"
               >
-                Products and systems for practical work
+                Ready-made products for your everyday business needs
               </h3>
               <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:gap-x-10">
                 {productOffers.map((offer) => (
