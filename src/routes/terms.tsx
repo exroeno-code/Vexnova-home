@@ -1,16 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TermsOfService } from "@/components/pages/LegalPages";
+import { createPageSeoHead } from "@/lib/siteSeo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms of Service — VEXNOVA LABS" },
-      { name: "description", content: "The terms for using VEXNOVA LABS services and this website." },
-      { property: "og:title", content: "Terms of Service — VEXNOVA LABS" },
-      { property: "og:description", content: "The terms for using VEXNOVA LABS services and this website." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    createPageSeoHead({
+      title: "Terms of Service — VEXNOVA LABS",
+      description: "Terms for using the VEXNOVA LABS website and enquiring about its services.",
+      path: "/terms",
+      noIndex: true,
+    }),
   component: TermsOfService,
 });

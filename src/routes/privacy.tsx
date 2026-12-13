@@ -1,16 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PrivacyPolicy } from "@/components/pages/LegalPages";
+import { createPageSeoHead } from "@/lib/siteSeo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy — VEXNOVA LABS" },
-      { name: "description", content: "How VEXNOVA LABS handles your information." },
-      { property: "og:title", content: "Privacy Policy — VEXNOVA LABS" },
-      { property: "og:description", content: "How VEXNOVA LABS handles your information." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    createPageSeoHead({
+      title: "Privacy Policy — VEXNOVA LABS",
+      description: "How VEXNOVA LABS handles information when you use this website.",
+      path: "/privacy",
+      noIndex: true,
+    }),
   component: PrivacyPolicy,
 });

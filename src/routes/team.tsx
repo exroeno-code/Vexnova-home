@@ -1,16 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TeamPage from "@/components/pages/TeamPage";
+import { createPageSeoHead } from "@/lib/siteSeo";
 
 export const Route = createFileRoute("/team")({
-  head: () => ({
-    meta: [
-      { title: "Our Team — VEXNOVA LABS" },
-      { name: "description", content: "Meet the team behind VEXNOVA LABS and how we work." },
-      { property: "og:title", content: "Our Team — VEXNOVA LABS" },
-      { property: "og:description", content: "Meet the team behind VEXNOVA LABS and how we work." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    createPageSeoHead({
+      title: "Our Team — VEXNOVA LABS",
+      description:
+        "Meet the team behind VEXNOVA LABS and learn how we turn real needs into practical technology work.",
+      path: "/team",
+    }),
   component: TeamPage,
 });

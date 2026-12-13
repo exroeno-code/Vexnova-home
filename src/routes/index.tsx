@@ -1,15 +1,64 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/Home";
+import {
+  createPageSeoHead,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SITE_ORIGIN,
+  SITE_LOGO_URL,
+} from "@/lib/siteSeo";
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_ORIGIN}/#organization`,
+  name: "VEXNOVA LABS",
+  url: `${SITE_ORIGIN}/`,
+  description: HOME_DESCRIPTION,
+  logo: {
+    "@type": "ImageObject",
+    url: SITE_LOGO_URL,
+    width: 256,
+    height: 256,
+  },
+  founder: {
+    "@type": "Person",
+    name: "Enosh Yeswa",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kakamega",
+    addressCountry: "KE",
+  },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Kakamega" },
+    { "@type": "Country", name: "Kenya" },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+254798303978",
+    contactType: "business inquiries",
+  },
+  sameAs: [
+    "https://www.instagram.com/vexnovalabs/",
+    "https://x.com/vexnovalabs",
+    "https://www.linkedin.com/in/vexnova-labs-b42b87455/",
+    "https://www.youtube.com/channel/UC94-DmQUwbBWkqjsHJ2bjCw",
+  ],
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "VEXNOVA LABS — Technology for Your Business | IT Services in Kenya" },
-      { name: "description", content: "Practical computer setup, network installation, repairs, and AI workflow audits for businesses in Kenya." },
-      { property: "og:title", content: "VEXNOVA LABS — Technology for Your Business | IT Services in Kenya" },
-      { property: "og:description", content: "Practical computer setup, network installation, repairs, and AI workflow audits for businesses in Kenya." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+    ...createPageSeoHead({
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      path: "/",
+    }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(organizationJsonLd),
+      },
     ],
   }),
   component: Home,

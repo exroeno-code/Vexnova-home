@@ -58,7 +58,8 @@ export function About() {
               Technology for everyday business needs.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              VEXNOVA LABS is a Kenya-based technology company focused on practical ways to solve everyday business and technology problems.
+              Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS focuses on practical
+              technology for everyday business needs.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               We help with computer and network support, business technology, and AI workflow audits. Our direction is to turn useful ideas into tools people can put to work.

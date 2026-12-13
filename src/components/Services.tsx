@@ -23,10 +23,10 @@ const offers: Offer[] = [
     id: "digital-skills-training",
     title: "Online computer classes and digital-skills training",
     summary: "Online computer classes and guided digital-skills training for individuals or teams.",
-    status: "Expressions of interest",
+    status: "Enquire for current details",
     details: [
       "Applications are open as expressions of interest only.",
-      "Class details, fees, accreditation, and start dates are not confirmed.",
+      "Message us on WhatsApp to check the current schedule, fees, and any accreditation details.",
     ],
     keywords: ["computer", "classes", "digital skills", "training", "learning", "education"],
     action: "Ask about class interest",
@@ -219,10 +219,10 @@ const offers: Offer[] = [
     id: "computer-network-repairs",
     title: "Computer setup, network installation, and repairs",
     summary: "Computer and network support for schools, businesses, and others.",
-    status: "Availability to confirm",
+    status: "Enquire to arrange an assessment",
     details: [
       "The listed scope is computer setup, network installation, and repairs for schools, businesses, and others.",
-      "Availability for this work was not explicitly confirmed in the service list; please ask before relying on it.",
+      "Contact us on WhatsApp to arrange an assessment and confirm current availability.",
     ],
     keywords: [
       "computer",
