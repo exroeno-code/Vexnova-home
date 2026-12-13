@@ -13,7 +13,7 @@ type Offer = {
 };
 
 type FeaturedOffer = Offer & {
-  visual: "training" | "computer-support" | "hotel";
+  visual: "training" | "computer-support" | "hotel" | "website";
 };
 
 const whatsappBase = "https://wa.me/254798303978?text=";
@@ -266,14 +266,50 @@ const featuredOffers = [
   selectFeaturedOffer("hotel-management-systems", "hotel"),
 ];
 
+const productOffers = [
+  selectFeaturedOffer("hotel-management-systems", "hotel"),
+  selectFeaturedOffer("business-websites", "website"),
+];
+
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
-  hotel: "Hotel management",
+  website: "Business websites",
+  hotel: "Hotel management systems",
 };
 
-function FeaturedImage({ offer }: { offer: FeaturedOffer }) {
-  const images: Record<FeaturedOffer["visual"], { src: string; alt: string }> = {
+function FeaturedVisual({ offer }: { offer: FeaturedOffer }) {
+  if (offer.visual === "website") {
+    return (
+      <div
+        className="flex aspect-[4/3] w-full flex-col justify-between rounded-2xl bg-[#F7F6F2] p-6 text-black sm:p-8"
+        aria-label="Business websites and online services visual"
+      >
+        <div className="flex items-center justify-between border-b border-black/15 pb-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
+          <span>VEXNOVA WEB</span>
+          <span>01</span>
+        </div>
+        <div>
+          <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            Enquiries.
+            <br />
+            Bookings.
+            <br />
+            Orders.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-black/65">
+            <span className="rounded-full border border-black/15 px-3 py-2">Online service</span>
+            <span className="rounded-full border border-black/15 px-3 py-2">Built to scope</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const images: Record<
+    Exclude<FeaturedOffer["visual"], "website">,
+    { src: string; alt: string }
+  > = {
     training: {
       src: "/images/services/digital-skills-training-featured.jpg",
       alt: "Illustrative photo of an instructor guiding adult learners during digital-skills training.",
@@ -346,7 +382,7 @@ function OfferDetails({ offer }: { offer: Offer }) {
 function FeaturedCard({ offer }: { offer: FeaturedOffer }) {
   return (
     <article className="min-w-0">
-      <FeaturedImage offer={offer} />
+      <FeaturedVisual offer={offer} />
       <div className="pt-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
           {offer.status}
@@ -380,6 +416,53 @@ function SearchResult({ offer }: { offer: Offer }) {
         <OfferDetails offer={offer} />
       </div>
     </article>
+  );
+}
+
+function ProductMediaFeature() {
+  return (
+    <section
+      aria-labelledby="product-media-heading"
+      className="mt-24 border-t border-black/10 pt-20 sm:mt-32 sm:pt-24"
+    >
+      <div className="mx-auto max-w-3xl text-center">
+        <h3
+          id="product-media-heading"
+          className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-5xl"
+        >
+          See practical technology in motion
+        </h3>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-black/65 sm:text-base">
+          Explore the kind of product experience VEXNOVA LABS can shape around a real business need.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl bg-black shadow-sm sm:mt-14">
+        <video
+          className="aspect-video w-full object-cover"
+          controls
+          muted
+          playsInline
+          preload="metadata"
+          poster="/hero-poster.webp"
+          aria-label="VEXNOVA LABS product experience video"
+        >
+          <source src="/hero-high.mp4" type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
+      </div>
+
+      <div className="mt-10 flex justify-center">
+        <button
+          type="button"
+          onClick={() => document.getElementById("services-search")?.focus()}
+          className="inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D4A017] hover:text-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4"
+        >
+          Explore more solutions
+          <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -483,6 +566,23 @@ export function Services() {
                 <FeaturedCard key={offer.id} offer={offer} />
               ))}
             </div>
+            <section
+              aria-labelledby="products-heading"
+              className="mt-24 border-t border-black/10 pt-20 sm:mt-32 sm:pt-24"
+            >
+              <h3
+                id="products-heading"
+                className="mx-auto mb-12 max-w-3xl text-center text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl"
+              >
+                Products and systems for practical work
+              </h3>
+              <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:gap-x-10">
+                {productOffers.map((offer) => (
+                  <FeaturedCard key={`product-${offer.id}`} offer={offer} />
+                ))}
+              </div>
+              <ProductMediaFeature />
+            </section>
           </section>
         )}
       </div>
