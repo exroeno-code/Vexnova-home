@@ -121,14 +121,10 @@ export function Hero() {
 
               {/* Right Side - Video Controls + CTA + Mobile Menu */}
               <div className="flex items-center gap-2 sm:gap-3 relative">
-                {/* Visual-only account icon */}
-                <button
-                  type="button"
-                  aria-label="Account"
-                  className={`p-2 ${navText} transition ${navHover} cursor-default`}
-                >
-                  <UserRound className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
-                </button>
+                {/* Decorative account icon only; no account controls are connected. */}
+                <span className={`p-2 ${navText}`} aria-hidden="true">
+                  <UserRound className="w-5 h-5" strokeWidth={1.8} />
+                </span>
 
                 {/* Mobile Hamburger Menu Button */}
                 <button
