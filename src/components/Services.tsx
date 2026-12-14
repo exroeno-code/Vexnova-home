@@ -275,7 +275,7 @@ const productOffers = [
 
 // Set these URLs when the corresponding static site builds are added under public/previews/.
 const productPreviewSources: Record<string, string | null> = {
-  "hotel-management-systems": null,
+  "hotel-management-systems": "/previews/hotel/index.html",
   "business-websites": "/previews/business/index.html",
 };
 
