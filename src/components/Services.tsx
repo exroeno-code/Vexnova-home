@@ -306,7 +306,7 @@ function PreviewFrame({
     const updateScale = () => {
       const { width, height } = container.getBoundingClientRect();
       if (width > 0 && height > 0) {
-        setScale(Math.min(width / 1440, height / 1080));
+        setScale(Math.min(width / 1440, height / 810));
       }
     };
 
@@ -319,7 +319,7 @@ function PreviewFrame({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]"
+      className={`relative w-full overflow-hidden rounded-2xl bg-[#F7F6F2] ${fitDesktopViewport ? "aspect-video" : "aspect-[4/3]"}`}
     >
       <iframe
         src={src}
@@ -331,7 +331,7 @@ function PreviewFrame({
           fitDesktopViewport
             ? {
                 width: 1440,
-                height: 1080,
+                height: 810,
                 transform: `scale(${scale})`,
                 transformOrigin: "top left",
               }
@@ -463,12 +463,14 @@ function OfferDetails({ offer }: { offer: Offer }) {
 function FeaturedCard({
   offer,
   previewSrc,
+  className,
 }: {
   offer: FeaturedOffer;
   previewSrc?: string | undefined;
+  className?: string;
 }) {
   return (
-    <article className="min-w-0">
+    <article className={`min-w-0 ${className ?? ""}`}>
       <FeaturedVisual offer={offer} previewSrc={previewSrc} />
       <div className="pt-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
@@ -669,6 +671,9 @@ export function Services() {
                     key={`product-${offer.id}`}
                     offer={offer}
                     previewSrc={productPreviewSources[offer.id] ?? undefined}
+                    className={
+                      offer.id === "hotel-management-systems" ? "md:col-span-2" : undefined
+                    }
                   />
                 ))}
               </div>
