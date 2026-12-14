@@ -33,4 +33,4 @@ use the editor.
 - Site sections live in src/components; src/components/Home.tsx composes the single-page home and src/routes/*.tsx only wrap page components. Why: keeps the imported Vexnova layout intact while using file routes.
 - Photos and videos are CDN assets in src/assets/media, looked up with mediaUrl() from src/lib/media.ts by their original filename. Why: keeps big media out of the repo.
 - Contact section (src/components/Contact.tsx) follows a meta.com-style layout using the enquiry-* gradient tokens; keep reduced-motion support and the WhatsApp link. Why: user-chosen design.
-- Account popover uses Lovable Cloud auth (email, Google, Lovable); profiles are owner-only rows in public.profiles. Why: carried over from the source app.
+- Keep the Contact section's WhatsApp enquiry link direct and easy to access.

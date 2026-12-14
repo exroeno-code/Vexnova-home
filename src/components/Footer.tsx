@@ -27,15 +27,12 @@ export function Footer() {
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-[1.25fr_0.8fr_1.15fr_1fr_0.7fr] xl:gap-x-16">
           <section aria-labelledby="footer-brand" className="lg:row-span-2 xl:row-span-1">
-            <h2 id="footer-brand" className="font-bagel text-3xl tracking-wider">
+            <h2 id="footer-brand" className="whitespace-nowrap font-bagel text-[clamp(1.25rem,2vw,1.875rem)] tracking-wider">
               VEXNOVA LABS
             </h2>
             <p className="mt-2 text-sm font-medium tracking-wide text-background/70">
               Useful ideas. Real-world progress.
             </p>
-            <address className="mt-5 space-y-2 text-sm not-italic leading-relaxed text-background/70">
-              <p><a className="font-semibold text-[#25D366] underline-offset-4 hover:underline" href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a></p>
-            </address>
             <div className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social profiles">
               <a
                 href="https://wa.me/254798303978"

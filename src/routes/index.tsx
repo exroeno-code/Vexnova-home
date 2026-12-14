@@ -24,6 +24,7 @@ const organizationJsonLd = {
   founder: {
     "@type": "Person",
     name: "Enosh Yeswa",
+    sameAs: ["https://github.com/enigmacxenosx"],
   },
   address: {
     "@type": "PostalAddress",

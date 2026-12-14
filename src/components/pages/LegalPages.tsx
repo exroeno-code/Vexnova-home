@@ -35,30 +35,29 @@ function PolicySection({ title, children }: { title: string; children: ReactNode
 export function PrivacyPolicy() {
   return (
     <LegalLayout title="Privacy Policy">
-      <p>This draft explains how VEXNOVA LABS may handle information when you visit this website, create an account, or contact the business. It reflects the current site features and must be checked against the services and providers used when the site is published.</p>
+      <p>This draft explains how VEXNOVA LABS may handle information when you visit this website or contact the business. It reflects the current site features and must be checked against the services and providers used when the site is published.</p>
 
       <PolicySection title="Information this site handles">
-        <p><strong>Account information.</strong> If you register or sign in, Lovable Cloud processes your email address, account identifiers, and authentication session information. You can also save an optional display name in a private account profile. The site offers Google and Lovable sign-in. Those providers may process information under their own privacy notices.</p>
         <p><strong>WhatsApp enquiries.</strong> The contact section opens a WhatsApp conversation. Information is sent to VEXNOVA LABS only if you choose to send a message. WhatsApp and its operator process your use of that service under their own terms and privacy notices.</p>
-        <p><strong>Technical information.</strong> Authentication session information may be stored in your browser so the account feature can keep you signed in. The website host and other technical providers may process connection or diagnostic information as part of delivering and securing the site. Confirm the providers and their retention practices before publication: [add hosting and service providers].</p>
+        <p><strong>Technical information.</strong> The website host and other technical providers may process connection or diagnostic information as part of delivering and securing the site. Confirm the providers and their retention practices before publication: [add hosting and service providers].</p>
       </PolicySection>
 
       <PolicySection title="How information is used">
-        <p>Information may be used to operate and secure the website, create and manage accounts, respond to enquiries you send, provide requested services, and meet legal obligations. Confirm any additional uses before publication.</p>
+        <p>Information may be used to operate and secure the website, respond to enquiries you send, provide requested services, and meet legal obligations. Confirm any additional uses before publication.</p>
       </PolicySection>
 
       <PolicySection title="When information is shared">
-        <p>Information may be processed by Lovable Cloud for account, profile, and authentication functions, by Google or Lovable if you choose their sign-in options, and by WhatsApp when you contact the business there. Website hosting and security providers may also process technical information. Add or remove providers to match the live service: [confirm provider list and locations].</p>
+        <p>Information may be processed by WhatsApp when you contact the business there. Website hosting and security providers may also process technical information. Add or remove providers to match the live service: [confirm provider list and locations].</p>
         <p>Information may also be disclosed when required by law or when needed to protect the site, its users, or the business.</p>
       </PolicySection>
 
       <PolicySection title="Retention and security">
-        <p>Information is kept for as long as needed for the purposes described above and for applicable legal or business requirements. Set specific retention periods for account records, enquiries, and backups before publication: [add retention periods].</p>
+        <p>Information is kept for as long as needed for the purposes described above and for applicable legal or business requirements. Set specific retention periods for enquiries and backups before publication: [add retention periods].</p>
         <p>Reasonable safeguards should be used to protect information. No online service can guarantee that data transmission or storage is completely secure.</p>
       </PolicySection>
 
       <PolicySection title="Your choices and requests">
-        <p>You can choose not to create an account or send an enquiry. You can also request access to, correction of, or deletion of personal information, subject to applicable law and any records the business must retain. Contact VEXNOVA LABS through <a className="underline underline-offset-4 hover:text-foreground" href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">WhatsApp</a> or add the official privacy contact here: [add contact email and business address].</p>
+        <p>You can choose not to send an enquiry. You can also request access to, correction of, or deletion of personal information, subject to applicable law and any records the business must retain. Contact VEXNOVA LABS through <a className="underline underline-offset-4 hover:text-foreground" href="https://wa.me/254798303978" target="_blank" rel="noopener noreferrer">WhatsApp</a> or add the official privacy contact here: [add contact email and business address].</p>
       </PolicySection>
 
       <PolicySection title="Children and external services">
@@ -86,13 +85,9 @@ export function TermsOfService() {
         <p>You can contact VEXNOVA LABS through WhatsApp. Sending an enquiry does not by itself create a client relationship or commit either party to a project. Any work should be governed by a separate written agreement or accepted proposal that sets out the scope, fees, timing, responsibilities, and other agreed terms.</p>
       </PolicySection>
 
-      <PolicySection title="Accounts">
-        <p>If you create an account, provide accurate information and keep your sign-in details secure. You are responsible for activity carried out through your account, except where applicable law provides otherwise. Contact the business if you believe your account has been accessed without permission.</p>
-      </PolicySection>
-
       <PolicySection title="Website content and third-party services">
         <p>Unless stated otherwise, the website’s text, design, and branding belong to VEXNOVA LABS or its licensors. You may view and use the site for personal, non-commercial purposes. Ask for permission before copying or redistributing its content.</p>
-        <p>The site may link to or use services operated by others, including WhatsApp and account sign-in providers. Their services are governed by their own terms, and VEXNOVA LABS does not control their systems.</p>
+        <p>The site may link to or use services operated by others, including WhatsApp. Their services are governed by their own terms, and VEXNOVA LABS does not control their systems.</p>
       </PolicySection>
 
       <PolicySection title="Availability and liability">

@@ -13,7 +13,7 @@ type Offer = {
 };
 
 type FeaturedOffer = Offer & {
-  visual: "training" | "computer-support" | "hotel";
+  visual: "training" | "computer-support" | "hotel" | "website";
 };
 
 const whatsappBase = "https://wa.me/254798303978?text=";
@@ -200,8 +200,8 @@ const offers: Offer[] = [
     summary: "An idea-stage AI assistant with a waitlist for updates.",
     status: "Idea-stage waitlist",
     details: [
-      "This is not a usable product yet.",
-      "To ask for updates, contact Vexnova through the enquiry link.",
+      "The assistant is in early concept development.",
+      "Contact Vexnova through the enquiry link to ask about updates.",
     ],
     keywords: ["AI", "assistant", "artificial intelligence", "waitlist", "updates"],
     action: "Ask about updates",
@@ -209,9 +209,11 @@ const offers: Offer[] = [
   {
     id: "online-trading",
     title: "Online trading",
-    summary: "An idea only, not an available trading or brokerage service.",
+    summary: "An early-stage concept; enquire about its scope and requirements.",
     status: "Idea only",
-    details: ["Online trading is not currently an available trading or brokerage service."],
+    details: [
+      "Contact us to discuss the concept. Any trading or brokerage offering would require separate confirmation and appropriate authorisation.",
+    ],
     keywords: ["online trading", "brokerage", "investment", "markets"],
     action: "Ask about the idea",
   },
@@ -219,10 +221,10 @@ const offers: Offer[] = [
     id: "computer-network-repairs",
     title: "Computer setup, network installation, and repairs",
     summary: "Computer and network support for schools, businesses, and others.",
-    status: "Enquire to arrange an assessment",
+    status: "Available on request",
     details: [
       "The listed scope is computer setup, network installation, and repairs for schools, businesses, and others.",
-      "Contact us on WhatsApp to arrange an assessment and confirm current availability.",
+      "Contact us on WhatsApp to request an assessment and confirm the scope for your site.",
     ],
     keywords: [
       "computer",
@@ -235,17 +237,17 @@ const offers: Offer[] = [
       "schools",
       "businesses",
     ],
-    action: "Check availability",
+    action: "Request an assessment",
   },
   {
     id: "loan-provider-systems",
     title: "Systems for loan providers",
     summary: "A potential systems offering for loan providers, initially focused on Kenya.",
-    status: "Status to confirm",
+    status: "Enquire about scope and availability",
     details: [
       "Kenya was named as the initial market.",
       "Mogo, Watu Credit, and M-KOPA were mentioned as examples only; no client or partner relationship is implied.",
-      "The status and availability of this offering were not explicitly confirmed.",
+      "Contact us to discuss the scope and whether we can support your requirements.",
     ],
     keywords: ["loan", "lending", "credit", "providers", "Kenya", "Mogo", "Watu Credit", "M-KOPA"],
     action: "Ask about this concept",
@@ -266,14 +268,77 @@ const featuredOffers = [
   selectFeaturedOffer("hotel-management-systems", "hotel"),
 ];
 
+const productOffers = [
+  selectFeaturedOffer("hotel-management-systems", "hotel"),
+  selectFeaturedOffer("business-websites", "website"),
+];
+
+// Set these URLs when the corresponding static site builds are added under public/previews/.
+const productPreviewSources: Record<string, string | null> = {
+  "hotel-management-systems": null,
+  "business-websites": "/previews/business/index.html",
+};
+
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
-  hotel: "Hotel management",
+  website: "Business websites",
+  hotel: "Hotel management systems",
 };
 
-function FeaturedImage({ offer }: { offer: FeaturedOffer }) {
-  const images: Record<FeaturedOffer["visual"], { src: string; alt: string }> = {
+function FeaturedVisual({
+  offer,
+  previewSrc,
+}: {
+  offer: FeaturedOffer;
+  previewSrc?: string | undefined;
+}) {
+  if (previewSrc) {
+    return (
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]">
+        <iframe
+          src={previewSrc}
+          title={`${offer.title} live preview`}
+          loading="lazy"
+          sandbox="allow-scripts allow-forms allow-popups"
+          referrerPolicy="no-referrer"
+          className="h-full w-full border-0"
+        />
+      </div>
+    );
+  }
+
+  if (offer.visual === "website") {
+    return (
+      <div
+        className="flex aspect-[4/3] w-full flex-col justify-between rounded-2xl bg-[#F7F6F2] p-6 text-black sm:p-8"
+        aria-label="Business websites and online services visual"
+      >
+        <div className="flex items-center justify-between border-b border-black/15 pb-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
+          <span>VEXNOVA WEB</span>
+          <span>01</span>
+        </div>
+        <div>
+          <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            Enquiries.
+            <br />
+            Bookings.
+            <br />
+            Orders.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-black/65">
+            <span className="rounded-full border border-black/15 px-3 py-2">Online service</span>
+            <span className="rounded-full border border-black/15 px-3 py-2">Built to scope</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const images: Record<
+    Exclude<FeaturedOffer["visual"], "website">,
+    { src: string; alt: string }
+  > = {
     training: {
       src: "/images/services/digital-skills-training-featured.jpg",
       alt: "Illustrative photo of an instructor guiding adult learners during digital-skills training.",
@@ -343,10 +408,16 @@ function OfferDetails({ offer }: { offer: Offer }) {
   );
 }
 
-function FeaturedCard({ offer }: { offer: FeaturedOffer }) {
+function FeaturedCard({
+  offer,
+  previewSrc,
+}: {
+  offer: FeaturedOffer;
+  previewSrc?: string | undefined;
+}) {
   return (
     <article className="min-w-0">
-      <FeaturedImage offer={offer} />
+      <FeaturedVisual offer={offer} previewSrc={previewSrc} />
       <div className="pt-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
           {offer.status}
@@ -383,6 +454,53 @@ function SearchResult({ offer }: { offer: Offer }) {
   );
 }
 
+function ProductMediaFeature() {
+  return (
+    <section
+      aria-labelledby="product-media-heading"
+      className="mt-24 border-t border-black/10 pt-20 sm:mt-32 sm:pt-24"
+    >
+      <div className="mx-auto max-w-3xl text-center">
+        <h3
+          id="product-media-heading"
+          className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-5xl"
+        >
+          See practical technology in motion
+        </h3>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-black/65 sm:text-base">
+          Explore the kind of product experience VEXNOVA LABS can shape around a real business need.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl bg-black shadow-sm sm:mt-14">
+        <video
+          className="aspect-video w-full object-cover"
+          controls
+          muted
+          playsInline
+          preload="metadata"
+          poster="/hero-poster.webp"
+          aria-label="VEXNOVA LABS product experience video"
+        >
+          <source src="/hero-high.mp4" type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
+      </div>
+
+      <div className="mt-10 flex justify-center">
+        <button
+          type="button"
+          onClick={() => document.getElementById("services-search")?.focus()}
+          className="inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D4A017] hover:text-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4"
+        >
+          Explore more solutions
+          <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function Services() {
   const [query, setQuery] = useState("");
   const trimmedQuery = query.trim().toLowerCase();
@@ -405,7 +523,7 @@ export function Services() {
         <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
           <h2
             id="services-heading"
-            className="text-4xl font-semibold leading-[1.04] tracking-tight text-black sm:text-5xl lg:text-[3.25rem]"
+            className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
           >
             Find practical technology for your business
           </h2>
@@ -478,11 +596,32 @@ export function Services() {
             <h3 id="featured-offerings-heading" className="sr-only">
               Featured offerings
             </h3>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
               {featuredOffers.map((offer) => (
                 <FeaturedCard key={offer.id} offer={offer} />
               ))}
             </div>
+            <section
+              aria-labelledby="products-heading"
+              className="mt-24 border-t border-black/10 pt-20 sm:mt-32 sm:pt-24"
+            >
+              <h3
+                id="products-heading"
+                className="mx-auto mb-12 max-w-3xl text-center text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl"
+              >
+                Ready-made products for your everyday business needs
+              </h3>
+              <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:gap-x-10">
+                {productOffers.map((offer) => (
+                  <FeaturedCard
+                    key={`product-${offer.id}`}
+                    offer={offer}
+                    previewSrc={productPreviewSources[offer.id] ?? undefined}
+                  />
+                ))}
+              </div>
+              <ProductMediaFeature />
+            </section>
           </section>
         )}
       </div>

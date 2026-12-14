@@ -9,6 +9,14 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Bagel Fat One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bagel-fat-one.woff2") format("woff2");
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -92,9 +100,6 @@
   --radius: 0.75rem;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --google-button-background: oklch(1 0 0);
-  --google-button-foreground: oklch(0.239 0 0);
-  --google-button-border: oklch(0.566 0.005 157.1);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --hero-nav-bg: oklch(1 0 0);
@@ -204,28 +209,6 @@
     border: 1px solid var(--border);
   }
 
-  .account-trigger {
-    display: inline-flex;
-    width: 2.75rem;
-    height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    color: white;
-    cursor: pointer;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
-  }
-
-  .account-trigger:focus-visible {
-    outline: 2px solid var(--enquiry-pink);
-    outline-offset: 3px;
-  }
-
-  .account-trigger:disabled {
-    cursor: wait;
-    opacity: 0.75;
-  }
-  
   .subtle-shadow {
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
   }
@@ -628,9 +611,4 @@ html {
   .video-container video {
     object-position: center center;
   }
-}
-.google-account-button, .google-account-button:hover {
-  background: var(--google-button-background);
-  color: var(--google-button-foreground);
-  border-color: var(--google-button-border);
 }
