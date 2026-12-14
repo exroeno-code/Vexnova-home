@@ -279,6 +279,24 @@ const productPreviewSources: Record<string, string | null> = {
   "business-websites": "/previews/business/index.html",
 };
 
+type DesktopPreviewViewport = {
+  width: number;
+  height: number;
+  aspectClass: string;
+};
+
+const hotelPreviewViewport: DesktopPreviewViewport = {
+  width: 1440,
+  height: 810,
+  aspectClass: "aspect-video",
+};
+
+const businessPreviewViewport: DesktopPreviewViewport = {
+  width: 1440,
+  height: 900,
+  aspectClass: "aspect-[8/5]",
+};
+
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
@@ -289,24 +307,24 @@ const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
 function PreviewFrame({
   src,
   title,
-  fitDesktopViewport = false,
+  desktopViewport,
 }: {
   src: string;
   title: string;
-  fitDesktopViewport?: boolean;
+  desktopViewport?: DesktopPreviewViewport;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.35);
 
   useEffect(() => {
-    if (!fitDesktopViewport) return;
+    if (!desktopViewport) return;
     const container = containerRef.current;
     if (!container) return;
 
     const updateScale = () => {
       const { width, height } = container.getBoundingClientRect();
       if (width > 0 && height > 0) {
-        setScale(Math.min(width / 1440, height / 810));
+        setScale(Math.min(width / desktopViewport.width, height / desktopViewport.height));
       }
     };
 
@@ -314,12 +332,12 @@ function PreviewFrame({
     observer.observe(container);
     updateScale();
     return () => observer.disconnect();
-  }, [fitDesktopViewport]);
+  }, [desktopViewport]);
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-2xl bg-[#F7F6F2] ${fitDesktopViewport ? "aspect-video" : "aspect-[4/3]"}`}
+      className={`relative w-full overflow-hidden rounded-2xl bg-[#F7F6F2] ${desktopViewport?.aspectClass ?? "aspect-[4/3]"}`}
     >
       <iframe
         src={src}
@@ -328,16 +346,16 @@ function PreviewFrame({
         sandbox="allow-scripts allow-forms allow-popups"
         referrerPolicy="no-referrer"
         style={
-          fitDesktopViewport
+          desktopViewport
             ? {
-                width: 1440,
-                height: 810,
+                width: desktopViewport.width,
+                height: desktopViewport.height,
                 transform: `scale(${scale})`,
                 transformOrigin: "top left",
               }
             : undefined
         }
-        className={fitDesktopViewport ? "absolute left-0 top-0 border-0" : "h-full w-full border-0"}
+        className={desktopViewport ? "absolute left-0 top-0 border-0" : "h-full w-full border-0"}
       />
     </div>
   );
@@ -351,11 +369,17 @@ function FeaturedVisual({
   previewSrc?: string | undefined;
 }) {
   if (previewSrc) {
+    const desktopViewport =
+      offer.id === "hotel-management-systems"
+        ? hotelPreviewViewport
+        : offer.id === "business-websites"
+          ? businessPreviewViewport
+          : undefined;
     return (
       <PreviewFrame
         src={previewSrc}
         title={`${offer.title} live preview`}
-        fitDesktopViewport={offer.id === "hotel-management-systems"}
+        desktopViewport={desktopViewport}
       />
     );
   }
