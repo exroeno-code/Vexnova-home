@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 import { mediaUrl } from "@/lib/media";
 
@@ -275,7 +275,7 @@ const productOffers = [
 
 // Set these URLs when the corresponding static site builds are added under public/previews/.
 const productPreviewSources: Record<string, string | null> = {
-  "hotel-management-systems": "/previews/hotel/index.html",
+  "hotel-management-systems": "/previews/hotel/index.html?preview=embed",
   "business-websites": "/previews/business/index.html",
 };
 
@@ -286,6 +286,63 @@ const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   hotel: "Hotel management systems",
 };
 
+function PreviewFrame({
+  src,
+  title,
+  fitDesktopViewport = false,
+}: {
+  src: string;
+  title: string;
+  fitDesktopViewport?: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.35);
+
+  useEffect(() => {
+    if (!fitDesktopViewport) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const updateScale = () => {
+      const { width, height } = container.getBoundingClientRect();
+      if (width > 0 && height > 0) {
+        setScale(Math.min(width / 1440, height / 1080));
+      }
+    };
+
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(container);
+    updateScale();
+    return () => observer.disconnect();
+  }, [fitDesktopViewport]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]"
+    >
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        sandbox="allow-scripts allow-forms allow-popups"
+        referrerPolicy="no-referrer"
+        style={
+          fitDesktopViewport
+            ? {
+                width: 1440,
+                height: 1080,
+                transform: `scale(${scale})`,
+                transformOrigin: "top left",
+              }
+            : undefined
+        }
+        className={fitDesktopViewport ? "absolute left-0 top-0 border-0" : "h-full w-full border-0"}
+      />
+    </div>
+  );
+}
+
 function FeaturedVisual({
   offer,
   previewSrc,
@@ -295,16 +352,11 @@ function FeaturedVisual({
 }) {
   if (previewSrc) {
     return (
-      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]">
-        <iframe
-          src={previewSrc}
-          title={`${offer.title} live preview`}
-          loading="lazy"
-          sandbox="allow-scripts allow-forms allow-popups"
-          referrerPolicy="no-referrer"
-          className="h-full w-full border-0"
-        />
-      </div>
+      <PreviewFrame
+        src={previewSrc}
+        title={`${offer.title} live preview`}
+        fitDesktopViewport={offer.id === "hotel-management-systems"}
+      />
     );
   }
 
