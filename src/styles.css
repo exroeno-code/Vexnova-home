@@ -9,6 +9,14 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Bagel Fat One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bagel-fat-one.woff2") format("woff2");
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
