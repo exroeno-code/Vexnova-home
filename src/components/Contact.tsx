@@ -74,7 +74,7 @@ export function Contact() {
                 Open WhatsApp
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
-              <p className="mt-3 text-xs text-white/70">Opens in a new tab.</p>
+              <p className="mt-3 text-xs text-white/70">Opens in a new tab. No account needed.</p>
             </div>
           </motion.article>
 

@@ -106,25 +106,30 @@ export function Hero() {
                   Team
                 </a>
                 <a
-                  href="#team"
-                  className={`${navText} ${navHover} font-medium gentle-animation hover:scale-105`}
-                >
-                  Join us
-                </a>
-                <a
                   href="#contact"
                   className={`${navText} ${navHover} font-medium gentle-animation hover:scale-105`}
                 >
-                  Work with us
+                  Contact
                 </a>
+                <button
+                  type="button"
+                  aria-label="Join us"
+                  className={`${navText} ${navHover} font-medium gentle-animation hover:scale-105`}
+                >
+                  Join us
+                </button>
               </div>
 
               {/* Right Side - Video Controls + CTA + Mobile Menu */}
               <div className="flex items-center gap-2 sm:gap-3 relative">
-                {/* Decorative account icon only; no account controls are connected. */}
-                <span className={`p-2 ${navText}`} aria-hidden="true">
-                  <UserRound className="w-5 h-5" strokeWidth={1.8} />
-                </span>
+                {/* Visual-only account icon */}
+                <button
+                  type="button"
+                  aria-label="Account"
+                  className={`p-2 ${navText} transition ${navHover} cursor-default`}
+                >
+                  <UserRound className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+                </button>
 
                 {/* Mobile Hamburger Menu Button */}
                 <button
@@ -213,19 +218,19 @@ export function Hero() {
                     Team
                   </a>
                   <a
-                    href="#team"
-                    className="mobile-menu-link px-4 py-3 hover:text-hero-nav-foreground/70 hover:bg-black/5 rounded-lg gentle-animation font-medium text-lg active:bg-black/10"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Join us
-                  </a>
-                  <a
                     href="#contact"
                     className="mobile-menu-link px-4 py-3 hover:text-hero-nav-foreground/70 hover:bg-black/5 rounded-lg gentle-animation font-medium text-lg active:bg-black/10"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Work with us
+                    Contact
                   </a>
+                  <button
+                    type="button"
+                    aria-label="Join us"
+                    className="mobile-menu-link w-full px-4 py-3 text-left text-hero-nav-foreground hover:text-hero-nav-foreground/70 hover:bg-black/5 rounded-lg gentle-animation font-medium text-lg active:bg-black/10 cursor-default"
+                  >
+                    Join us
+                  </button>
                 </div>
 
                 {/* Mobile CTA Button */}
@@ -250,11 +255,11 @@ export function Hero() {
         <div className="absolute bottom-12 left-5 right-5 z-40 sm:left-8 sm:right-8 lg:left-12 lg:right-12">
           <div className="max-w-6xl">
             <h1
-              aria-label="VEXNOVA LABS Technology for Your Business"
+              aria-label="VEXNOVA LABS — Technology for Your Business in Kenya"
               className="font-sans text-[clamp(1.875rem,3.5vw,3rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
             >
-              <span className="block">VEXNOVA LABS</span>{" "}
-              <span className="block">Technology for Your Business</span>
+              <span className="block">VEXNOVA LABS —</span>{" "}
+              <span className="block">Technology for Your Business in Kenya</span>
             </h1>
           </div>
         </div>
