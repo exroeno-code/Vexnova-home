@@ -13,7 +13,7 @@ type Offer = {
 };
 
 type FeaturedOffer = Offer & {
-  visual: "training" | "computer-support" | "hotel" | "website";
+  visual: "training" | "computer-support" | "hotel" | "website" | "automation";
 };
 
 const whatsappBase = "https://wa.me/254798303978?text=";
@@ -111,11 +111,11 @@ const offers: Offer[] = [
   },
   {
     id: "business-websites",
-    title: "Business websites and online services",
-    summary: "Proposed websites for enquiries, bookings, admissions, appointments, or orders.",
+    title: "Business Website Starter Kit",
+    summary: "A practical website foundation for enquiries, bookings, admissions, appointments, or orders.",
     status: "Proposed",
     details: [
-      "Proposed websites can include booking, admissions, enquiry, appointment, or order forms, plus hosting and maintenance.",
+      "Includes a professional website structure with relevant forms, hosting guidance, and maintenance options.",
     ],
     keywords: [
       "website",
@@ -133,11 +133,11 @@ const offers: Offer[] = [
   },
   {
     id: "business-automation",
-    title: "Business automation",
-    summary: "Proposed task flows for routine follow-ups, confirmations, and reporting.",
+    title: "Business Automation Starter Kit",
+    summary: "Practical automation for customer follow-ups, reminders, confirmations, and routine reports.",
     status: "Proposed",
     details: [
-      "Proposed automation can cover reminders, enquiry follow-ups, booking confirmations, fee notifications, task flows, and recurring reports.",
+      "Can be configured around enquiry follow-ups, booking confirmations, reminders, task flows, and recurring reports.",
     ],
     keywords: [
       "automation",
@@ -269,8 +269,8 @@ const featuredOffers = [
 ];
 
 const productOffers = [
-  selectFeaturedOffer("hotel-management-systems", "hotel"),
   selectFeaturedOffer("business-websites", "website"),
+  selectFeaturedOffer("business-automation", "automation"),
 ];
 
 // Set these URLs when the corresponding static site builds are added under public/previews/.
@@ -282,7 +282,8 @@ const productPreviewSources: Record<string, string | null> = {
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
-  website: "Business websites",
+  website: "Business Website Starter Kit",
+  automation: "Business Automation Starter Kit",
   hotel: "Hotel management systems",
 };
 
@@ -335,8 +336,35 @@ function FeaturedVisual({
     );
   }
 
+  if (offer.visual === "automation") {
+    return (
+      <div
+        className="flex aspect-[4/3] w-full flex-col justify-between rounded-2xl bg-[#171717] p-6 text-white sm:p-8"
+        aria-label="Business automation workflow visual"
+      >
+        <div className="flex items-center justify-between border-b border-white/20 pb-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/65">
+          <span>VEXNOVA FLOW</span>
+          <span>02</span>
+        </div>
+        <div>
+          <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            Enquire.
+            <br />
+            Confirm.
+            <br />
+            Follow up.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-white/75">
+            <span className="rounded-full border border-white/20 px-3 py-2">Automated workflow</span>
+            <span className="rounded-full border border-white/20 px-3 py-2">Built to scope</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const images: Record<
-    Exclude<FeaturedOffer["visual"], "website">,
+    Exclude<FeaturedOffer["visual"], "website" | "automation">,
     { src: string; alt: string }
   > = {
     training: {
