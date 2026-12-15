@@ -490,7 +490,7 @@ function ProductMediaFeature() {
       <div className="mt-10 flex justify-center">
         <button
           type="button"
-          onClick={() => document.getElementById("services-search")?.focus()}
+          onClick={() => document.getElementById("solutions-search")?.focus()}
           className="inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D4A017] hover:text-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4"
         >
           Explore more solutions
@@ -515,27 +515,27 @@ export function Services() {
 
   return (
     <section
-      id="services"
+      id="solutions"
       className="scroll-mt-20 bg-white py-20 text-black sm:py-24 lg:py-28"
-      aria-labelledby="services-heading"
+      aria-labelledby="solutions-heading"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
           <h2
-            id="services-heading"
+            id="solutions-heading"
             className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
           >
             Build smarter systems with AI, automation, and technology for business growth.
           </h2>
 
           <div role="search" className="mx-auto mt-8 w-full max-w-2xl sm:mt-10">
-            <label htmlFor="services-search" className="sr-only">
+            <label htmlFor="solutions-search" className="sr-only">
               Search Vexnova offerings
             </label>
             <div className="flex min-h-14 items-center gap-3 rounded-full border border-black/20 bg-[#F7F6F2] px-5 transition-colors focus-within:border-[#D4A017] focus-within:ring-1 focus-within:ring-[#D4A017]">
               <Search className="h-5 w-5 shrink-0 text-black/55" aria-hidden="true" />
               <input
-                id="services-search"
+                id="solutions-search"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}

@@ -88,7 +88,7 @@ export function Hero() {
                   Home
                 </a>
                 <a
-                  href="#services"
+                  href="#solutions"
                   className={`${navText} ${navHover} font-medium gentle-animation hover:scale-105`}
                 >
                   Solutions
@@ -100,7 +100,7 @@ export function Hero() {
                   About
                 </a>
                 <a
-                  href="/team"
+                  href="#team"
                   className={`${navText} ${navHover} font-medium gentle-animation hover:scale-105`}
                 >
                   Team
@@ -196,7 +196,7 @@ export function Hero() {
                     Home
                   </a>
                   <a
-                    href="#services"
+                    href="#solutions"
                     className="mobile-menu-link px-4 py-3 hover:text-hero-nav-foreground/70 hover:bg-black/5 rounded-lg gentle-animation font-medium text-lg active:bg-black/10"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -210,7 +210,7 @@ export function Hero() {
                     About
                   </a>
                   <a
-                    href="/team"
+                    href="#team"
                     className="mobile-menu-link px-4 py-3 hover:text-hero-nav-foreground/70 hover:bg-black/5 rounded-lg gentle-animation font-medium text-lg active:bg-black/10"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -237,7 +237,7 @@ export function Hero() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => {
-                    const contactSection = document.getElementById("services");
+                    const contactSection = document.getElementById("solutions");
                     contactSection?.scrollIntoView({ behavior: "smooth" });
                     setIsMobileMenuOpen(false);
                   }}
