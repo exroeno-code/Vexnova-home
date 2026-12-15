@@ -276,7 +276,7 @@ const productOffers = [
 // Set these URLs when the corresponding static site builds are added under public/previews/.
 const productPreviewSources: Record<string, string | null> = {
   "hotel-management-systems": null,
-  "business-websites": null,
+  "business-websites": "/previews/business/index.html",
 };
 
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
@@ -523,7 +523,7 @@ export function Services() {
         <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
           <h2
             id="services-heading"
-            className="text-4xl font-semibold leading-[1.04] tracking-tight text-black sm:text-5xl lg:text-[3.25rem]"
+            className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
           >
             Find practical technology for your business
           </h2>
@@ -596,7 +596,7 @@ export function Services() {
             <h3 id="featured-offerings-heading" className="sr-only">
               Featured offerings
             </h3>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
               {featuredOffers.map((offer) => (
                 <FeaturedCard key={offer.id} offer={offer} />
               ))}
