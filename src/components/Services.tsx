@@ -111,7 +111,7 @@ const offers: Offer[] = [
   },
   {
     id: "business-websites",
-    title: "Blendy Smoothie Ordering Website",
+    title: "Restaurant & Café Websites",
     summary: "A vibrant online smoothie experience for showcasing blends, sharing a menu, and capturing customer orders.",
     status: "Proposed",
     details: [
@@ -284,7 +284,7 @@ const productPreviewSources: Record<string, string | null> = {
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
-  website: "Blendy Smoothie Ordering Website",
+  website: "Restaurant & Café Websites",
   automation: "Business Automation Starter Kit",
   hotel: "Hotel management systems",
 };
