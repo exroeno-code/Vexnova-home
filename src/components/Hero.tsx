@@ -121,14 +121,14 @@ export function Hero() {
 
               {/* Right Side - Video Controls + CTA + Mobile Menu */}
               <div className="flex items-center gap-2 sm:gap-3 relative">
-                {/* Visual-only account icon */}
-                <button
-                  type="button"
+                <a
+                  href="/account"
                   aria-label="Account"
-                  className={`p-2 ${navText} transition ${navHover} cursor-default`}
+                  title="Account"
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full ${navText} transition ${navHover} focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent`}
                 >
                   <UserRound className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
-                </button>
+                </a>
 
                 {/* Mobile Hamburger Menu Button */}
                 <button

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Menu, UserRound, X } from "lucide-react";
 import { Footer } from "../Footer";
 import { teamRoles } from "../teamRoles";
 import teamMember1 from "../../assets/team-member-1.png";
@@ -45,6 +45,15 @@ export default function TeamPage() {
               </a>
             ))}
           </nav>
+
+          <a
+            href="/account"
+            aria-label="Account"
+            title="Account"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#171411]/15 text-[#171411] transition hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+          >
+            <UserRound size={20} strokeWidth={1.8} aria-hidden="true" />
+          </a>
 
           <button
             type="button"
