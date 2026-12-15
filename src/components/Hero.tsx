@@ -254,11 +254,11 @@ export function Hero() {
         <div className="absolute bottom-12 left-5 right-5 z-40 sm:left-8 sm:right-8 lg:left-12 lg:right-12">
           <div className="max-w-6xl">
             <h1
-              aria-label="VEXNOVA LABS Technology for Your Business"
+              aria-label="VEXNOVA LABS Next-generation AI and business technology for Kenya and beyond"
               className="font-sans text-[clamp(1.875rem,3.5vw,3rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
             >
               <span className="block">VEXNOVA LABS</span>{" "}
-              <span className="block">Technology for Your Business</span>
+              <span className="block">Next-generation AI and business technology for Kenya and beyond.</span>
             </h1>
           </div>
         </div>
