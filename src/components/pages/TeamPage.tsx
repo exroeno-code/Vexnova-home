@@ -9,7 +9,7 @@ import teamMember4 from "../../assets/team-member-4.png";
 
 const navigationLinks = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
+  { label: "Solutions", href: "/#services" },
   { label: "About", href: "/#about" },
   { label: "Team", href: "/team" },
   { label: "Join us", href: "/#team" },

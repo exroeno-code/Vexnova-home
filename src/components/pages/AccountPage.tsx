@@ -228,7 +228,7 @@ export default function AccountPage() {
           </div>
 
           <p className="mt-7 text-center text-sm leading-relaxed text-[#746c63]">
-            You can explore our services or contact Vexnova without an account.{" "}
+            You can explore our solutions or contact Vexnova without an account.{" "}
             <a
               href="/#services"
               className="font-semibold text-[#191713] underline decoration-[#c69247]/70 underline-offset-4 hover:text-[#76582f]"

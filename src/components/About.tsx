@@ -126,7 +126,7 @@ export function About() {
               </h3>
             </div>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8">
-              Some services are available on request; these areas show what we’re exploring next.
+              Some solutions are available on request; these areas show what we’re exploring next.
             </p>
           </div>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">

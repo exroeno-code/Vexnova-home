@@ -94,7 +94,7 @@ export function Footer() {
             <ul className={linkListClass}>
               <li><a href="/#hero" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Home</a></li>
               <li><a href="/#about" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">About</a></li>
-              <li><a href="/#services" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Services</a></li>
+              <li><a href="/#services" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Solutions</a></li>
               <li><a href="/team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Team</a></li>
               <li><a href="/#contact" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Contact</a></li>
             </ul>
@@ -102,7 +102,7 @@ export function Footer() {
 
           <section aria-labelledby="footer-confirmed">
             <h3 id="footer-confirmed" className={columnHeadingClass}>
-              Available services
+              Available solutions
             </h3>
             <ul className={linkListClass}>
               {confirmedServices.map((service) => (

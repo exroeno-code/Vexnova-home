@@ -539,7 +539,7 @@ export function Services() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search systems, services or training"
+                placeholder="Search systems, solutions or training"
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent py-4 text-base text-black outline-none placeholder:text-black/45"
               />
@@ -555,7 +555,7 @@ export function Services() {
               )}
             </div>
             <p className="mt-3 text-center text-xs leading-relaxed text-black/55">
-              Search all 13 offerings by name, service, or feature.
+              Search all 13 offerings by name, solution, or feature.
             </p>
           </div>
         </header>

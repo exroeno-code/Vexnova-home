@@ -91,7 +91,7 @@ export function Hero() {
                   href="#services"
                   className={`${navText} ${navHover} font-medium gentle-animation hover:scale-105`}
                 >
-                  Services
+                  Solutions
                 </a>
                 <a
                   href="#about"
@@ -200,7 +200,7 @@ export function Hero() {
                     className="mobile-menu-link px-4 py-3 hover:text-hero-nav-foreground/70 hover:bg-black/5 rounded-lg gentle-animation font-medium text-lg active:bg-black/10"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Services
+                    Solutions
                   </a>
                   <a
                     href="#about"
@@ -243,7 +243,7 @@ export function Hero() {
                   }}
                   className="bg-hero-accent text-white font-semibold px-6 py-3 rounded-full hover:brightness-95 active:brightness-90 gentle-animation mt-8 cursor-pointer"
                 >
-                  Explore Services
+                  Explore Solutions
                 </motion.button>
               </div>
             </div>
