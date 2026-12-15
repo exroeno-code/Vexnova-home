@@ -277,6 +277,7 @@ const productOffers = [
 const productPreviewSources: Record<string, string | null> = {
   "hotel-management-systems": null,
   "business-websites": "/previews/business/index.html",
+  "business-automation": "/previews/blendy/index.html",
 };
 
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
