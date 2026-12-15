@@ -111,25 +111,26 @@ const offers: Offer[] = [
   },
   {
     id: "business-websites",
-    title: "Business Website Starter Kit",
-    summary: "A practical website foundation for enquiries, bookings, admissions, appointments, or orders.",
+    title: "Blendy Smoothie Ordering Website",
+    summary: "A vibrant online smoothie experience for showcasing blends, sharing a menu, and capturing customer orders.",
     status: "Proposed",
     details: [
-      "Includes a professional website structure with relevant forms, hosting guidance, and maintenance options.",
+      "The Blendy preview demonstrates a product-focused website with smoothie discovery, menu browsing, and an order journey.",
+      "VEXNOVA can adapt this type of experience for cafés, restaurants, food brands, and other customer-facing businesses.",
     ],
     keywords: [
       "website",
       "websites",
-      "online",
-      "booking",
-      "admissions",
-      "enquiry",
-      "appointment",
+      "Blendy",
+      "smoothie",
+      "food",
+      "menu",
+      "online ordering",
       "orders",
-      "hosting",
-      "maintenance",
+      "cafe",
+      "restaurant",
     ],
-    action: "Ask about a proposed website",
+    action: "Ask about a similar website",
   },
   {
     id: "business-automation",
@@ -276,14 +277,14 @@ const productOffers = [
 // Set these URLs when the corresponding static site builds are added under public/previews/.
 const productPreviewSources: Record<string, string | null> = {
   "hotel-management-systems": null,
-  "business-websites": "/previews/business/index.html",
-  "business-automation": "/previews/blendy/index.html",
+  "business-websites": "/previews/blendy/index.html",
+  "business-automation": null,
 };
 
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
-  website: "Business Website Starter Kit",
+  website: "Blendy Smoothie Ordering Website",
   automation: "Business Automation Starter Kit",
   hotel: "Hotel management systems",
 };
