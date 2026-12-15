@@ -21,7 +21,7 @@ export function ImmersiveStory() {
     <section
       id="immersive-story"
       className="relative z-10 isolate min-h-[300svh] bg-transparent text-white"
-      aria-label="Mission, vision, and technologies"
+      aria-label="AI and business technology overview"
     >
       <div
         className="pointer-events-none sticky top-0 z-0 h-screen overflow-hidden bg-transparent"
