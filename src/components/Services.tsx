@@ -525,7 +525,7 @@ export function Services() {
             id="services-heading"
             className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
           >
-            Find practical technology for your business
+            Build smarter systems with AI, automation, and technology for business growth.
           </h2>
 
           <div role="search" className="mx-auto mt-8 w-full max-w-2xl sm:mt-10">
