@@ -22,14 +22,14 @@ function render(room,announce=true){current=room;const d=rooms[room];$('#cameraT
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>render(t.dataset.room));
 brightness.oninput=()=>{const v=brightness.value;brightness.style.setProperty('--fill',v+'%');$('#brightnessValue').textContent=v+'%';dim.style.opacity=String((100-v)/100*.28);$('#lightState').textContent=v<10?'· Off':'· On'};
 $('#power').onclick=()=>{on=!on;$('#power').style.filter=on?'none':'grayscale(1)';notify(on?'HAVEN controls on':'HAVEN controls off')};
-$('#sceneBtn').onclick=()=>{brightness.value=86;brightness.oninput();render('Living room',false);
+$('#sceneBtn').onclick=()=>{brightness.value=86;brightness.oninput();render('Living room',false);notify('Morning scene · lights 86%, 22°, music on')};
+$('#play').onclick=e=>{e.currentTarget.textContent=e.currentTarget.textContent==='Ⅱ'?'▶':'Ⅱ';notify(e.currentTarget.textContent==='Ⅱ'?'Music playing':'Music paused')};
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString([], {hour12:false})},1000);
+$('#stage').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.documentElement.style.setProperty('--mx',x.toFixed(3));document.documentElement.style.setProperty('--my',y.toFixed(3));document.documentElement.style.setProperty('--ry',(x*3).toFixed(2)+'deg');document.documentElement.style.setProperty('--rx',(-y*2).toFixed(2)+'deg')});
+brightness.oninput();render('Living room',false);
 let autoIndex=0,autoPhase=0;
 const autoRooms=Object.keys(rooms);
 setInterval(()=>{autoIndex=(autoIndex+1)%autoRooms.length;render(autoRooms[autoIndex],false)},4200);
 function autoMove(){autoPhase+=0.018;const y=Math.sin(autoPhase)*0.42;document.documentElement.style.setProperty('--my',y.toFixed(3));document.documentElement.style.setProperty('--rx',(-y*2).toFixed(2)+'deg');requestAnimationFrame(autoMove)}
-autoMove();notify('Morning scene · lights 86%, 22°, music on')};
-$('#play').onclick=e=>{e.currentTarget.textContent=e.currentTarget.textContent==='Ⅱ'?'▶':'Ⅱ';notify(e.currentTarget.textContent==='Ⅱ'?'Music playing':'Music paused')};
-setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString([], {hour12:false})},1000);
-$('#stage').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.documentElement.style.setProperty('--mx',x.toFixed(3));document.documentElement.style.setProperty('--my',y.toFixed(3));document.documentElement.style.setProperty('--ry',(x*3).toFixed(2)+'deg');document.documentElement.style.setProperty('--rx',(-y*2).toFixed(2)+'deg')});
-brightness.oninput();render('Living room');
+autoMove();
 </script></body></html>
