@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Pause, Play, Search, X } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import { mediaUrl } from "@/lib/media";
 
 type Offer = {
@@ -489,6 +490,48 @@ function SearchResult({ offer }: { offer: Offer }) {
 }
 
 function ProductMediaFeature() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const userPaused = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reducedMotion !== false) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          if (!userPaused.current) {
+            void video.play().catch(() => setIsPlaying(false));
+          }
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, [reducedMotion]);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      userPaused.current = false;
+      void video.play().catch(() => setIsPlaying(false));
+    } else {
+      userPaused.current = true;
+      video.pause();
+    }
+  };
+
   return (
     <section
       aria-labelledby="product-media-heading"
@@ -506,19 +549,35 @@ function ProductMediaFeature() {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl bg-black shadow-sm sm:mt-14">
+      <div className="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl bg-black shadow-sm sm:mt-14">
         <video
+          ref={videoRef}
           className="aspect-video w-full object-cover"
-          controls
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           poster="/practical-technology-in-motion-poster.webp"
           aria-label="VEXNOVA LABS product experience video"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
         >
           <source src="/practical-technology-in-motion.mp4" type="video/mp4" />
           Your browser does not support the video element.
         </video>
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-label={isPlaying ? "Pause video" : "Play video"}
+          title={isPlaying ? "Pause video" : "Play video"}
+          className="absolute bottom-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black/75 text-white shadow-lg transition-colors hover:bg-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        >
+          {isPlaying ? (
+            <Pause className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Play className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       <div className="mt-10 flex justify-center">
