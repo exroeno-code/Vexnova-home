@@ -137,7 +137,7 @@ const offers: Offer[] = [
     id: "business-automation",
     title: "HAVEN Smart Home Automation",
     summary:
-      "An interactive smart-home dashboard concept for connected rooms, climate, lighting, security, and everyday routines."
+      "An interactive smart-home dashboard concept for connected rooms, climate, lighting, security, and everyday routines.",
     status: "Proposed",
     details: [
       "The HAVEN preview demonstrates live camera feeds, room controls, thermostat settings, lighting brightness, scenes, and music controls.",
