@@ -112,7 +112,8 @@ const offers: Offer[] = [
   {
     id: "business-websites",
     title: "Restaurant & Café Websites",
-    summary: "A vibrant online smoothie experience for showcasing blends, sharing a menu, and capturing customer orders.",
+    summary:
+      "A vibrant online smoothie experience for showcasing blends, sharing a menu, and capturing customer orders.",
     status: "Proposed",
     details: [
       "The Blendy preview demonstrates a product-focused website with smoothie discovery, menu browsing, and an order journey.",
@@ -135,7 +136,8 @@ const offers: Offer[] = [
   {
     id: "business-automation",
     title: "Business Automation Starter Kit",
-    summary: "Practical automation for customer follow-ups, reminders, confirmations, and routine reports.",
+    summary:
+      "Practical automation for customer follow-ups, reminders, confirmations, and routine reports.",
     status: "Proposed",
     details: [
       "Can be configured around enquiry follow-ups, booking confirmations, reminders, task flows, and recurring reports.",
@@ -357,7 +359,9 @@ function FeaturedVisual({
             Follow up.
           </p>
           <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-white/75">
-            <span className="rounded-full border border-white/20 px-3 py-2">Automated workflow</span>
+            <span className="rounded-full border border-white/20 px-3 py-2">
+              Automated workflow
+            </span>
             <span className="rounded-full border border-white/20 px-3 py-2">Built to scope</span>
           </div>
         </div>
@@ -509,10 +513,10 @@ function ProductMediaFeature() {
           muted
           playsInline
           preload="metadata"
-          poster="/hero-poster.webp"
+          poster="/practical-technology-in-motion-poster.webp"
           aria-label="VEXNOVA LABS product experience video"
         >
-          <source src="/hero-high.mp4" type="video/mp4" />
+          <source src="/practical-technology-in-motion.mp4" type="video/mp4" />
           Your browser does not support the video element.
         </video>
       </div>
