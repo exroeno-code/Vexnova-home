@@ -302,7 +302,7 @@ function FeaturedVisual({
 }) {
   if (previewSrc) {
     return (
-      <div className="relative w-full overflow-hidden rounded-2xl bg-[#F7F6F2]">
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]">
         <iframe
           src={previewSrc}
           title={`${offer.title} live preview`}
@@ -310,16 +310,8 @@ function FeaturedVisual({
           allow="autoplay; fullscreen; picture-in-picture"
           sandbox="allow-scripts allow-forms allow-popups allow-same-origin"
           referrerPolicy="no-referrer"
-          className="block aspect-[16/10] min-h-[360px] w-full border-0 sm:min-h-[420px]"
+          className="block h-full w-full border-0"
         />
-        <a
-          href={previewSrc}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute bottom-3 right-3 rounded-full border border-white/30 bg-black/65 px-3 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black/85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
-        >
-          Open live preview ↗
-        </a>
       </div>
     );
   }
