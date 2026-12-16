@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissionVisionRoute = MissionVisionRouteImport.update({
+  id: '/mission-vision',
+  path: '/mission-vision',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -44,6 +50,7 @@ const TermsRoute = TermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/account' | '/privacy' | '/team' | '/terms'
+  fullPaths:
+    '/' | '/account' | '/mission-vision' | '/privacy' | '/team' | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/account' | '/privacy' | '/team' | '/terms'
-  id: '__root__' | '/' | '/account' | '/privacy' | '/team' | '/terms'
+  to: '/' | '/account' | '/mission-vision' | '/privacy' | '/team' | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/mission-vision'
+    | '/privacy'
+    | '/team'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  MissionVisionRoute: typeof MissionVisionRoute
   PrivacyRoute: typeof PrivacyRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
@@ -93,6 +111,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mission-vision': {
+      id: '/mission-vision'
+      path: '/mission-vision'
+      fullPath: '/mission-vision'
+      preLoaderRoute: typeof MissionVisionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -122,6 +147,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  MissionVisionRoute: MissionVisionRoute,
   PrivacyRoute: PrivacyRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,

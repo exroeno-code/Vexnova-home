@@ -4,7 +4,6 @@ import { ImmersiveStory } from "./ImmersiveStory";
 import { Services } from "./Services";
 import { About } from "./About";
 import { Team } from "./Team";
-import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 
 export function Home() {
@@ -20,7 +19,6 @@ export function Home() {
         <Services />
         <About />
         <Team />
-        <Contact />
       </main>
       <Footer />
     </div>

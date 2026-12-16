@@ -54,13 +54,22 @@ export function ImmersiveStory() {
                 >
                   {step.description}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => (isLastStep ? scrollToSolutions() : scrollToStep(index + 1))}
-                  className="mt-9 inline-flex min-h-12 items-center rounded-full border border-transparent px-6 py-3 text-sm font-bold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:text-base bg-[#D4A017] text-black hover:brightness-95"
-                >
-                  {step.nextLabel}
-                </button>
+                {index === 0 ? (
+                  <a
+                    href="/mission-vision"
+                    className="mt-9 inline-flex min-h-12 items-center rounded-full border border-transparent px-6 py-3 text-sm font-bold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:text-base bg-[#D4A017] text-black hover:brightness-95"
+                  >
+                    {step.nextLabel}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => (isLastStep ? scrollToSolutions() : scrollToStep(index + 1))}
+                    className="mt-9 inline-flex min-h-12 items-center rounded-full border border-transparent px-6 py-3 text-sm font-bold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:text-base bg-[#D4A017] text-black hover:brightness-95"
+                  >
+                    {step.nextLabel}
+                  </button>
+                )}
               </div>
             </article>
           );
