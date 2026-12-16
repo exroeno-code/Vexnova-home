@@ -3,7 +3,6 @@ import { CinematicExperience } from "./CinematicExperience";
 import { ImmersiveStory } from "./ImmersiveStory";
 import { Services } from "./Services";
 import { About } from "./About";
-import { Contact } from "./Contact";
 import { Team } from "./Team";
 import { Footer } from "./Footer";
 
@@ -20,7 +19,6 @@ export function Home() {
         <Services />
         <About />
         <Team />
-        <Contact />
       </main>
       <Footer />
     </div>
