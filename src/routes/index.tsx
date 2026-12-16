@@ -23,7 +23,7 @@ const organizationJsonLd = {
   },
   founder: {
     "@type": "Person",
-    name: "Enosh Yeswa",
+    name: "Enosh Yewa",
     sameAs: ["https://github.com/enigmacxenosx"],
   },
   address: {

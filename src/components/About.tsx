@@ -74,7 +74,7 @@ export function About() {
               infrastructure, and dependable technology services.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS puts this mission into
+              Founded by Enosh Yewa in Kakamega, Kenya, VEXNOVA LABS puts this mission into
               practice through computer and network support, business technology, and AI workflow
               audits.
             </p>
