@@ -309,6 +309,7 @@ function FeaturedVisual({
           loading="lazy"
           allow="autoplay; fullscreen; picture-in-picture"
           sandbox="allow-scripts allow-forms allow-popups allow-same-origin"
+          scrolling="no"
           referrerPolicy="no-referrer"
           className="block h-full w-full border-0"
         />
