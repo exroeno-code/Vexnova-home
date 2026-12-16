@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Pause, Play, Search, X } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
 import { mediaUrl } from "@/lib/media";
 
 type Offer = {
@@ -493,11 +492,10 @@ function ProductMediaFeature() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const userPaused = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reducedMotion !== false) return;
+    if (!video) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -517,7 +515,7 @@ function ProductMediaFeature() {
       observer.disconnect();
       video.pause();
     };
-  }, [reducedMotion]);
+  }, []);
 
   const togglePlayback = () => {
     const video = videoRef.current;
