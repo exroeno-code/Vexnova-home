@@ -1,29 +1,48 @@
-# Welcome to your Lovable project
+# Vexnova Labs
 
-This project was built with [Lovable](https://lovable.dev).
+Marketing site for Vexnova Labs: product showcases, services, a mission and vision page, legal pages and a contact section with a direct WhatsApp enquiry link.
 
-## Build with Lovable
+Live site: https://vexnovalabs.vercel.app
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Stack
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- [TanStack Start](https://tanstack.com/start) with React 19 and file-based routing
+- TypeScript
+- Tailwind CSS 4 with Radix UI primitives (shadcn/ui conventions, see `components.json`)
+- Framer Motion for animation
+- Vite, with Vitest for tests
+- Supabase and Drizzle configuration for backend integrations
 
-## Development
+## Getting started
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Dependencies are managed with [Bun](https://bun.sh) (see `bun.lock`).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+The dev server runs on http://localhost:8080.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Scripts
+
+| Command              | What it does                 |
+| -------------------- | ---------------------------- |
+| `bun run dev`        | Start the dev server         |
+| `bun run build`      | Production build             |
+| `bun run preview`    | Preview the production build |
+| `bun run test`       | Run the test suite once      |
+| `bun run test:watch` | Run tests in watch mode      |
+| `bun run lint`       | Lint with ESLint             |
+| `bun run format`     | Format with Prettier         |
+
+## Project layout
+
+- `src/components`: page sections; `Home.tsx` composes the single-page home
+- `src/routes`: file-based routes that wrap the page components
+- `src/lib`: shared helpers, including media lookup and SEO
+- `src/assets/media`: photo and video references (served from a CDN)
+- `public/previews`: static demo sites embedded on the product cards, see [PRODUCT_PREVIEWS.md](PRODUCT_PREVIEWS.md)
+- `supabase`, `drizzle`: backend configuration and migrations
+
+More notes for contributors are in [docs/project-conventions.md](docs/project-conventions.md).

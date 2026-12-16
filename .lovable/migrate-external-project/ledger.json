@@ -1,7 +1,0 @@
-[
- {"capability":"code","source":"github exroeno-code/Vexnova-main-","outcome":"migrate","status":"verified","next_action":"none"},
- {"capability":"schema","source":"profiles table","outcome":"migrate","status":"verified","next_action":"none"},
- {"capability":"records","source":"old backend profiles","outcome":"migrate","status":"pending","next_action":"user supplies CSV export of profiles and users"},
- {"capability":"auth","source":"email/password, Google, Lovable","outcome":"migrate","status":"implemented","next_action":"existing users choose a new password on first visit"},
- {"capability":"media","source":"public images and videos","outcome":"migrate","status":"verified","next_action":"none"}
-]
