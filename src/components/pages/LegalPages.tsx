@@ -1,53 +1,204 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { SiteNavbar } from "@/components/SiteNavbar";
 
 type LegalLayoutProps = {
   title: string;
   children: ReactNode;
+  heroVideo?: boolean;
 };
 
 const legalLinkClass =
-  "underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
+  "underline decoration-[#D4A017]/60 underline-offset-4 transition-colors hover:text-[#9a7100] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4A017]";
 const legalUpdateDate = "16 December 2026";
 
-function LegalLayout({ title, children }: LegalLayoutProps) {
+const privacyContents = [
+  ["information-we-receive", "Information we receive"],
+  ["how-we-use-information", "How we use information"],
+  ["storage-access-and-service-providers", "Storage and providers"],
+  ["retention-and-security", "Retention and security"],
+  ["your-privacy-rights-and-requests", "Your privacy rights"],
+  ["technical-operation-and-external-services", "Technical operation"],
+  ["changes-and-contact", "Changes and contact"],
+] as const;
+
+function LegalLayout({ title, children, heroVideo = false }: LegalLayoutProps) {
+  const backgroundVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!heroVideo) return;
+    const video = backgroundVideoRef.current;
+    if (!video) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayback = () => {
+      if (motionPreference.matches) {
+        video.pause();
+        return;
+      }
+      void video.play().catch(() => undefined);
+    };
+
+    syncPlayback();
+    motionPreference.addEventListener("change", syncPlayback);
+    return () => motionPreference.removeEventListener("change", syncPlayback);
+  }, [heroVideo]);
+
   return (
-    <main className="min-h-screen bg-background px-6 py-16 text-foreground" role="main">
-      <article className="mx-auto max-w-3xl">
-        <a href="/" className={`${legalLinkClass} text-sm text-muted-foreground`}>
-          Return to VEXNOVA LABS
-        </a>
-        <h1 className="mb-3 mt-8 text-4xl font-black sm:text-5xl">{title}</h1>
-        <p className="mb-10 text-sm text-muted-foreground">Last updated: {legalUpdateDate}</p>
-        <div className="space-y-8 leading-relaxed text-foreground/85">{children}</div>
-        <nav
-          aria-label="Legal pages"
-          className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground"
+    <>
+      <main className="min-h-screen bg-[#f4f6f4] text-[#111714]">
+        {heroVideo ? (
+          <>
+            <SiteNavbar />
+            <section className="relative isolate min-h-[430px] overflow-hidden bg-[#07110f] text-white sm:min-h-[490px]">
+              <video
+                ref={backgroundVideoRef}
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover"
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster="/hero-poster.webp"
+              >
+                <source src="/hero-high.mp4" type="video/mp4" media="(min-width: 768px)" />
+                <source src="/hero-mobile.mp4" type="video/mp4" />
+              </video>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,10,9,0.88)_0%,rgba(3,10,9,0.68)_48%,rgba(3,10,9,0.32)_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07110f]/85 via-transparent to-black/25"
+              />
+              <div className="relative z-10 mx-auto flex min-h-[360px] max-w-7xl items-end px-5 pb-12 pt-20 sm:min-h-[400px] sm:px-8 sm:pb-16 lg:px-12 lg:pb-20">
+                <div className="max-w-3xl">
+                  <h1 className="text-balance text-5xl font-black tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
+                    {title}
+                  </h1>
+                </div>
+              </div>
+            </section>
+          </>
+        ) : null}
+
+        <div
+          className={`mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14 ${heroVideo ? "lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-12" : ""}`}
         >
-          <a href="/privacy" className={legalLinkClass}>
-            Privacy Policy
-          </a>
-          <a href="/terms" className={legalLinkClass}>
-            Terms of Service
-          </a>
-        </nav>
-      </article>
-    </main>
+          {heroVideo ? (
+            <aside className="mb-8 lg:sticky lg:top-8 lg:mb-0">
+              <div className="rounded-[24px] border border-[#e2e7e3] bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.04)]">
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#78817b]">
+                  On this page
+                </p>
+                <nav aria-label="Privacy policy sections">
+                  <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
+                    {privacyContents.map(([id, label]) => (
+                      <li key={id}>
+                        <a
+                          href={`#${id}`}
+                          className="group flex min-h-10 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#59625c] transition hover:bg-[#f4f6f4] hover:text-[#111714] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+                        >
+                          <span>{label}</span>
+                          <span className="text-[#a8b0aa] transition group-hover:text-[#a77b05]">
+                            ↗
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <div className="mt-5 border-t border-[#e9edea] pt-5">
+                  <p className="text-sm font-semibold text-[#1b241e]">Have a privacy request?</p>
+                  <p className="mt-1 text-xs leading-5 text-[#717a74]">
+                    Contact us using the details in the final section.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          ) : null}
+
+          <article className="min-w-0">
+            {!heroVideo ? (
+              <header className="mb-10 border-b border-[#dfe4e0] pb-8">
+                <a href="/" className={`${legalLinkClass} text-sm font-medium text-[#68716b]`}>
+                  Return to VEXNOVA LABS
+                </a>
+                <h1 className="mb-3 mt-8 text-4xl font-black tracking-tight sm:text-5xl">
+                  {title}
+                </h1>
+                <p className="text-sm text-[#737c76]">Last updated: {legalUpdateDate}</p>
+              </header>
+            ) : null}
+            <div
+              className={`leading-relaxed text-[#48524b] ${heroVideo ? "space-y-5" : "space-y-8"}`}
+            >
+              {children}
+            </div>
+            <nav
+              aria-label="Legal pages"
+              className="mt-10 flex flex-col gap-4 rounded-[24px] border border-[#e0e6e1] bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.035)] sm:flex-row sm:items-center sm:justify-between sm:px-7"
+            >
+              <div>
+                <p className="text-sm font-bold text-[#1b241e]">More from VEXNOVA LABS</p>
+                <p className="mt-1 text-xs text-[#717a74]">Review the related legal information.</p>
+              </div>
+              <div className="flex flex-wrap gap-3 text-sm font-semibold">
+                <a
+                  href="/privacy"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#dfe4e0] px-4 text-[#48524b] transition hover:border-[#c6a039] hover:text-[#111714] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+                >
+                  Privacy Policy <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+                <a
+                  href="/terms"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#dfe4e0] px-4 text-[#48524b] transition hover:border-[#c6a039] hover:text-[#111714] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+                >
+                  Terms of Service <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+              </div>
+            </nav>
+          </article>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }
 
 function PolicySection({ title, children }: { title: string; children: ReactNode }) {
+  const id = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
   return (
-    <section>
-      <h2 className="mb-3 text-xl font-bold text-foreground">{title}</h2>
-      <div className="space-y-3">{children}</div>
+    <section
+      id={id}
+      className="scroll-mt-8 rounded-[24px] border border-[#e2e7e3] bg-white p-6 shadow-[0_12px_40px_rgba(15,23,42,0.035)] sm:rounded-[28px] sm:p-8"
+    >
+      <div className="mb-5 flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f7f2df] text-[#a77b05]"
+        >
+          <ShieldCheck size={18} />
+        </span>
+        <h2 className="text-xl font-bold tracking-tight text-[#18211b] sm:text-2xl">{title}</h2>
+      </div>
+      <div className="space-y-4 text-[15px] leading-7 text-[#59625c] [&_a]:font-medium [&_a]:text-[#36443a] sm:text-base sm:leading-8">
+        {children}
+      </div>
     </section>
   );
 }
 
 export function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy">
-      <p>
+    <LegalLayout title="Privacy Policy" heroVideo>
+      <p className="rounded-[24px] border border-[#e2e7e3] bg-[#fbfcfb] px-6 py-5 text-[15px] leading-7 text-[#59625c] sm:px-8 sm:py-6 sm:text-base sm:leading-8">
         This notice explains how VEXNOVA LABS, operated by Enosh Yeswa, handles personal information
         when you visit this website, contact us, or ask about our services. VEXNOVA LABS is the
         business-facing name used for those services.
