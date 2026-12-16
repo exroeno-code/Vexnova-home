@@ -8,7 +8,7 @@ export const Route = createFileRoute("/mission-vision")({
     createPageSeoHead({
       title: "Our Mission & Vision — VEXNOVA LABS",
       description:
-        "Discover VEXNOVA LABS’ mission to help organizations work smarter and our vision for trusted, next-generation technology that creates lasting progress.",
+        "To help organizations in Kenya and beyond work smarter, operate stronger, and grow with confidence through practical AI, intelligent automation, reliable IT infrastructure, and dependable technology services.",
       path: "/mission-vision",
     }),
   component: MissionVisionPage,

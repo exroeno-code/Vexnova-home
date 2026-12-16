@@ -1,9 +1,9 @@
 export const SITE_ORIGIN = "https://vexnovalabs.vercel.app";
 export const SITE_LOGO_URL = `${SITE_ORIGIN}/favicon.png`;
 
-export const HOME_TITLE = "VEXNOVA LABS — Next-generation AI and business technology for Kenya and beyond";
+export const HOME_TITLE = "VEXNOVA LABS — Practical AI, Automation & Dependable Technology";
 export const HOME_DESCRIPTION =
-  "VEXNOVA LABS, founded by Enosh Yeswa in Kakamega, Kenya, offers computer and network support, business systems, and AI workflow audits for businesses in Kenya.";
+  "To help organizations in Kenya and beyond work smarter, operate stronger, and grow with confidence through practical AI, intelligent automation, reliable IT infrastructure, and dependable technology services.";
 
 type PageSeoInput = {
   title: string;

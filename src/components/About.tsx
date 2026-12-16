@@ -66,15 +66,17 @@ export function About() {
               id="about-heading"
               className="mt-5 max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-4xl lg:text-[2.5rem]"
             >
-              Technology for everyday business needs.
+              Helping organizations work smarter, operate stronger, and grow with confidence.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS focuses on practical
-              technology for everyday business needs.
+              To help organizations in Kenya and beyond work smarter, operate stronger, and grow
+              with confidence through practical AI, intelligent automation, reliable IT
+              infrastructure, and dependable technology services.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              We help with computer and network support, business technology, and AI workflow
-              audits. Our direction is to turn useful ideas into tools people can put to work.
+              Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS puts this mission into
+              practice through computer and network support, business technology, and AI workflow
+              audits.
             </p>
           </article>
 
