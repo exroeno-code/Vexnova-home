@@ -135,24 +135,26 @@ const offers: Offer[] = [
   },
   {
     id: "business-automation",
-    title: "Business Automation Starter Kit",
+    title: "HAVEN Smart Home Automation",
     summary:
-      "Practical automation for customer follow-ups, reminders, confirmations, and routine reports.",
+      "An interactive smart-home dashboard concept for connected rooms, climate, lighting, security, and everyday routines."
     status: "Proposed",
     details: [
-      "Can be configured around enquiry follow-ups, booking confirmations, reminders, task flows, and recurring reports.",
+      "The HAVEN preview demonstrates live camera feeds, room controls, thermostat settings, lighting brightness, scenes, and music controls.",
+      "VEXNOVA can adapt this type of connected dashboard for homes, hospitality, offices, property management, and other automation workflows.",
     ],
     keywords: [
       "automation",
-      "reminders",
-      "follow-ups",
-      "bookings",
-      "confirmations",
-      "fees",
-      "tasks",
-      "reports",
+      "smart home",
+      "dashboard",
+      "IoT",
+      "lighting",
+      "climate",
+      "security",
+      "scenes",
+      "connected rooms",
     ],
-    action: "Ask about a proposed setup",
+    action: "Ask about a similar dashboard",
   },
   {
     id: "software-setup-integration",
@@ -280,14 +282,14 @@ const productOffers = [
 const productPreviewSources: Record<string, string | null> = {
   "hotel-management-systems": null,
   "business-websites": "/previews/blendy/index.html",
-  "business-automation": null,
+  "business-automation": "/previews/haven/index.html",
 };
 
 const featuredCardTitles: Record<FeaturedOffer["visual"], string> = {
   training: "Digital-skills training",
   "computer-support": "Computer & network support",
   website: "Restaurant & Café Websites",
-  automation: "Business Automation Starter Kit",
+  automation: "HAVEN Smart Home Automation",
   hotel: "Hotel management systems",
 };
 
