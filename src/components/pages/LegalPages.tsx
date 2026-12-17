@@ -199,7 +199,7 @@ export function PrivacyPolicy() {
   return (
     <LegalLayout title="Privacy Policy" heroVideo>
       <p className="rounded-[24px] border border-[#e2e7e3] bg-[#fbfcfb] px-6 py-5 text-[15px] leading-7 text-[#59625c] sm:px-8 sm:py-6 sm:text-base sm:leading-8">
-        This notice explains how VEXNOVA LABS, operated by Enosh Yewa, handles personal information
+        This notice explains how VEXNOVA LABS, operated by Enosh Yeswa, handles personal information
         when you visit this website, contact us, or ask about our services. VEXNOVA LABS is the
         business-facing name used for those services.
       </p>
@@ -243,7 +243,7 @@ export function PrivacyPolicy() {
 
       <PolicySection title="Storage, access, and service providers">
         <p>
-          Customer and project records are stored using Supabase and Google Drive. Enosh Yewa
+          Customer and project records are stored using Supabase and Google Drive. Enosh Yeswa
           currently has access to those records. If team access is added, it will be limited to
           authorized people who need the information for their work.
         </p>
@@ -362,7 +362,7 @@ export function PrivacyPolicy() {
           The latest version will show its update date.
         </p>
         <p>
-          For privacy questions or requests, contact VEXNOVA LABS, operated by Enosh Yewa, at{" "}
+          For privacy questions or requests, contact VEXNOVA LABS, operated by Enosh Yeswa, at{" "}
           <a className={legalLinkClass} href="mailto:vexnovaservice@gmail.com">
             vexnovaservice@gmail.com
           </a>{" "}
@@ -394,7 +394,7 @@ export function TermsOfService() {
   return (
     <LegalLayout title="Terms of Service">
       <p>
-        These terms cover use of the VEXNOVA LABS website. VEXNOVA LABS is operated by Enosh Yewa.
+        These terms cover use of the VEXNOVA LABS website. VEXNOVA LABS is operated by Enosh Yeswa.
         The site provides general information and a way to make enquiries; it does not take service
         orders or payments online.
       </p>
@@ -466,7 +466,7 @@ export function TermsOfService() {
 
       <PolicySection title="Contact">
         <p>
-          Contact VEXNOVA LABS, operated by Enosh Yewa, at{" "}
+          Contact VEXNOVA LABS, operated by Enosh Yeswa, at{" "}
           <a className={legalLinkClass} href="mailto:vexnovaservice@gmail.com">
             vexnovaservice@gmail.com
           </a>{" "}
