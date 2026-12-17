@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { Footer } from "../Footer";
-import { whatsappHref } from "../Contact";
+import { emailHref, whatsappHref } from "../Contact";
 
 const collaborationPaths = [
   {
@@ -293,20 +293,29 @@ export default function WorkWithUsPage() {
                 step, and the technology it needs.
               </p>
             </div>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#171411] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171411]"
-            >
-              <MessageCircle size={17} aria-hidden="true" />
-              Message VexNova
-              <ArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#171411] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171411]"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                Message VexNova
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={emailHref}
+                className="inline-flex w-fit items-center gap-3 rounded-full border border-[#171411]/20 px-6 py-3.5 text-sm font-semibold text-[#171411] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171411]"
+              >
+                <Mail size={17} aria-hidden="true" />
+                Email VexNova
+              </a>
+            </div>
           </motion.div>
         </section>
       </main>

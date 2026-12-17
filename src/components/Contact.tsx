@@ -1,8 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, MessageCircle, MessagesSquare } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle, MessagesSquare } from 'lucide-react'
 
 export const whatsappHref =
   'https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%27d%20like%20to%20enquire%20about%20a%20service.'
+export const emailHref =
+  'mailto:vexnovaservice@gmail.com?subject=VEXNOVA%20LABS%20service%20enquiry'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -37,16 +39,25 @@ export function Contact() {
               Choose a service, describe what you need, and discuss scope and next steps with VEXNOVA LABS.
             </p>
           </div>
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex min-h-14 w-fit items-center gap-3 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-enquiry-purple"
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            Chat on WhatsApp
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-14 w-fit items-center gap-3 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-enquiry-purple"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Chat on WhatsApp
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+            <a
+              href={emailHref}
+              className="inline-flex min-h-14 w-fit items-center gap-3 rounded-full border border-border px-7 py-4 text-base font-semibold transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-enquiry-purple"
+            >
+              <Mail className="h-5 w-5" aria-hidden="true" />
+              Email us
+            </a>
+          </div>
         </motion.div>
 
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
@@ -121,7 +132,7 @@ export function Contact() {
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold hover:underline">Message us on WhatsApp</a>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground">Based in Kenya · Replies on WhatsApp</p>
+          <p className="text-sm text-muted-foreground">Based in Kenya · WhatsApp or email</p>
         </motion.div>
       </div>
     </section>

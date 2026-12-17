@@ -1,5 +1,6 @@
-import { mediaUrl } from '@/lib/media'
 'use client'
+
+import { mediaUrl } from '@/lib/media'
 
 const serviceImages = [
   { title: 'Computer setup', description: 'Workstation and computer setup for day-to-day business use.', image: mediaUrl('/images/computer-setup.jpg'), alt: 'A tidy desktop computer setup on a work desk' },
