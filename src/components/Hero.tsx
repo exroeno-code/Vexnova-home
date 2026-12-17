@@ -17,9 +17,7 @@ export function Hero() {
             <span className="block">VEXNOVA LABS</span>
           </h1>
           <p className="mt-4 max-w-5xl text-[clamp(1rem,1.35vw,1.25rem)] font-medium leading-relaxed text-white/90 sm:mt-5 sm:max-w-4xl">
-            To help organizations in Kenya and beyond work smarter, operate stronger, and grow with
-            confidence through practical AI, intelligent automation, reliable IT infrastructure, and
-            dependable technology services.
+            Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.
           </p>
         </div>
       </div>

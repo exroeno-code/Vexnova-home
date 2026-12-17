@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 const HIGH_QUALITY_MIN_DOWNLINK_MBPS = 3;
 
@@ -12,7 +12,7 @@ export function CinematicExperience({ children }: CinematicExperienceProps) {
   const mediaFrameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoStartAllowedRef = useRef(false);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
 
   const startVideo = useCallback(() => {
     const video = videoRef.current;

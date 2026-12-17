@@ -1,8 +1,8 @@
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { immersiveStorySteps } from "./immersiveStoryConfig";
 
 export function ImmersiveStory() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
 
   const scrollToStep = (index: number) => {
     document.getElementById(immersiveStorySteps[index]?.id ?? "")?.scrollIntoView({

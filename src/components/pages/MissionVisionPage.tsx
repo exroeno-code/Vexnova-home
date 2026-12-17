@@ -7,7 +7,7 @@ const chapters = [
     headingId: "mission-heading",
     title: "Our Mission",
     description:
-      "To help organizations in Kenya and beyond work smarter, operate stronger, and grow with confidence through practical AI, intelligent automation, reliable IT infrastructure, and dependable technology services.",
+      "Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.",
     video: "/mission-vision-background.mp4",
     action: true,
   },

@@ -3,7 +3,7 @@ export const SITE_LOGO_URL = `${SITE_ORIGIN}/favicon.png`;
 
 export const HOME_TITLE = "VEXNOVA LABS — Practical AI, Automation & Dependable Technology";
 export const HOME_DESCRIPTION =
-  "To help organizations in Kenya and beyond work smarter, operate stronger, and grow with confidence through practical AI, intelligent automation, reliable IT infrastructure, and dependable technology services.";
+  "Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.";
 
 type PageSeoInput = {
   title: string;

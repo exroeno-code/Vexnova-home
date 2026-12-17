@@ -69,9 +69,7 @@ export function About() {
               Helping organizations work smarter, operate stronger, and grow with confidence.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              To help organizations in Kenya and beyond work smarter, operate stronger, and grow
-              with confidence through practical AI, intelligent automation, reliable IT
-              infrastructure, and dependable technology services.
+              We turn complex technology into clear, dependable systems that make everyday work easier and create room for sustainable growth.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS puts this mission into

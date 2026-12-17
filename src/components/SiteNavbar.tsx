@@ -1,11 +1,7 @@
 "use client";
 
-import { LazyMotion, m as motion } from "framer-motion";
 import { Menu, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
-
-const loadMotionFeatures = () =>
-  import("./heroMotionFeatures").then(({ default: features }) => features);
 
 const navigationItems = [
   { label: "Home", section: "hero" },
@@ -51,12 +47,9 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
   }, [isMobileMenuOpen]);
 
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
+    <>
       <>
-        <motion.nav
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+        <nav
           className="fixed left-0 right-0 top-0 z-[110] w-full"
           aria-label="Main navigation"
         >
@@ -64,16 +57,15 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
             className={`flex h-16 w-full items-center border-b px-[clamp(1.25rem,5vw,4.5rem)] transition-colors duration-300 ${isScrolled ? "border-black/10 bg-hero-nav-bg shadow-sm" : "border-white/20 bg-transparent shadow-none"}`}
           >
             <div className="flex w-full items-center justify-between gap-3">
-              <motion.a
+              <a
                 href={hrefForSection("hero")}
-                whileHover={{ scale: 1.05 }}
                 aria-label="VEXNOVA LABS home"
                 className="flex shrink-0 cursor-pointer items-center rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent"
               >
                 <span className={`font-bagel ${navText} text-base tracking-wide sm:text-lg`}>
                   VEXNOVA LABS
                 </span>
-              </motion.a>
+              </a>
 
               <div className="hidden items-center space-x-8 md:flex">
                 {navigationItems.map(({ label, section }) => (
@@ -113,22 +105,15 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
               </div>
             </div>
           </div>
-        </motion.nav>
+        </nav>
 
         {isMobileMenuOpen ? (
           <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+            <div
               className="fixed inset-0 z-[80] cursor-pointer bg-black/50 backdrop-blur-md md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: "0%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            <div
               className="mobile-menu-panel pointer-events-auto fixed right-0 top-0 z-[90] h-full w-72 max-w-[85vw] border-l border-black/10 bg-white shadow-2xl md:hidden"
               role="navigation"
               aria-label="Mobile navigation"
@@ -160,9 +145,7 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
                     ))}
                   </div>
 
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                  <button
                     onClick={() => {
                       if (isHome) {
                         document
@@ -176,13 +159,13 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
                     className="gentle-animation mt-8 cursor-pointer rounded-full bg-hero-accent px-6 py-3 font-semibold text-white hover:brightness-95 active:brightness-90"
                   >
                     Explore Solutions
-                  </motion.button>
+                  </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </>
         ) : null}
       </>
-    </LazyMotion>
+    </>
   );
 }
