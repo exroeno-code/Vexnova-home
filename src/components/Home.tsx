@@ -1,10 +1,13 @@
+import { lazy } from "react";
 import { Hero } from "./Hero";
 import { CinematicExperience } from "./CinematicExperience";
 import { ImmersiveStory } from "./ImmersiveStory";
-import { Services } from "./Services";
-import { About } from "./About";
-import { Team } from "./Team";
-import { Footer } from "./Footer";
+import { DeferredSection } from "./DeferredSection";
+
+const Services = lazy(() => import("./Services").then(({ Services }) => ({ default: Services })));
+const About = lazy(() => import("./About").then(({ About }) => ({ default: About })));
+const Team = lazy(() => import("./Team").then(({ Team }) => ({ default: Team })));
+const Footer = lazy(() => import("./Footer").then(({ Footer }) => ({ default: Footer })));
 
 export function Home() {
   return (
@@ -16,11 +19,19 @@ export function Home() {
           </section>
           <ImmersiveStory />
         </CinematicExperience>
-        <Services />
-        <About />
-        <Team />
+        <DeferredSection id="services-deferred" label="Services" estimatedHeight={1050}>
+          <Services />
+        </DeferredSection>
+        <DeferredSection id="about-deferred" label="About Vexnova Labs" estimatedHeight={900}>
+          <About />
+        </DeferredSection>
+        <DeferredSection id="team-deferred" label="Leadership" estimatedHeight={620}>
+          <Team />
+        </DeferredSection>
       </main>
-      <Footer />
+      <DeferredSection id="footer-deferred" label="Site footer" estimatedHeight={520}>
+        <Footer />
+      </DeferredSection>
     </div>
   );
 }
