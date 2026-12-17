@@ -10,6 +10,10 @@ export const Route = createFileRoute("/mission-vision")({
       description:
         "Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.",
       path: "/mission-vision",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Our Mission & Vision", path: "/mission-vision" },
+      ],
     }),
   component: MissionVisionPage,
 });

@@ -10,9 +10,34 @@ type PageSeoInput = {
   description: string;
   path: string;
   noIndex?: boolean;
+  breadcrumbs?: readonly BreadcrumbItem[];
 };
 
-export function createPageSeoHead({ title, description, path, noIndex = false }: PageSeoInput) {
+export type BreadcrumbItem = {
+  name: string;
+  path: string;
+};
+
+export function createBreadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_ORIGIN}${item.path === "/" ? "/" : item.path}`,
+    })),
+  };
+}
+
+export function createPageSeoHead({
+  title,
+  description,
+  path,
+  noIndex = false,
+  breadcrumbs,
+}: PageSeoInput) {
   const url = path === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
 
   return {
@@ -37,5 +62,15 @@ export function createPageSeoHead({ title, description, path, noIndex = false }:
       { name: "twitter:image:alt", content: "VEXNOVA LABS brand mark" },
       ...(noIndex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
+    ...(breadcrumbs
+      ? {
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify(createBreadcrumbJsonLd(breadcrumbs)),
+            },
+          ],
+        }
+      : {}),
   };
 }

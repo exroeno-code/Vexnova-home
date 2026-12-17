@@ -9,7 +9,6 @@ import {
 } from "@/lib/siteSeo";
 
 const organizationJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_ORIGIN}/#organization`,
   name: "VEXNOVA LABS",
@@ -48,6 +47,21 @@ const organizationJsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@type": "WebSite",
+  "@id": `${SITE_ORIGIN}/#website`,
+  url: `${SITE_ORIGIN}/`,
+  name: "VEXNOVA LABS",
+  description: HOME_DESCRIPTION,
+  publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+  inLanguage: "en",
+};
+
+const homepageJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [organizationJsonLd, websiteJsonLd],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     ...createPageSeoHead({
@@ -58,7 +72,7 @@ export const Route = createFileRoute("/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify(organizationJsonLd),
+        children: JSON.stringify(homepageJsonLd),
       },
     ],
   }),
