@@ -305,7 +305,7 @@ function FeaturedVisual({
       <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F6F2]">
         <iframe
           src={previewSrc}
-          title={`${offer.title} live preview`}
+          title={`${offer.title} interactive demonstration`}
           loading="lazy"
           allow="autoplay; fullscreen; picture-in-picture"
           sandbox="allow-scripts allow-forms allow-popups allow-same-origin"
@@ -456,6 +456,15 @@ function FeaturedCard({
   return (
     <article className="min-w-0">
       <FeaturedVisual offer={offer} previewSrc={previewSrc} />
+      {previewSrc ? (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs leading-relaxed text-black/55">Interactive demonstration only — no live orders or connected devices.</p>
+          <a href={previewSrc} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]">
+            Open full demonstration
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      ) : null}
       <div className="pt-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
           {offer.status}
