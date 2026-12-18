@@ -24,9 +24,9 @@ const principles = [
     title: "Start with a real need",
     description:
       "Understand the people, problem, and current way of working before proposing technology.",
-    image: "/images/services/digital-skills-training-featured.jpg",
+    image: "/images/how-we-work-real-need.webp",
     imageAlt:
-      "Illustrative photo of an instructor guiding adult learners during digital-skills training.",
+      "Create Innovate graphic introducing the idea of starting with a real need.",
   },
   {
     title: "Keep the scope clear",
