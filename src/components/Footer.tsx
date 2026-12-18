@@ -116,7 +116,6 @@ export function Footer() {
               <li><a href="/#solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Solutions</a></li>
               <li><a href="/#team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Team</a></li>
               <li><a href="/work-with-us" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Hire Us</a></li>
-              <li><a href="/#contact" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Contact</a></li>
             </ul>
           </nav>
 

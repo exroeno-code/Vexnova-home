@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-reac
 import { motion, useReducedMotion } from "framer-motion";
 
 import { Footer } from "../Footer";
-import { emailHref, whatsappHref } from "../Contact";
+import { emailHref, whatsappHref } from "@/lib/enquiryLinks";
 
 const collaborationPaths = [
   {

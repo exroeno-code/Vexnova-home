@@ -9,7 +9,6 @@ const navigationItems = [
   { label: "About", section: "about" },
   { label: "Team", section: "team" },
   { label: "Hire Us", section: "work-with-us" },
-  { label: "Hire Us", section: "contact" },
 ];
 
 type SiteNavbarProps = {

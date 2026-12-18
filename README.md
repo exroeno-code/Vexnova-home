@@ -43,7 +43,7 @@ Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel and 
 
 ## Enquiries and previews
 
-The contact form prepares a service-specific message and opens WhatsApp; it does not store or submit enquiries to a Vexnova server. Visitors can also use the direct WhatsApp and email links.
+The Hire Us page provides direct WhatsApp and email links. WhatsApp opens a prepared service enquiry; the website does not store or submit enquiries to a Vexnova server.
 
 The Blendy and HAVEN routes are interactive demonstrations, not live customer services. Hotel management is shown as a proposed offering and intentionally has no product demo yet. See [PRODUCT_PREVIEWS.md](PRODUCT_PREVIEWS.md).
 

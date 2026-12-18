@@ -13,7 +13,7 @@ const navigationLinks = [
   { label: "About", href: "/#about" },
   { label: "Team", href: "/#team" },
   { label: "Join us", href: "/#team" },
-  { label: "Hire Us", href: "/#contact" },
+  { label: "Hire Us", href: "/work-with-us" },
 ];
 
 const portraits = [teamMember1, teamMember2, teamMember3, teamMember4];
@@ -123,7 +123,7 @@ export default function TeamPage() {
                   How we work <ArrowDown size={16} aria-hidden="true" />
                 </a>
                 <a
-                  href="/#contact"
+                  href="/work-with-us#conversation"
                   className="inline-flex items-center gap-2 rounded-full border border-[#171411]/20 px-6 py-3.5 text-sm font-semibold text-[#171411] transition hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
                 >
                   Start a conversation <ArrowRight size={16} aria-hidden="true" />
@@ -254,7 +254,7 @@ export default function TeamPage() {
               </p>
             </div>
             <a
-              href="/#contact"
+              href="/work-with-us#conversation"
               className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#171411] transition hover:bg-[#f2a28d] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]"
             >
               Start a conversation <ArrowRight size={16} aria-hidden="true" />

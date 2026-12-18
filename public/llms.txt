@@ -11,15 +11,14 @@ VEXNOVA LABS is a technology company based in Kenya. The website describes curre
 - About: https://vexnovalabs.vercel.app/#about
 - Mission and vision: https://vexnovalabs.vercel.app/mission-vision
 - Team: https://vexnovalabs.vercel.app/team
-- Work with us: https://vexnovalabs.vercel.app/work-with-us
-- Contact: https://vexnovalabs.vercel.app/#contact
+- Hire Us: https://vexnovalabs.vercel.app/work-with-us
 
 ## Enquiries
 
 - WhatsApp: https://wa.me/254798303978
 - Email: vexnovaservice@gmail.com
 
-The website contact form prepares a message and opens WhatsApp. It does not store enquiries on the website.
+The Hire Us page links directly to WhatsApp and email. WhatsApp opens a prepared enquiry message; the website does not store enquiries.
 
 ## Current service information
 

@@ -75,12 +75,6 @@
   --color-accent-blue: var(--accent-blue);
   --color-accent-emerald: var(--accent-emerald);
   --color-accent-purple: var(--accent-purple);
-  --color-enquiry-purple: var(--enquiry-purple);
-  --color-enquiry-pink: var(--enquiry-pink);
-  --color-enquiry-blue: var(--enquiry-blue);
-  --color-enquiry-ink: var(--enquiry-ink);
-  --color-enquiry-light: var(--enquiry-light);
-  --color-enquiry-yellow: var(--enquiry-yellow);
   --color-hero-nav-bg: var(--hero-nav-bg);
   --color-hero-nav-foreground: var(--hero-nav-foreground);
   --color-hero-accent: var(--accent-blue);
@@ -126,16 +120,6 @@
   --accent-blue: oklch(0.546 0.215 262.9);
   --accent-emerald: oklch(0.596 0.127 163.2);
   --accent-purple: oklch(0.541 0.247 293);
-  /* Contact card palette */
-  --enquiry-purple: oklch(0.464 0.299 271.4);
-  --enquiry-pink: oklch(0.659 0.252 340.5);
-  --enquiry-blue: oklch(0.764 0.142 302.4);
-  --enquiry-ink: oklch(0.268 0.02 155.7);
-  --enquiry-light: oklch(0.959 0.006 345.3);
-  --enquiry-yellow: oklch(0.758 0.141 59.2);
-  --gradient-enquiry-primary: linear-gradient(135deg, var(--enquiry-purple), var(--enquiry-pink));
-  --gradient-enquiry-soft: linear-gradient(135deg, var(--enquiry-blue), var(--enquiry-pink));
-  --gradient-enquiry-warm: linear-gradient(135deg, var(--enquiry-yellow), var(--enquiry-pink));
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -172,8 +156,6 @@
   --border: oklch(0.274 0.005 286);
   --input: oklch(0.218 0 0);
   --ring: oklch(0.552 0.014 285.9);
-  --enquiry-light: oklch(0.268 0.02 155.7);
-  --enquiry-ink: oklch(0.959 0.006 345.3);
 }
 
 @utility container {
