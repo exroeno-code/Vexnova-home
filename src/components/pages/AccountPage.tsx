@@ -111,7 +111,7 @@ export default function AccountPage() {
   }, [userId, suggestedName]);
 
   useEffect(() => {
-    if (!turnstileSiteKey) return;
+    if (!turnstileSiteKey || view !== "signed-out") return;
 
     let disposed = false;
     const onLoad = () => {
@@ -168,7 +168,7 @@ export default function AccountPage() {
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
       captchaWidgetIdRef.current = null;
     };
-  }, [turnstileSiteKey]);
+  }, [turnstileSiteKey, view]);
 
   useEffect(() => {
     if (cooldown <= 0) return;
