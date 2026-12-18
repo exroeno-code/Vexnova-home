@@ -11,7 +11,7 @@ type LegalLayoutProps = {
 
 const legalLinkClass =
   "underline decoration-[#D4A017]/60 underline-offset-4 transition-colors hover:text-[#9a7100] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4A017]";
-const legalUpdateDate = "16 December 2026";
+const legalUpdateDate = "18 December 2026";
 
 const privacyContents = [
   ["information-we-receive", "Information we receive"],
@@ -216,10 +216,11 @@ export function PrivacyPolicy() {
           needed to deliver the requested work.
         </p>
         <p>
-          The account page is a design preview. Its sign-in, registration, and password-reset forms
-          are not connected to an account service. Submitting them does not create an account, send
-          a sign-in or reset request, or save the entries. Do not enter a real password or sensitive
-          information into that preview.
+          If you choose to use the account page, Supabase Authentication processes the email address
+          and sign-in information needed for Google sign-in or a passwordless email sign-in link.
+          Google may also process the authentication request under its own privacy terms. A signed-in
+          visitor may save a display name to their VEXNOVA LABS profile. The account experience does
+          not ask you to create or store a password on this website.
         </p>
         <p>
           Systems that deliver and secure the website may process basic technical connection
@@ -243,9 +244,11 @@ export function PrivacyPolicy() {
 
       <PolicySection title="Storage, access, and service providers">
         <p>
-          Customer and project records are stored using Supabase and Google Drive. Enosh Yeswa
-          currently has access to those records. If team access is added, it will be limited to
-          authorized people who need the information for their work.
+          Account authentication and profile display names are stored or processed through Supabase.
+          The profile table uses row-level security so an authenticated visitor can read and update
+          only their own profile row. Customer and project records are also stored using Supabase
+          and Google Drive. Enosh Yeswa currently has access to those records. If team access is
+          added, it will be limited to authorized people who need the information for their work.
         </p>
         <p>
           If you contact us through WhatsApp, WhatsApp processes your use of that service under its
