@@ -4,7 +4,7 @@ import { DISPLAY_NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, initialsFor, isValidEmail, n
 import { getSupabase } from "@/lib/supabase";
 import { AccountAsciiStage } from "./AccountAsciiStage";
 
-type View = "loading" | "unavailable" | "signed-out" | "signed-in";
+type View = "loading" | "unavailable" | "error" | "signed-out" | "signed-in";
 type Notice = { tone: "ok" | "error"; text: string } | null;
 type AccountUser = { id: string; email: string; suggestedName: string };
 const COOLDOWN_SECONDS = 30;
@@ -52,7 +52,14 @@ export default function AccountPage() {
       setUser({ id: session.user.id, email: session.user.email ?? "", suggestedName: suggestDisplayName(session.user.user_metadata) });
       setView("signed-in");
     };
-    void client.auth.getSession().then(({ data }) => applySession(data.session));
+    void client.auth.getSession().then(({ data, error }) => {
+      if (error) throw error;
+      applySession(data.session);
+    }).catch(() => {
+      if (!active) return;
+      setNotice({ tone: "error", text: "We could not load your account. Check your connection and try again." });
+      setView("error");
+    });
     const { data } = client.auth.onAuthStateChange((_event, session) => applySession(session));
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
@@ -66,9 +73,11 @@ export default function AccountPage() {
     setProfileReady(false);
     void client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle().then(({ data, error }) => {
       if (!active) return;
-      if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please refresh." }); return; }
+      if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; }
       setDisplayName(data?.display_name ?? suggestedName);
       setProfileReady(true);
+    }).catch(() => {
+      if (active) setNotice({ tone: "error", text: "We could not load your profile. Check your connection and try again." });
     });
     return () => { active = false; };
   }, [userId, suggestedName]);
@@ -82,8 +91,13 @@ export default function AccountPage() {
   const signInWithGoogle = useCallback(async () => {
     const client = getSupabase(); if (!client) return;
     setBusy(true); setNotice(null);
-    const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/account` } });
-    if (error) { setNotice({ tone: "error", text: "Google sign-in is unavailable right now. Please try again." }); setBusy(false); }
+    try {
+      const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/account` } });
+      if (error) throw error;
+    } catch {
+      setNotice({ tone: "error", text: "Google sign-in is unavailable right now. Please try again." });
+      setBusy(false);
+    }
   }, []);
 
   const sendEmailLink = useCallback(async (event: FormEvent<HTMLFormElement>) => {
@@ -92,9 +106,15 @@ export default function AccountPage() {
     if (!isValidEmail(email)) { setNotice({ tone: "error", text: "Enter a valid email address." }); return; }
     const address = normalizeEmail(email);
     setBusy(true); setNotice(null);
-    const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true } });
+    try {
+      const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true } });
+      if (error) throw error;
+    } catch {
+      setBusy(false);
+      setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." });
+      return;
+    }
     setBusy(false);
-    if (error) { setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." }); return; }
     setCooldown(COOLDOWN_SECONDS);
     setNotice({ tone: "ok", text: `Check ${address} for your sign-in link.` });
   }, [cooldown, email]);
@@ -104,23 +124,36 @@ export default function AccountPage() {
     const client = getSupabase(); if (!client || !userId) return;
     const name = normalizeDisplayName(displayName);
     setBusy(true); setNotice(null);
-    const { error } = await client.from("profiles").upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" });
+    try {
+      const { error } = await client.from("profiles").upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" });
+      if (error) throw error;
+    } catch {
+      setBusy(false);
+      setNotice({ tone: "error", text: "We could not save your profile. Please try again." });
+      return;
+    }
     setBusy(false);
-    if (error) { setNotice({ tone: "error", text: "We could not save your profile. Please try again." }); return; }
     setDisplayName(name); setNotice({ tone: "ok", text: "Profile saved." });
   }, [displayName, userId]);
 
   const signOut = useCallback(async () => {
     const client = getSupabase(); if (!client) return;
     setBusy(true); setNotice(null);
-    const { error } = await client.auth.signOut();
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) throw error;
+    } catch {
+      setBusy(false);
+      setNotice({ tone: "error", text: "We could not sign you out. Please try again." });
+      return;
+    }
     setBusy(false);
-    if (error) { setNotice({ tone: "error", text: "We could not sign you out. Please try again." }); return; }
     setDisplayName(""); setEmail("");
   }, []);
 
   if (view === "loading") return <Shell><p role="status" aria-live="polite" className="text-base text-[#625b53]">Loading your account…</p></Shell>;
   if (view === "unavailable") return <Shell><Heading eyebrow="Account access" title="Accounts are coming soon." lead="Sign-in is not configured yet. You can still explore Vexnova or contact us directly."/><p className="mt-8 text-sm leading-relaxed text-[#625b53]"><a href="/#solutions" className={linkClass}>Explore our solutions</a>{" "}or{" "}<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>message us on WhatsApp</a>.</p></Shell>;
+  if (view === "error") return <Shell><Heading eyebrow="Account access" title="We could not load your account." lead="Your session could not be checked. This may be a temporary connection issue."/><button type="button" onClick={() => window.location.reload()} className={`${primaryClass} mt-8`}>Try again</button><p className="mt-6 text-sm leading-relaxed text-[#625b53]"><a href="/#hero" className={linkClass}>Return to Vexnova</a>{" "}or{" "}<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>contact support</a>.</p></Shell>;
 
   if (view === "signed-in" && user) return <Shell>
     <Heading eyebrow="Your account" title="Your profile." lead="Manage the display name associated with your Vexnova account."/>

@@ -28,6 +28,24 @@ beforeEach(() => getSupabase.mockReset());
 afterEach(cleanup);
 
 describe("AccountPage", () => {
+
+  it("shows a recoverable error when the session check fails", async () => {
+    const { client } = fakeClient(null);
+    client.auth.getSession.mockRejectedValueOnce(new Error("network unavailable"));
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    expect(await screen.findByText("We could not load your account.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+  it("shows a safe message when sending a magic link rejects", async () => {
+    const { client } = fakeClient(null);
+    client.auth.signInWithOtp.mockRejectedValueOnce(new Error("network unavailable"));
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    fireEvent.change(await screen.findByLabelText("Email address"), { target: { value: "jane@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("We could not send the link.");
+  });
   it("shows an honest unavailable state without Supabase configuration", async () => {
     getSupabase.mockReturnValue(null);
     render(<AccountPage />);
