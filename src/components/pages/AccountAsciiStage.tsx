@@ -84,7 +84,7 @@ export function AccountAsciiStage() {
           );
           const opacity = Math.min(0.95, 0.2 + intensity * 0.78) * shimmer;
           context.fillStyle = `rgba(235, ${Math.round(180 + 55 * intensity)}, ${Math.round(107 + 90 * intensity)}, ${opacity.toFixed(3)})`;
-          context.fillText(GLYPHS[glyphIndex], x, y);
+          context.fillText(GLYPHS.charAt(glyphIndex), x, y);
         }
       }
     };
