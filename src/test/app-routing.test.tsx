@@ -24,19 +24,19 @@ describe("App routing", () => {
     const services = readFileSync(resolve(process.cwd(), "src/components/Services.tsx"), "utf8");
     const about = readFileSync(resolve(process.cwd(), "src/components/About.tsx"), "utf8");
     const team = readFileSync(resolve(process.cwd(), "src/components/Team.tsx"), "utf8");
-    const contact = readFileSync(resolve(process.cwd(), "src/components/Contact.tsx"), "utf8");
 
-    for (const section of ["hero", "solutions", "about", "team", "contact"]) {
+    for (const section of ["hero", "solutions", "about", "team"]) {
       expect(navbar).toContain(`section: "${section}"`);
     }
+    expect(navbar).toContain('label: "Hire Us", section: "work-with-us"');
+    expect(navbar).not.toContain('section: "contact"');
     expect(home).toContain('<section id="hero"');
     expect(services).toContain('id="solutions"');
     expect(about).toContain('id="about"');
     expect(about).toContain('id="exploration-heading"');
     expect(team).toContain('id="team"');
-    expect(contact).toContain('id="contact"');
-    expect(home).toContain("<Contact />");
-    expect(footer).toContain('href="/#contact"');
+    expect(home).not.toContain("Contact");
+    expect(footer).not.toContain('href="/#contact"');
     expect(footer).toContain('href="/#exploration-heading"');
   });
 
