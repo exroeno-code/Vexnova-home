@@ -39,6 +39,11 @@ jobs:
       - name: Run tests
         run: bun run test
 
+      - name: Check Drizzle migration snapshots
+        run: bunx drizzle-kit check
+        env:
+          LOVABLE_DB_MIGRATION_URL: postgresql://localhost:5432/vexnova_snapshot_only
+
       - name: Build production bundle
         run: bun run build
 
