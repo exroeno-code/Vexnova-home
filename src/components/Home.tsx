@@ -3,6 +3,7 @@ import { Hero } from "./Hero";
 import { CinematicExperience } from "./CinematicExperience";
 import { ImmersiveStory } from "./ImmersiveStory";
 import { DeferredSection } from "./DeferredSection";
+import { Contact } from "./Contact";
 
 const Services = lazy(() => import("./Services").then(({ Services }) => ({ default: Services })));
 const About = lazy(() => import("./About").then(({ About }) => ({ default: About })));
@@ -29,6 +30,7 @@ export function Home() {
           <Team />
         </DeferredSection>
       </main>
+      <Contact />
       <DeferredSection id="footer-deferred" label="Site footer" estimatedHeight={520}>
         <Footer />
       </DeferredSection>
