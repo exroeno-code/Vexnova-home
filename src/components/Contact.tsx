@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, MessagesSquare } from 'lucide-react'
 
@@ -59,6 +60,8 @@ export function Contact() {
             </a>
           </div>
         </motion.div>
+
+        <WhatsAppEnquiryForm />
 
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
           <motion.article
@@ -136,5 +139,57 @@ export function Contact() {
         </motion.div>
       </div>
     </section>
+  )
+}
+
+function WhatsAppEnquiryForm() {
+  const [name, setName] = useState('')
+  const [service, setService] = useState('General enquiry')
+  const [details, setDetails] = useState('')
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const message = [
+      'Hello VEXNOVA LABS, I would like to make an enquiry.',
+      `Name: ${name.trim()}`,
+      `Service: ${service}`,
+      `What I need: ${details.trim()}`,
+    ].join('\\n')
+    window.open(`https://wa.me/254798303978?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+  }
+
+  const fieldClass = 'mt-2 min-h-12 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-enquiry-purple'
+
+  return (
+    <form onSubmit={submit} className="mt-10 grid gap-5 rounded-3xl border border-border bg-card p-6 sm:grid-cols-2 sm:p-8" aria-label="WhatsApp enquiry form">
+      <div className="sm:col-span-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Start an enquiry</p>
+        <h3 className="mt-2 text-2xl font-bold tracking-tight">Tell us what you need.</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">This form prepares a message and opens WhatsApp. Nothing is submitted or stored on this website.</p>
+      </div>
+      <label className="block text-sm font-semibold" htmlFor="contact-name">Your name
+        <input id="contact-name" name="name" required maxLength={80} autoComplete="name" value={name} onChange={event => setName(event.target.value)} className={fieldClass} placeholder="Your name" />
+      </label>
+      <label className="block text-sm font-semibold" htmlFor="contact-service">Service
+        <select id="contact-service" name="service" value={service} onChange={event => setService(event.target.value)} className={fieldClass}>
+          <option>General enquiry</option>
+          <option>Computer and network support</option>
+          <option>Digital-skills training</option>
+          <option>Website or software development</option>
+          <option>Automation and AI concepts</option>
+          <option>Hotel or school systems</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label className="block text-sm font-semibold sm:col-span-2" htmlFor="contact-details">What would you like help with?
+        <textarea id="contact-details" name="details" required minLength={10} maxLength={1500} rows={4} value={details} onChange={event => setDetails(event.target.value)} className={fieldClass} placeholder="Briefly describe what you need..." />
+      </label>
+      <div className="sm:col-span-2">
+        <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-enquiry-purple sm:w-auto">
+          Continue in WhatsApp
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </form>
   )
 }
