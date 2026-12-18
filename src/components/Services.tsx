@@ -16,6 +16,12 @@ type FeaturedOffer = Offer & {
   visual: "training" | "computer-support" | "hotel" | "website" | "automation";
 };
 
+type HomepageCategory = {
+  title: string;
+  status: string;
+  summary: string;
+};
+
 const whatsappBase = "https://wa.me/254798303978?text=";
 
 const offers: Offer[] = [
@@ -267,10 +273,25 @@ function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): Featu
   return { ...offer, visual };
 }
 
-const featuredOffers = [
-  selectFeaturedOffer("digital-skills-training", "training"),
-  selectFeaturedOffer("computer-network-repairs", "computer-support"),
-  selectFeaturedOffer("hotel-management-systems", "hotel"),
+const homepageCategories: HomepageCategory[] = [
+  {
+    title: "IT Support & Infrastructure",
+    status: "Available",
+    summary:
+      "Device setup, repairs, office networking, and reliable support for schools and growing businesses.",
+  },
+  {
+    title: "Websites & Business Systems",
+    status: "On request",
+    summary:
+      "Custom websites, booking tools, and dependable software built around how your operations run.",
+  },
+  {
+    title: "AI, Automation & Training",
+    status: "Flagship & Labs",
+    summary:
+      "AI workflow audits, practical automation, and guided digital-skills coaching for teams and individuals.",
+  },
 ];
 
 const productOffers = [
@@ -697,13 +718,42 @@ export function Services() {
           </section>
         ) : (
           <section aria-labelledby="featured-offerings-heading">
-            <h3 id="featured-offerings-heading" className="sr-only">
-              Featured offerings
-            </h3>
-            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
-              {featuredOffers.map((offer) => (
-                <FeaturedCard key={offer.id} offer={offer} />
-              ))}
+            <div className="mx-auto max-w-5xl bg-[#101010] px-5 py-8 text-white sm:px-8 sm:py-10">
+              <h3
+                id="featured-offerings-heading"
+                className="mb-7 text-center text-xl font-semibold tracking-tight sm:text-2xl"
+              >
+                The 3 Homepage Categories
+              </h3>
+              <div
+                aria-hidden="true"
+                className="mb-1 hidden grid-cols-[minmax(0,1fr)_minmax(6.75rem,0.62fr)_minmax(0,2.15fr)] gap-x-6 text-sm font-medium sm:grid lg:gap-x-8"
+              >
+                <span className="border-b border-white/15 pb-4">Category Card</span>
+                <span className="border-b border-white/15 pb-4">Eyebrow</span>
+                <span className="border-b border-white/15 pb-4">Short Card Copy</span>
+              </div>
+              <ul>
+                {homepageCategories.map((category) => (
+                  <li
+                    key={category.title}
+                    className="grid gap-3 border-b border-white/15 py-5 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_minmax(6.75rem,0.62fr)_minmax(0,2.15fr)] sm:gap-x-6 sm:py-4 lg:gap-x-8"
+                  >
+                    <h4 className="text-base font-semibold leading-snug sm:py-1">
+                      {category.title}
+                    </h4>
+                    <p className="sm:py-1">
+                      <span className="sr-only">Status: </span>
+                      <span className="inline-flex rounded-full bg-white/[0.06] px-2 py-1 font-mono text-xs uppercase tracking-wide text-[#A7A7A7]">
+                        {category.status}
+                      </span>
+                    </p>
+                    <p className="text-sm leading-relaxed text-white/90 sm:py-1 sm:text-base">
+                      {category.summary}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
             <section
               aria-labelledby="products-heading"
