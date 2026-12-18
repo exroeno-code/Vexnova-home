@@ -109,8 +109,10 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
 
         {isMobileMenuOpen ? (
           <>
-            <div
-              className="fixed inset-0 z-[80] cursor-pointer bg-black/50 backdrop-blur-md md:hidden"
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              className="fixed inset-0 z-[80] cursor-pointer bg-black/50 backdrop-blur-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <div
