@@ -8,6 +8,7 @@ const navigationItems = [
   { label: "Solutions", section: "solutions" },
   { label: "About", section: "about" },
   { label: "Team", section: "team" },
+  { label: "Join Us", section: "join-us" },
   { label: "Hire Us", section: "work-with-us" },
 ];
 
@@ -22,7 +23,11 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
   const hasSolidBackground = forceSolid || isScrolled;
   const navText = hasSolidBackground ? "text-hero-nav-foreground" : "text-white";
   const navHover = hasSolidBackground ? "hover:text-hero-nav-foreground/70" : "hover:text-white/70";
-  const hrefForSection = (section: string) => section === "work-with-us" ? "/work-with-us" : `${isHome ? "" : "/"}#${section}`;
+  const hrefForSection = (section: string) => {
+    if (section === "work-with-us") return "/work-with-us";
+    if (section === "join-us") return "/team";
+    return `${isHome ? "" : "/"}#${section}`;
+  };
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -50,10 +55,7 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
   return (
     <>
       <>
-        <nav
-          className="fixed left-0 right-0 top-0 z-[110] w-full"
-          aria-label="Main navigation"
-        >
+        <nav className="fixed left-0 right-0 top-0 z-[110] w-full" aria-label="Main navigation">
           <div
             className={`flex h-16 w-full items-center border-b px-[clamp(1.25rem,5vw,4.5rem)] transition-colors duration-300 ${hasSolidBackground ? "border-black/10 bg-hero-nav-bg shadow-sm" : "border-white/20 bg-transparent shadow-none"}`}
           >
@@ -81,12 +83,6 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
               </div>
 
               <div className="relative flex items-center gap-2 sm:gap-3">
-                <a
-                  href="/team"
-                  className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-hero-accent px-5 text-sm font-semibold text-white transition hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent focus-visible:ring-offset-2 md:inline-flex"
-                >
-                  Join Us
-                </a>
                 <a
                   href="/account"
                   aria-label="Account"
@@ -153,14 +149,6 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
                       </a>
                     ))}
                   </div>
-
-                  <a
-                    href="/team"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-hero-accent px-6 py-3 font-semibold text-white transition hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent focus-visible:ring-offset-2 active:brightness-90"
-                  >
-                    Join Us
-                  </a>
 
                   <button
                     onClick={() => {
