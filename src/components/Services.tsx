@@ -308,7 +308,7 @@ function FeaturedVisual({
           title={`${offer.title} interactive demonstration`}
           loading="lazy"
           allow="autoplay; fullscreen; picture-in-picture"
-          sandbox="allow-scripts allow-forms allow-popups allow-same-origin"
+          sandbox="allow-scripts allow-forms allow-popups"
           scrolling="no"
           referrerPolicy="no-referrer"
           className="block h-full w-full border-0"
