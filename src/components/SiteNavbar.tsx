@@ -82,6 +82,12 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
 
               <div className="relative flex items-center gap-2 sm:gap-3">
                 <a
+                  href="/team"
+                  className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-hero-accent px-5 text-sm font-semibold text-white transition hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent focus-visible:ring-offset-2 md:inline-flex"
+                >
+                  Join Us
+                </a>
+                <a
                   href="/account"
                   aria-label="Account"
                   title="Account"
@@ -148,6 +154,14 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
                     ))}
                   </div>
 
+                  <a
+                    href="/team"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-hero-accent px-6 py-3 font-semibold text-white transition hover:brightness-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent focus-visible:ring-offset-2 active:brightness-90"
+                  >
+                    Join Us
+                  </a>
+
                   <button
                     onClick={() => {
                       if (isHome) {
@@ -159,7 +173,7 @@ export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarPro
                       }
                       setIsMobileMenuOpen(false);
                     }}
-                    className="gentle-animation mt-8 cursor-pointer rounded-full bg-hero-accent px-6 py-3 font-semibold text-white hover:brightness-95 active:brightness-90"
+                    className="gentle-animation mt-3 cursor-pointer rounded-full bg-hero-accent px-6 py-3 font-semibold text-white hover:brightness-95 active:brightness-90"
                   >
                     Explore Solutions
                   </button>
