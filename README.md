@@ -1,6 +1,6 @@
 # Vexnova Labs
 
-Marketing site for Vexnova Labs: product showcases, services, a mission and vision page, legal pages and a contact section with a direct WhatsApp enquiry link.
+Marketing site for VEXNOVA LABS: company information, services and their availability, product demonstrations, a mission and vision page, legal pages, direct WhatsApp enquiries, and a Supabase-backed account/profile page.
 
 Live site: https://vexnovalabs.vercel.app
 
@@ -8,10 +8,10 @@ Live site: https://vexnovalabs.vercel.app
 
 - [TanStack Start](https://tanstack.com/start) with React 19 and file-based routing
 - TypeScript
-- Tailwind CSS 4 with Radix UI primitives (shadcn/ui conventions, see `components.json`)
+- Tailwind CSS 4 with Radix UI primitives
 - Framer Motion for animation
 - Vite, with Vitest for tests
-- Supabase and Drizzle configuration for backend integrations
+- Supabase Auth and a private, row-level-secured profile table
 
 ## Getting started
 
@@ -26,23 +26,35 @@ The dev server runs on http://localhost:8080.
 
 ## Scripts
 
-| Command              | What it does                 |
-| -------------------- | ---------------------------- |
-| `bun run dev`        | Start the dev server         |
-| `bun run build`      | Production build             |
-| `bun run preview`    | Preview the production build |
-| `bun run test`       | Run the test suite once      |
-| `bun run test:watch` | Run tests in watch mode      |
-| `bun run lint`       | Lint with ESLint             |
-| `bun run format`     | Format with Prettier         |
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Start the dev server |
+| `bun run build` | Production build |
+| `bun run preview` | Preview the production build |
+| `bun run test` | Run the test suite once |
+| `bun run lint` | Lint the application |
+| `bun run audit:performance` | Run the configured Lighthouse performance audit |
+
+## Accounts
+
+The `/account` page supports Google OAuth and passwordless email sign-in links. Signed-in visitors can edit their own display name. The existing migration `drizzle/migrations/0000_create_private_profiles.sql` enables row-level security on `public.profiles`.
+
+Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel and local `.env.local`. Never expose a service-role key in a browser variable. Follow [docs/account-setup.md](docs/account-setup.md) for Supabase redirect URLs, Google OAuth and SMTP setup. Without the public variables, the account route shows an explicit unavailable state.
+
+## Enquiries and previews
+
+The contact form prepares a service-specific message and opens WhatsApp; it does not store or submit enquiries to a Vexnova server. Visitors can also use the direct WhatsApp and email links.
+
+The Blendy and HAVEN routes are interactive demonstrations, not live customer services. Hotel management is shown as a proposed offering and intentionally has no product demo yet. See [PRODUCT_PREVIEWS.md](PRODUCT_PREVIEWS.md).
 
 ## Project layout
 
-- `src/components`: page sections; `Home.tsx` composes the single-page home
-- `src/routes`: file-based routes that wrap the page components
-- `src/lib`: shared helpers, including media lookup and SEO
-- `src/assets/media`: photo and video references (served from a CDN)
-- `public/previews`: static demo sites embedded on the product cards, see [PRODUCT_PREVIEWS.md](PRODUCT_PREVIEWS.md)
-- `supabase`, `drizzle`: backend configuration and migrations
+- `src/components`: homepage sections and reusable UI
+- `src/routes`: file-based routes
+- `src/lib`: shared helpers, Supabase client and SEO metadata
+- `src/assets/media`: photo and video references
+- `public/previews`: static product demonstrations
+- `drizzle/migrations`: database migrations
+- `docs`: contributor and setup notes
 
 More notes for contributors are in [docs/project-conventions.md](docs/project-conventions.md).
