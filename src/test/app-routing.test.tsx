@@ -13,7 +13,7 @@ function match(path: string) {
 
 describe("App routing", () => {
   it("matches the homepage", () => expect(match("/")).not.toBe(rootRouteId));
-  it("matches the Work With Us page", () => expect(match("/work-with-us")).toBe("/work-with-us"));
+  it("matches the Hire Us page", () => expect(match("/work-with-us")).toBe("/work-with-us"));
   it.each(publicRoutes)("matches the public route %s", path => expect(match(path)).not.toBe(rootRouteId));
   it("matches the account route", () => expect(match("/account")).toBe("/account"));
   it("keeps the account route out of the indexable sitemap", () => {

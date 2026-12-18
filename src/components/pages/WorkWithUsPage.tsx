@@ -151,7 +151,7 @@ export default function WorkWithUsPage() {
           <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
             <motion.div {...reveal()} className="max-w-4xl">
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-white/70">
-                Work with VexNova
+                Hire Us
               </p>
               <h1
                 id="work-with-us-heading"

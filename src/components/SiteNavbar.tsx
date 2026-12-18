@@ -8,7 +8,7 @@ const navigationItems = [
   { label: "Solutions", section: "solutions" },
   { label: "About", section: "about" },
   { label: "Team", section: "team" },
-  { label: "Join us", section: "work-with-us" },
+  { label: "Hire Us", section: "work-with-us" },
   { label: "Hire Us", section: "contact" },
 ];
 
