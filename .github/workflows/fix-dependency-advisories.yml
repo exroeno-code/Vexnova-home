@@ -24,7 +24,7 @@ jobs:
           bun-version: 1.4.5
 
       - name: Install locked dependencies
-        run: bun ci
+        run: bun install
 
       - name: Apply safe fixes within declared ranges
         run: bun audit fix
