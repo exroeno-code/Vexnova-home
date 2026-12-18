@@ -85,6 +85,11 @@ jobs:
           fs.writeFileSync(journalPath, JSON.stringify(journal, null, 2) + "\n");
           NODE
 
+      - name: Validate the migration snapshot chain
+        run: bunx drizzle-kit check
+        env:
+          LOVABLE_DB_MIGRATION_URL: postgresql://localhost:5432/vexnova_snapshot_only
+
       - name: Commit generated metadata
         run: |
           git config user.name "github-actions[bot]"
