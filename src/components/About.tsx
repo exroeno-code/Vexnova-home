@@ -1,5 +1,3 @@
-import { mediaUrl } from "@/lib/media";
-
 const explorationAreas = [
   {
     title: "AI and useful software",
@@ -24,22 +22,15 @@ const principles = [
     title: "Start with a real need",
     description:
       "Understand the people, problem, and current way of working before proposing technology.",
-    image: "/images/how-we-work-real-need.webp",
-    imageAlt:
-      "Create Innovate graphic introducing the idea of starting with a real need.",
   },
   {
     title: "Keep the scope clear",
     description: "Agree what will be delivered, what it costs, and each side’s responsibilities.",
-    image: "/images/how-we-work-scope-control-strategies.webp",
-    imageAlt: "Infographic showing seven strategies for controlling project scope creep.",
   },
   {
     title: "Build with care",
     description:
       "Test the work, consider privacy and safety, and hand it over with clear next steps.",
-    image: "/images/services/hotel-management-featured.jpg",
-    imageAlt: "Illustrative photo of hotel staff reviewing operations at a reception desk.",
   },
 ];
 
@@ -82,30 +73,27 @@ export function About() {
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               How we work
             </p>
-            <div className="mt-4 grid gap-3">
-              {principles.map((principle) => (
-                <article
+            <ol className="mt-4 grid gap-3">
+              {principles.map((principle, index) => (
+                <li
                   key={principle.title}
-                  className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-4 rounded-3xl bg-[#F7F6F2] p-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-5 sm:p-5"
+                  className="flex items-start gap-4 rounded-3xl border border-border bg-card p-5"
                 >
-                  <img
-                    src={mediaUrl(principle.image)}
-                    alt={principle.imageAlt}
-                    width={96}
-                    height={96}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-20 w-20 rounded-2xl object-cover sm:h-24 sm:w-24"
-                  />
-                  <div>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F6F2] font-mono text-xs font-semibold text-[#6B5000]"
+                  >
+                    0{index + 1}
+                  </span>
+                  <div className="min-w-0">
                     <h3 className="text-base font-semibold text-foreground">{principle.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {principle.description}
                     </p>
                   </div>
-                </article>
+                </li>
               ))}
-            </div>
+            </ol>
           </article>
         </div>
 
