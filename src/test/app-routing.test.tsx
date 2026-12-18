@@ -28,7 +28,7 @@ describe("App routing", () => {
     for (const section of ["hero", "solutions", "about", "team"]) {
       expect(navbar).toContain(`section: "${section}"`);
     }
-    expect(navbar).toContain('label: "Hire Us", section: "work-with-us"');
+    expect(navbar).toContain('label: "Join Us", section: "work-with-us"');
     expect(navbar).not.toContain('section: "contact"');
     expect(home).toContain('<section id="hero"');
     expect(services).toContain('id="solutions"');
