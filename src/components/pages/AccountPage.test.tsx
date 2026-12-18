@@ -1,0 +1,80 @@
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import AccountPage from "./AccountPage";
+
+vi.mock("./AccountAsciiStage", () => ({ AccountAsciiStage: () => null }));
+const getSupabase = vi.fn();
+vi.mock("@/lib/supabase", () => ({ getSupabase: () => getSupabase() }));
+
+type FakeSession = { user: { id: string; email: string; user_metadata: Record<string, unknown> } } | null;
+function fakeClient(session: FakeSession, savedName: string | null = null) {
+  const upsert = vi.fn().mockResolvedValue({ error: null });
+  const client = {
+    auth: {
+      getSession: vi.fn().mockResolvedValue({ data: { session } }),
+      onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
+      signInWithOAuth: vi.fn().mockResolvedValue({ error: null }),
+      signInWithOtp: vi.fn().mockResolvedValue({ error: null }),
+      signOut: vi.fn().mockResolvedValue({ error: null }),
+    },
+    from: vi.fn().mockReturnValue({
+      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: savedName === null ? null : { display_name: savedName }, error: null }) }) }),
+      upsert,
+    }),
+  };
+  return { client, upsert };
+}
+beforeEach(() => getSupabase.mockReset());
+afterEach(cleanup);
+
+describe("AccountPage", () => {
+  it("shows an honest unavailable state without Supabase configuration", async () => {
+    getSupabase.mockReturnValue(null);
+    render(<AccountPage />);
+    expect(await screen.findByText("Accounts are coming soon.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /google/i })).toBeNull();
+  });
+  it("offers Google sign-in when configured", async () => {
+    const { client } = fakeClient(null);
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    fireEvent.click(await screen.findByRole("button", { name: /continue with google/i }));
+    await waitFor(() => expect(client.auth.signInWithOAuth).toHaveBeenCalledWith(expect.objectContaining({ provider: "google" })));
+  });
+  it("validates email and sends a magic link", async () => {
+    const { client } = fakeClient(null);
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    const input = await screen.findByLabelText("Email address");
+    fireEvent.change(input, { target: { value: "not-an-email" } });
+    fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+    expect((await screen.findByRole("alert")).textContent).toMatch(/valid email/i);
+    expect(client.auth.signInWithOtp).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: " Jane@Example.com " } });
+    fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+    await waitFor(() => expect(client.auth.signInWithOtp).toHaveBeenCalledWith(expect.objectContaining({ email: "jane@example.com" })));
+    expect(await screen.findByText(/check jane@example.com/i)).toBeTruthy();
+  });
+  it("loads, updates and signs out of a profile", async () => {
+    const session: FakeSession = { user: { id: "user-1", email: "jane@example.com", user_metadata: {} } };
+    const { client, upsert } = fakeClient(session, "Jane");
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    const name = await screen.findByLabelText("Display name") as HTMLInputElement;
+    await waitFor(() => expect(name.value).toBe("Jane"));
+    fireEvent.change(name, { target: { value: "  Jane   Wanjiku " } });
+    fireEvent.click(screen.getByRole("button", { name: /save profile/i }));
+    await waitFor(() => expect(upsert).toHaveBeenCalledWith({ user_id: "user-1", display_name: "Jane Wanjiku" }, { onConflict: "user_id" }));
+    expect(await screen.findByText("Profile saved.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
+    await waitFor(() => expect(client.auth.signOut).toHaveBeenCalled());
+  });
+  it("uses provider metadata when no profile row exists", async () => {
+    const session: FakeSession = { user: { id: "user-2", email: "a@b.co", user_metadata: { full_name: "Amina Otieno" } } };
+    const { client } = fakeClient(session, null);
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    const name = await screen.findByLabelText("Display name") as HTMLInputElement;
+    await waitFor(() => expect(name.value).toBe("Amina Otieno"));
+  });
+});
