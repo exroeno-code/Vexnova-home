@@ -1,4 +1,3 @@
-import "vitest";
 import "@testing-library/jest-dom/vitest";
 
 class TestIntersectionObserver implements IntersectionObserver {
