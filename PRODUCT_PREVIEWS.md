@@ -13,4 +13,4 @@ Hotel management systems are a proposed VEXNOVA LABS offering. There is currentl
 
 The older `public/previews/business/` static site is not mapped to the Blendy or HAVEN cards. Do not silently substitute it for either product demonstration.
 
-For Vite-based demos, build with `base: "./"` so CSS, JavaScript, images, fonts and video load from the preview folder. Keep each demo self-contained. The parent page embeds demos in a sandboxed iframe and also provides a click-to-open link. Review any future demo that requires authentication, same-origin APIs, persistent storage or additional browser privileges before changing the sandbox.
+For Vite-based demos, build with `base: "./"` so CSS, JavaScript, images, fonts and video load from the preview folder. Keep each demo self-contained. The parent page embeds demos in a sandboxed iframe without same-origin access and also provides a click-to-open link. The demos are static and do not depend on parent-site authentication or persistent browser storage. Review any future demo that requires authentication, same-origin APIs, persistent storage or additional browser privileges before changing the sandbox.
