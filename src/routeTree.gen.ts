@@ -16,7 +16,9 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkWithUsRouteImport } from './routes/work-with-us'
+import { Route as ServicesAiAutomationTrainingRouteImport } from './routes/services/ai-automation-training'
 import { Route as ServicesItSupportRouteImport } from './routes/services/it-support'
+import { Route as ServicesWebsitesBusinessSystemsRouteImport } from './routes/services/websites-business-systems'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,11 +55,23 @@ const WorkWithUsRoute = WorkWithUsRouteImport.update({
   path: '/work-with-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesAiAutomationTrainingRoute =
+  ServicesAiAutomationTrainingRouteImport.update({
+    id: '/services/ai-automation-training',
+    path: '/services/ai-automation-training',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesItSupportRoute = ServicesItSupportRouteImport.update({
   id: '/services/it-support',
   path: '/services/it-support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesWebsitesBusinessSystemsRoute =
+  ServicesWebsitesBusinessSystemsRouteImport.update({
+    id: '/services/websites-business-systems',
+    path: '/services/websites-business-systems',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,7 +81,9 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
+  '/services/ai-automation-training': typeof ServicesAiAutomationTrainingRoute
   '/services/it-support': typeof ServicesItSupportRoute
+  '/services/websites-business-systems': typeof ServicesWebsitesBusinessSystemsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +93,9 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
+  '/services/ai-automation-training': typeof ServicesAiAutomationTrainingRoute
   '/services/it-support': typeof ServicesItSupportRoute
+  '/services/websites-business-systems': typeof ServicesWebsitesBusinessSystemsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,7 +106,9 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
+  '/services/ai-automation-training': typeof ServicesAiAutomationTrainingRoute
   '/services/it-support': typeof ServicesItSupportRoute
+  '/services/websites-business-systems': typeof ServicesWebsitesBusinessSystemsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,7 +120,9 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/work-with-us'
+    | '/services/ai-automation-training'
     | '/services/it-support'
+    | '/services/websites-business-systems'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,7 +132,9 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/work-with-us'
+    | '/services/ai-automation-training'
     | '/services/it-support'
+    | '/services/websites-business-systems'
   id:
     | '__root__'
     | '/'
@@ -120,7 +144,9 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/work-with-us'
+    | '/services/ai-automation-training'
     | '/services/it-support'
+    | '/services/websites-business-systems'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,7 +157,9 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   WorkWithUsRoute: typeof WorkWithUsRoute
+  ServicesAiAutomationTrainingRoute: typeof ServicesAiAutomationTrainingRoute
   ServicesItSupportRoute: typeof ServicesItSupportRoute
+  ServicesWebsitesBusinessSystemsRoute: typeof ServicesWebsitesBusinessSystemsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -185,11 +213,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkWithUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/ai-automation-training': {
+      id: '/services/ai-automation-training'
+      path: '/services/ai-automation-training'
+      fullPath: '/services/ai-automation-training'
+      preLoaderRoute: typeof ServicesAiAutomationTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/it-support': {
       id: '/services/it-support'
       path: '/services/it-support'
       fullPath: '/services/it-support'
       preLoaderRoute: typeof ServicesItSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/websites-business-systems': {
+      id: '/services/websites-business-systems'
+      path: '/services/websites-business-systems'
+      fullPath: '/services/websites-business-systems'
+      preLoaderRoute: typeof ServicesWebsitesBusinessSystemsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -203,7 +245,9 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   WorkWithUsRoute: WorkWithUsRoute,
+  ServicesAiAutomationTrainingRoute: ServicesAiAutomationTrainingRoute,
   ServicesItSupportRoute: ServicesItSupportRoute,
+  ServicesWebsitesBusinessSystemsRoute: ServicesWebsitesBusinessSystemsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

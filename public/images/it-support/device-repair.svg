@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="35" x2="1110" y2="770" gradientUnits="userSpaceOnUse"><stop stop-color="#E9EDF0"/><stop offset="1" stop-color="#D7E0E4"/></linearGradient>
+    <linearGradient id="panel" x1="364" y1="203" x2="830" y2="551" gradientUnits="userSpaceOnUse"><stop stop-color="#314A60"/><stop offset="1" stop-color="#172C3D"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="32" fill="url(#bg)"/>
+  <circle cx="191" cy="178" r="78" fill="#D99A65" opacity=".24"/>
+  <circle cx="1012" cy="641" r="120" fill="#74918B" opacity=".16"/>
+  <rect x="157" y="613" width="886" height="24" rx="12" fill="#394D58" opacity=".16"/>
+  <rect x="262" y="588" width="676" height="27" rx="13.5" fill="#A66B49"/>
+  <rect x="372" y="206" width="458" height="336" rx="24" fill="#253B4E"/>
+  <rect x="391" y="225" width="420" height="298" rx="14" fill="url(#panel)"/>
+  <path d="M391 425C476 388 505 431 571 393C638 355 690 409 752 370C775 356 796 353 811 358V523H391V425Z" fill="#456B7A"/>
+  <path d="M391 462C457 430 505 468 570 440C641 408 707 456 811 412V523H391V462Z" fill="#D98A52"/>
+  <circle cx="601" cy="250" r="8" fill="#D8E1E6" opacity=".75"/>
+  <path d="M345 544H857L914 581C921 586 916 597 907 597H295C286 597 281 586 288 581L345 544Z" fill="#BCC7CC"/>
+  <path d="M478 554H724L749 579H453L478 554Z" fill="#96A5AC"/>
+  <rect x="460" y="566" width="278" height="4" rx="2" fill="#71838C"/>
+  <circle cx="904" cy="267" r="57" fill="#F5EBDD" stroke="#D28A58" stroke-width="14"/>
+  <path d="M945 309L1003 367" stroke="#D28A58" stroke-width="22" stroke-linecap="round"/>
+  <path d="M545 308L654 417" stroke="#E0A15F" stroke-width="20" stroke-linecap="round"/>
+  <path d="M653 308L545 417" stroke="#E0A15F" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="599" cy="362" r="78" stroke="#F2C184" stroke-width="5" stroke-dasharray="8 14" opacity=".86"/>
+  <rect x="222" y="395" width="76" height="130" rx="15" fill="#F4F1EA"/>
+  <rect x="239" y="413" width="42" height="70" rx="5" fill="#D5E1E4"/>
+  <circle cx="260" cy="502" r="6" fill="#D99A65"/>
+</svg>

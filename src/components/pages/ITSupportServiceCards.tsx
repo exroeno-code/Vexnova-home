@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { mediaUrl } from "@/lib/media";
 import "./ITSupportServiceCards.css";
 
 type SupportService = {
@@ -26,8 +25,8 @@ const services: SupportService[] = [
     scopeLabel: "Service focus",
     scope: "Computer setup",
     details: ["The listed service is computer setup & configuration."],
-    image: "/images/computer-setup.jpg",
-    imageAlt: "Computer equipment prepared for setup and configuration.",
+    image: "/images/it-support/computer-setup.svg",
+    imageAlt: "Illustration of a desktop computer prepared for setup and configuration.",
     imageCaption: "Computer setup",
     tone: "it-support-card--one",
   },
@@ -39,8 +38,8 @@ const services: SupportService[] = [
     scopeLabel: "Service focus",
     scope: "Hardware + software",
     details: ["Hardware/software troubleshooting & repairs."],
-    image: "/images/hardware-repair.jpg",
-    imageAlt: "Computer hardware being inspected for repair.",
+    image: "/images/it-support/device-repair.svg",
+    imageAlt: "Illustration of a computer being inspected and repaired.",
     imageCaption: "Troubleshooting & repairs",
     tone: "it-support-card--two",
   },
@@ -55,8 +54,8 @@ const services: SupportService[] = [
       "Network installation for schools, offices, and small businesses.",
       "Ongoing maintenance & on-site support in Kakamega and surrounding areas.",
     ],
-    image: "/images/network-cabling.jpg",
-    imageAlt: "Network cabling arranged for an installation.",
+    image: "/images/it-support/network-installation.svg",
+    imageAlt: "Illustration of a network switch connected to Ethernet cables.",
     imageCaption: "Network installation",
     tone: "it-support-card--three",
   },
@@ -104,7 +103,7 @@ function ServiceCard({ service }: { service: SupportService }) {
         />
         <figure className="absolute inset-0 overflow-hidden rounded-[0.375rem] bg-[oklch(0.212_0.058_38/0.2)] shadow-[0_4px_12px_oklch(0.212_0.058_38/0.24)]">
           <img
-            src={mediaUrl(service.image)}
+            src={service.image}
             alt={service.imageAlt}
             width={1200}
             height={870}

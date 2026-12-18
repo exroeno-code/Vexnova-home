@@ -63,18 +63,31 @@ const homepageJsonLd = {
 };
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...createPageSeoHead({
+  head: () => {
+    const seo = createPageSeoHead({
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
       path: "/",
-    }),
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(homepageJsonLd),
-      },
-    ],
-  }),
+    });
+
+    return {
+      ...seo,
+      links: [
+        ...(seo.links ?? []),
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;600&display=swap",
+        },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(homepageJsonLd),
+        },
+      ],
+    };
+  },
   component: Home,
 });
