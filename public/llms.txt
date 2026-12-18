@@ -1,0 +1,61 @@
+# VEXNOVA LABS
+
+> Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.
+
+VEXNOVA LABS is a technology company based in Kenya. The website describes current service availability and proposed concepts; an enquiry is required to confirm scope and availability.
+
+## Official website
+
+- Homepage: https://vexnovalabs.vercel.app/
+- Services and solutions: https://vexnovalabs.vercel.app/#solutions
+- About: https://vexnovalabs.vercel.app/#about
+- Mission and vision: https://vexnovalabs.vercel.app/mission-vision
+- Team: https://vexnovalabs.vercel.app/team
+- Work with us: https://vexnovalabs.vercel.app/work-with-us
+- Contact: https://vexnovalabs.vercel.app/#contact
+
+## Enquiries
+
+- WhatsApp: https://wa.me/254798303978
+- Email: vexnovaservice@gmail.com
+
+The website contact form prepares a message and opens WhatsApp. It does not store enquiries on the website.
+
+## Current service information
+
+- Computer setup, network installation, and repairs: available on request; scope is confirmed after an enquiry.
+- Online computer classes and digital-skills training: enquire for current schedule, fees, and details.
+- Trading education: concept stage; dates and course details are not confirmed.
+
+## Proposed and early-stage concepts
+
+The following are not presented as operational products or guaranteed available services:
+
+- Hotel management systems: proposed; no hotel demo is currently published.
+- School management systems: proposed.
+- Payment and money-management systems: proposed.
+- Restaurant and café website concepts: proposed.
+- HAVEN smart-home automation concept: proposed.
+- Business software setup and integration: proposed.
+- IT, cloud, and basic cybersecurity support: proposed.
+- AI assistant: idea-stage waitlist.
+- Online trading: idea only.
+- Systems for loan providers: enquire about scope and availability; no partner relationship is implied by examples on the website.
+
+## Product demonstrations
+
+- Blendy: https://vexnovalabs.vercel.app/previews/blendy/index.html — interactive website demonstration only; it does not process live orders.
+- HAVEN: https://vexnovalabs.vercel.app/previews/haven/index.html — interactive dashboard demonstration only; it does not connect to physical devices.
+- Hotel management: no demo is currently available.
+
+## Accounts
+
+- Account page: https://vexnovalabs.vercel.app/account
+- Supports Google OAuth and passwordless email sign-in links when Supabase is configured.
+- Signed-in visitors can edit their own profile display name.
+- The account page is separate from any staff support inbox or client request-management system.
+
+## Legal information
+
+- Privacy policy: https://vexnovalabs.vercel.app/privacy
+- Terms of service: https://vexnovalabs.vercel.app/terms

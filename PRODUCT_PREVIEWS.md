@@ -1,14 +1,16 @@
-# Product card website previews
+# Product demonstrations
 
-The Hotel management systems and Business websites cards can embed two separate static site builds from this repository:
+The services page embeds two static demonstrations from this repository:
 
-- Hotel preview: `public/previews/hotel/`
-- Business website preview: `public/previews/business/`
+| Demonstration | Files | How it is presented |
+| --- | --- | --- |
+| Blendy | `public/previews/blendy/index.html` | Restaurant and café website concept |
+| HAVEN | `public/previews/haven/index.html` | Smart-home automation dashboard concept |
 
-Place the contents of each production build directly in its folder, with `index.html` at the folder root. For Vite-based demos, build with `base: "./"` so CSS, JavaScript, images, fonts, and video load from that preview folder rather than Vexnova's root. Keep each site self-contained; do not copy only its source files and expect the parent site to build it automatically.
+Both are demonstrations only. They do not process live orders, connect to physical devices, or represent an operational customer service. Each card provides an option to open the demonstration in a separate tab.
 
-Once the builds are present, set the corresponding values in `productPreviewSources` in `src/components/Services.tsx` to `/previews/hotel/` and `/previews/business/`. The existing hotel photo and VEXNOVA WEB graphic remain as fallbacks until their URLs are configured. The preview source is applied only to the two product cards; the featured hotel-service card is unaffected.
+Hotel management systems are a proposed VEXNOVA LABS offering. There is currently no hotel-management preview build in `public/previews/hotel/`; the folder is intentionally empty and the hotel card must not show a demo button until a real build is added and reviewed.
 
-The embedded frame is 4:3 and sandboxed: scripts, forms, and popups are enabled, but the embedded site is not granted same-origin access to the Vexnova page. Static demos should work in this setup. If either site depends on authentication, local storage, same-origin APIs, or other browser privileges, send its source or hosted URL so the embedding approach can be reviewed. Hosted sites must permit framing through their security headers; if they do not, use a click-to-open preview instead.
+The older `public/previews/business/` static site is not mapped to the Blendy or HAVEN cards. Do not silently substitute it for either product demonstration.
 
-No website content is embedded until the actual builds or URLs are provided and reviewed.
+For Vite-based demos, build with `base: "./"` so CSS, JavaScript, images, fonts and video load from the preview folder. Keep each demo self-contained. The parent page embeds demos in a sandboxed iframe without same-origin access and also provides a click-to-open link. The demos are static and do not depend on parent-site authentication or persistent browser storage. Review any future demo that requires authentication, same-origin APIs, persistent storage or additional browser privileges before changing the sandbox.

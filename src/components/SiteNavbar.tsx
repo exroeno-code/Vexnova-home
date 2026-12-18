@@ -8,7 +8,7 @@ const navigationItems = [
   { label: "Solutions", section: "solutions" },
   { label: "About", section: "about" },
   { label: "Team", section: "team" },
-  { label: "Join us", section: "team" },
+  { label: "Join us", section: "work-with-us" },
   { label: "Work with us", section: "contact" },
 ];
 
@@ -21,7 +21,7 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navText = isScrolled ? "text-hero-nav-foreground" : "text-white";
   const navHover = isScrolled ? "hover:text-hero-nav-foreground/70" : "hover:text-white/70";
-  const hrefForSection = (section: string) => `${isHome ? "" : "/"}#${section}`;
+  const hrefForSection = (section: string) => section === "work-with-us" ? "/work-with-us" : `${isHome ? "" : "/"}#${section}`;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -109,8 +109,10 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
 
         {isMobileMenuOpen ? (
           <>
-            <div
-              className="fixed inset-0 z-[80] cursor-pointer bg-black/50 backdrop-blur-md md:hidden"
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              className="fixed inset-0 z-[80] cursor-pointer bg-black/50 backdrop-blur-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <div
