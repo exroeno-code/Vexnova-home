@@ -64,6 +64,8 @@ export default function AccountPage() {
   ] ?? "";
   const [displayName, setDisplayName] = useState("");
   const [profileReady, setProfileReady] = useState(false);
+  const [profileLoadError, setProfileLoadError] = useState(false);
+  const [profileRetryCount, setProfileRetryCount] = useState(0);
 
   useEffect(() => {
     const client = getSupabase();
@@ -99,16 +101,25 @@ export default function AccountPage() {
     if (!client || !userId) { setProfileReady(false); return; }
     let active = true;
     setProfileReady(false);
+    setProfileLoadError(false);
     void Promise.resolve(client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle()).then(({ data, error }) => {
       if (!active) return;
-      if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; }
+      if (error) {
+        setProfileLoadError(true);
+        setNotice({ tone: "error", text: "We could not load your profile. Please try again." });
+        return;
+      }
       setDisplayName(data?.display_name ?? suggestedName);
+      setProfileLoadError(false);
       setProfileReady(true);
     }).catch(() => {
-      if (active) setNotice({ tone: "error", text: "We could not load your profile. Check your connection and try again." });
+      if (active) {
+        setProfileLoadError(true);
+        setNotice({ tone: "error", text: "We could not load your profile. Check your connection and try again." });
+      }
     });
     return () => { active = false; };
-  }, [userId, suggestedName]);
+  }, [userId, suggestedName, profileRetryCount]);
 
   useEffect(() => {
     if (!turnstileSiteKey || view !== "signed-out") return;
@@ -254,7 +265,7 @@ export default function AccountPage() {
   if (view === "signed-in" && user) return <Shell>
     <Heading eyebrow="Your account" title="Your profile." lead="Manage the display name associated with your Vexnova account."/>
     <div className="mt-8 flex items-center gap-4"><span aria-hidden="true" className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#191713] text-lg font-bold text-white">{initialsFor(normalizeDisplayName(displayName), user.email)}</span><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#80663d]">Signed in as</p><p className="truncate text-base font-semibold">{user.email || "Your account"}</p></div></div>
-    <form onSubmit={saveProfile} className="mt-8 grid gap-5" autoComplete="off"><div className="grid gap-2"><label htmlFor="profile-display-name" className="text-sm font-semibold">Display name</label><input id="profile-display-name" name="displayName" type="text" autoComplete="nickname" maxLength={DISPLAY_NAME_MAX_LENGTH} disabled={!profileReady} value={displayName} onChange={event => setDisplayName(event.target.value)} placeholder="How should we address you?" className={inputClass}/><p className="text-xs leading-relaxed text-[#746c63]">Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.</p></div><button type="submit" disabled={busy || !profileReady} className={primaryClass}>{busy ? "Saving…" : "Save profile"}</button><StatusLine notice={notice}/></form>
+    <form onSubmit={saveProfile} className="mt-8 grid gap-5" autoComplete="off"><div className="grid gap-2"><label htmlFor="profile-display-name" className="text-sm font-semibold">Display name</label><input id="profile-display-name" name="displayName" type="text" autoComplete="nickname" maxLength={DISPLAY_NAME_MAX_LENGTH} disabled={!profileReady} value={displayName} onChange={event => setDisplayName(event.target.value)} placeholder="How should we address you?" className={inputClass}/><p className="text-xs leading-relaxed text-[#746c63]">Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.</p>{profileLoadError ? <button type="button" disabled={busy} onClick={() => { setNotice(null); setProfileRetryCount((attempt) => attempt + 1); }} className={`${linkClass} text-sm`}>Retry loading profile</button> : null}</div><button type="submit" disabled={busy || !profileReady} className={primaryClass}>{busy ? "Saving…" : "Save profile"}</button><StatusLine notice={notice}/></form>
     <button type="button" onClick={signOut} disabled={busy} className={`${secondaryClass} mt-3`}><LogOut size={18} aria-hidden="true"/>Sign out</button>
   </Shell>;
 
