@@ -1,13 +1,34 @@
 import { LogOut } from "lucide-react";
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DISPLAY_NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, initialsFor, isValidEmail, normalizeDisplayName, normalizeEmail, suggestDisplayName } from "@/lib/profile";
 import { getSupabase } from "@/lib/supabase";
 import { AccountAsciiStage } from "./AccountAsciiStage";
 
+type TurnstileApi = {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      theme?: "light" | "dark" | "auto";
+      callback: (token: string) => void;
+      "expired-callback"?: () => void;
+      "error-callback"?: () => void;
+    },
+  ) => string;
+  reset: (widgetId?: string) => void;
+  remove: (widgetId: string) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
 type View = "loading" | "unavailable" | "error" | "signed-out" | "signed-in";
 type Notice = { tone: "ok" | "error"; text: string } | null;
 type AccountUser = { id: string; email: string; suggestedName: string };
-const COOLDOWN_SECONDS = 30;
+const COOLDOWN_SECONDS = 60;
 const whatsappUrl = "https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%20need%20help%20with%20my%20account.";
 const inputClass = "h-12 w-full rounded-xl border border-[#171411]/20 bg-white px-4 text-base text-[#191713] outline-hidden transition placeholder:text-[#8a8379] hover:border-[#171411]/35 focus-visible:border-[#9e753c] focus-visible:ring-2 focus-visible:ring-[#c69247]/25";
 const primaryClass = "inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#191713] px-5 text-sm font-semibold text-white transition hover:bg-[#4e381d] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#a77839] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
@@ -34,6 +55,13 @@ export default function AccountPage() {
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [cooldown, setCooldown] = useState(0);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaContainerRef = useRef<HTMLDivElement>(null);
+  const captchaWidgetIdRef = useRef<string | null>(null);
+  const turnstileSiteKey = (import.meta.env as Record<string, string | undefined>)[
+    "VITE_TURNSTILE_SITE_KEY"
+  ] ?? "";
   const [displayName, setDisplayName] = useState("");
   const [profileReady, setProfileReady] = useState(false);
 
@@ -71,7 +99,7 @@ export default function AccountPage() {
     if (!client || !userId) { setProfileReady(false); return; }
     let active = true;
     setProfileReady(false);
-    void client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle().then(({ data, error }) => {
+    void Promise.resolve(client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle()).then(({ data, error }) => {
       if (!active) return;
       if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; }
       setDisplayName(data?.display_name ?? suggestedName);
@@ -81,6 +109,66 @@ export default function AccountPage() {
     });
     return () => { active = false; };
   }, [userId, suggestedName]);
+
+  useEffect(() => {
+    if (!turnstileSiteKey || view !== "signed-out") return;
+
+    let disposed = false;
+    const onLoad = () => {
+      if (disposed || !window.turnstile || !captchaContainerRef.current || captchaWidgetIdRef.current) {
+        return;
+      }
+      try {
+        captchaWidgetIdRef.current = window.turnstile.render(captchaContainerRef.current, {
+          sitekey: turnstileSiteKey,
+          theme: "light",
+          callback: (token) => {
+            setCaptchaToken(token);
+            setCaptchaError(null);
+          },
+          "expired-callback": () => {
+            setCaptchaToken("");
+            setCaptchaError("Verification expired. Please complete it again.");
+          },
+          "error-callback": () => {
+            setCaptchaToken("");
+            setCaptchaError("Verification failed. Please try again.");
+          },
+        });
+      } catch {
+        setCaptchaError("Verification could not load. Refresh and try again.");
+      }
+    };
+    const onError = () => setCaptchaError("Verification could not load. Refresh and try again.");
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[data-vexnova-turnstile="true"]',
+    );
+    if (window.turnstile) {
+      onLoad();
+    } else if (existingScript) {
+      existingScript.addEventListener("load", onLoad);
+      existingScript.addEventListener("error", onError);
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.dataset["vexnovaTurnstile"] = "true";
+      script.addEventListener("load", onLoad);
+      script.addEventListener("error", onError);
+      document.head.appendChild(script);
+    }
+
+    return () => {
+      disposed = true;
+      existingScript?.removeEventListener("load", onLoad);
+      existingScript?.removeEventListener("error", onError);
+      const widgetId = captchaWidgetIdRef.current;
+      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+      captchaWidgetIdRef.current = null;
+    };
+  }, [turnstileSiteKey, view]);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -103,21 +191,29 @@ export default function AccountPage() {
   const sendEmailLink = useCallback(async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const client = getSupabase(); if (!client || cooldown > 0) return;
+    if (!turnstileSiteKey || !captchaToken) {
+      setNotice({ tone: "error", text: "Complete the human verification before requesting a sign-in link." });
+      return;
+    }
     if (!isValidEmail(email)) { setNotice({ tone: "error", text: "Enter a valid email address." }); return; }
     const address = normalizeEmail(email);
     setBusy(true); setNotice(null);
     try {
-      const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true } });
+      const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true, captchaToken } });
       if (error) throw error;
     } catch {
       setBusy(false);
+      setCaptchaToken("");
+      if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current);
       setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." });
       return;
     }
     setBusy(false);
+    setCaptchaToken("");
+    if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current);
     setCooldown(COOLDOWN_SECONDS);
     setNotice({ tone: "ok", text: `Check ${address} for your sign-in link.` });
-  }, [cooldown, email]);
+  }, [captchaToken, cooldown, email, turnstileSiteKey]);
 
   const saveProfile = useCallback(async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -164,7 +260,7 @@ export default function AccountPage() {
 
   return <Shell>
     <Heading eyebrow="Account access" title="Welcome to Vexnova." lead="Sign in with Google or receive a secure email link. New visitors can create an account with the same link — no password to remember."/>
-    <div className="mt-8 grid gap-5"><button type="button" onClick={signInWithGoogle} disabled={busy} className={secondaryClass}><GoogleMark/>Continue with Google</button><div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[#746c63]" aria-hidden="true"><span className="h-px flex-1 bg-[#191713]/15"/>or<span className="h-px flex-1 bg-[#191713]/15"/></div><form onSubmit={sendEmailLink} className="grid gap-5" noValidate><div className="grid gap-2"><label htmlFor="account-email" className="text-sm font-semibold">Email address</label><input id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className={inputClass}/></div><button type="submit" disabled={busy || cooldown > 0} className={primaryClass}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Email me a sign-in link"}</button><StatusLine notice={notice}/></form></div>
+    <div className="mt-8 grid gap-5"><button type="button" onClick={signInWithGoogle} disabled={busy} className={secondaryClass}><GoogleMark/>Continue with Google</button><div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[#746c63]" aria-hidden="true"><span className="h-px flex-1 bg-[#191713]/15"/>or<span className="h-px flex-1 bg-[#191713]/15"/></div><form onSubmit={sendEmailLink} className="grid gap-5" noValidate><div className="grid gap-2"><label htmlFor="account-email" className="text-sm font-semibold">Email address</label><input id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className={inputClass}/></div>{turnstileSiteKey ? <div className="grid gap-2"><div ref={captchaContainerRef} aria-label="Human verification" />{captchaError && <p role="alert" className="text-sm text-[#a02c1f]">{captchaError}</p>}</div> : <p role="alert" className="text-sm leading-relaxed text-[#a02c1f]">Email sign-in is temporarily unavailable until CAPTCHA is configured.</p>}<button type="submit" disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken} className={primaryClass}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Email me a sign-in link"}</button><StatusLine notice={notice}/></form></div>
     <p className="mt-6 text-xs leading-relaxed text-[#746c63]">By continuing you agree to our <a href="/terms" className={linkClass}>Terms of Service</a>{" "}and{" "}<a href="/privacy" className={linkClass}>Privacy Policy</a>.</p>
     <p className="mt-7 text-center text-sm leading-relaxed text-[#746c63]">You can explore our solutions or contact Vexnova without an account. <a href="/#solutions" className={linkClass}>Visit Vexnova</a></p>
   </Shell>;
