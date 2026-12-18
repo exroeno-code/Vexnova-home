@@ -154,7 +154,7 @@ function WhatsAppEnquiryForm() {
       `Name: ${name.trim()}`,
       `Service: ${service}`,
       `What I need: ${details.trim()}`,
-    ].join('\\n')
+    ].join('\n')
     window.open(`https://wa.me/254798303978?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
   }
 
