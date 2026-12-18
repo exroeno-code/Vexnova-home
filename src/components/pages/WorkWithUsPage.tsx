@@ -26,7 +26,7 @@ const collaborationPaths = [
   },
 ];
 
-const processSteps = [
+const processSteps: Array<[number: string, title: string, description: string]> = [
   ["01", "Tell us what is moving", "Share the idea, challenge, or opportunity in front of you."],
   [
     "02",
@@ -59,7 +59,7 @@ export default function WorkWithUsPage() {
           initial: { opacity: 0, y: 24 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, amount: 0.2 },
-          transition: { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
         };
 
   return (
