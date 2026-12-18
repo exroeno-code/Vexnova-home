@@ -1,0 +1,94 @@
+name: Generate profiles Drizzle snapshots
+
+on:
+  push:
+    branches:
+      - security/profiles-column-permissions-and-drizzle-schema
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.5
+
+      - name: Install locked dependencies
+        run: bun ci
+
+      - name: Generate the schema baseline from Drizzle
+        run: bunx drizzle-kit generate --name=profiles_baseline
+        env:
+          LOVABLE_DB_MIGRATION_URL: postgresql://localhost:5432/vexnova_snapshot_only
+
+      - name: Rebase generated snapshot onto the existing SQL migration
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const { randomUUID } = require("node:crypto");
+          const meta = "drizzle/migrations/meta";
+          const generatedPath = `${meta}/0001_snapshot.json`;
+          if (!fs.existsSync(generatedPath)) {
+            throw new Error("Drizzle Kit did not generate the expected 0001 snapshot.");
+          }
+
+          const baseline = JSON.parse(fs.readFileSync(generatedPath, "utf8"));
+          const baselineId = baseline.id;
+          baseline.prevId = "00000000-0000-0000-0000-000000000000";
+          fs.writeFileSync(
+            `${meta}/0000_snapshot.json`,
+            JSON.stringify(baseline, null, 2) + "\n",
+          );
+
+          for (const file of fs.readdirSync("drizzle/migrations")) {
+            if (file.startsWith("0001_") && file.endsWith(".sql") &&
+                file !== "0001_profiles_display_name_update_only.sql") {
+              fs.rmSync(`drizzle/migrations/${file}`);
+            }
+          }
+          fs.rmSync(generatedPath);
+
+          const permissionSnapshot = {
+            ...baseline,
+            id: randomUUID(),
+            prevId: baselineId,
+          };
+          fs.writeFileSync(
+            `${meta}/0001_snapshot.json`,
+            JSON.stringify(permissionSnapshot, null, 2) + "\n",
+          );
+
+          const journalPath = `${meta}/_journal.json`;
+          const journal = JSON.parse(fs.readFileSync(journalPath, "utf8"));
+          const entry = journal.entries.find((item) => item.idx === 1);
+          if (entry) {
+            entry.tag = "0001_profiles_display_name_update_only";
+          } else {
+            journal.entries.push({
+              idx: 1,
+              version: "7",
+              when: Date.now(),
+              tag: "0001_profiles_display_name_update_only",
+              breakpoints: true,
+            });
+          }
+          fs.writeFileSync(journalPath, JSON.stringify(journal, null, 2) + "\n");
+          NODE
+
+      - name: Commit generated metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drizzle/migrations/meta/0000_snapshot.json drizzle/migrations/meta/0001_snapshot.json drizzle/migrations/meta/_journal.json
+          git commit -m "db: add profiles Drizzle schema snapshot [skip ci]"
+          git push
