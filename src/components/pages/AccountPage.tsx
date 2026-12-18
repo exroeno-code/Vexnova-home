@@ -99,7 +99,7 @@ export default function AccountPage() {
     if (!client || !userId) { setProfileReady(false); return; }
     let active = true;
     setProfileReady(false);
-    void client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle().then(({ data, error }) => {
+    void Promise.resolve(client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle()).then(({ data, error }) => {
       if (!active) return;
       if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; }
       setDisplayName(data?.display_name ?? suggestedName);
@@ -154,7 +154,7 @@ export default function AccountPage() {
       script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
       script.async = true;
       script.defer = true;
-      script.dataset.vexnovaTurnstile = "true";
+      script.dataset["vexnovaTurnstile"] = "true";
       script.addEventListener("load", onLoad);
       script.addEventListener("error", onError);
       document.head.appendChild(script);
