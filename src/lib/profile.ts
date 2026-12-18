@@ -10,10 +10,15 @@ export function isValidEmail(value: string): boolean {
   return email.length > 0 && email.length <= EMAIL_MAX_LENGTH && EMAIL_PATTERN.test(email);
 }
 export function normalizeDisplayName(value: string): string {
-  return Array.from(value, char => {
+  const normalized = Array.from(value, (char) => {
     const code = char.charCodeAt(0);
     return code < 32 || code === 127 ? " " : char;
-  }).join("").replace(/\s+/g, " ").trim().slice(0, DISPLAY_NAME_MAX_LENGTH);
+  })
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return Array.from(normalized).slice(0, DISPLAY_NAME_MAX_LENGTH).join("");
 }
 export function suggestDisplayName(metadata: Record<string, unknown> | undefined): string {
   const candidate = metadata?.["full_name"] ?? metadata?.["name"];
