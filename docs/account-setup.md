@@ -39,6 +39,6 @@ References: [Supabase CAPTCHA protection](https://supabase.com/docs/guides/auth/
  
 ## Database and access
 
-Apply `drizzle/migrations/0000_create_private_profiles.sql` to Supabase. It enables row-level security and limits profile access to the authenticated owner.
+Apply the SQL migrations in `drizzle/migrations/` to the same Supabase project that serves the website, in journal order. Migration `0000_create_private_profiles.sql` creates the private profile table and its owner-only RLS policies; migration `0001_profiles_display_name_update_only.sql` removes table-wide UPDATE and grants UPDATE only on `display_name`. The Drizzle model in `drizzle/schema.ts` tracks the application-owned columns and display-name constraint; the Supabase `auth.users` foreign key, RLS, and grants remain SQL-managed. Authenticated users can select/insert only `user_id` and `display_name`, and update only `display_name`; `created_at` remains database-controlled.
 
 This implementation is passwordless; it does not use password credentials or a separate password-reset flow.
