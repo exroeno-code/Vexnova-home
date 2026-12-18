@@ -13,7 +13,7 @@ const navigationLinks = [
   { label: "About", href: "/#about" },
   { label: "Team", href: "/#team" },
   { label: "Join us", href: "/#team" },
-  { label: "Work with us", href: "/#contact" },
+  { label: "Hire Us", href: "/#contact" },
 ];
 
 const portraits = [teamMember1, teamMember2, teamMember3, teamMember4];

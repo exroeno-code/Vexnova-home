@@ -74,7 +74,7 @@ export default function WorkWithUsPage() {
             VEXNOVA LABS
           </a>
 
-          <nav aria-label="Work With Us navigation" className="hidden items-center gap-8 md:flex">
+          <nav aria-label="Hire Us navigation" className="hidden items-center gap-8 md:flex">
             <a href="/" className="text-sm font-medium text-white/90 transition hover:text-white">
               Home
             </a>

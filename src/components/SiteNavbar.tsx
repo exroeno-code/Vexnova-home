@@ -9,18 +9,20 @@ const navigationItems = [
   { label: "About", section: "about" },
   { label: "Team", section: "team" },
   { label: "Join us", section: "work-with-us" },
-  { label: "Work with us", section: "contact" },
+  { label: "Hire Us", section: "contact" },
 ];
 
 type SiteNavbarProps = {
   isHome?: boolean;
+  forceSolid?: boolean;
 };
 
-export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
+export function SiteNavbar({ isHome = false, forceSolid = false }: SiteNavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navText = isScrolled ? "text-hero-nav-foreground" : "text-white";
-  const navHover = isScrolled ? "hover:text-hero-nav-foreground/70" : "hover:text-white/70";
+  const hasSolidBackground = forceSolid || isScrolled;
+  const navText = hasSolidBackground ? "text-hero-nav-foreground" : "text-white";
+  const navHover = hasSolidBackground ? "hover:text-hero-nav-foreground/70" : "hover:text-white/70";
   const hrefForSection = (section: string) => section === "work-with-us" ? "/work-with-us" : `${isHome ? "" : "/"}#${section}`;
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
           aria-label="Main navigation"
         >
           <div
-            className={`flex h-16 w-full items-center border-b px-[clamp(1.25rem,5vw,4.5rem)] transition-colors duration-300 ${isScrolled ? "border-black/10 bg-hero-nav-bg shadow-sm" : "border-white/20 bg-transparent shadow-none"}`}
+            className={`flex h-16 w-full items-center border-b px-[clamp(1.25rem,5vw,4.5rem)] transition-colors duration-300 ${hasSolidBackground ? "border-black/10 bg-hero-nav-bg shadow-sm" : "border-white/20 bg-transparent shadow-none"}`}
           >
             <div className="flex w-full items-center justify-between gap-3">
               <a
@@ -94,7 +96,7 @@ export function SiteNavbar({ isHome = false }: SiteNavbarProps) {
                   aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                   aria-expanded={isMobileMenuOpen}
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className={`relative z-[120] cursor-pointer rounded-full border-0 bg-transparent p-3 shadow-none backdrop-filter-none ${navText} ${isScrolled ? "hover:bg-black/5 active:bg-black/10" : "hover:bg-white/10 active:bg-white/15"} gentle-animation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white md:hidden`}
+                  className={`relative z-[120] cursor-pointer rounded-full border-0 bg-transparent p-3 shadow-none backdrop-filter-none ${navText} ${hasSolidBackground ? "hover:bg-black/5 active:bg-black/10" : "hover:bg-white/10 active:bg-white/15"} gentle-animation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white md:hidden`}
                 >
                   {isMobileMenuOpen ? (
                     <X className="h-5 w-5" aria-hidden="true" />
