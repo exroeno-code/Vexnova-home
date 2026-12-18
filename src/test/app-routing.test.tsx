@@ -3,48 +3,25 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-
 import { routeTree } from "@/routeTree.gen";
 
-const publicRoutes = [
-  "/",
-  "/mission-vision",
-  "/team",
-  "/work-with-us",
-  "/privacy",
-  "/terms",
-] as const;
+const publicRoutes = ["/", "/mission-vision", "/team", "/work-with-us", "/privacy", "/terms"] as const;
+function match(path: string) {
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  return router.matchRoutes(path).at(-1)?.routeId;
+}
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/");
-
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
-  });
-
-  it("matches the Work With Us page", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/work-with-us");
-
-    expect(matches.at(-1)?.routeId).toBe("/work-with-us");
-  });
-
-  it.each(publicRoutes)("matches the public route %s", (path) => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes(path);
-
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
-  });
-
-  it("lists all indexable marketing pages in the sitemap", () => {
+  it("matches the homepage", () => expect(match("/")).not.toBe(rootRouteId));
+  it("matches the Work With Us page", () => expect(match("/work-with-us")).toBe("/work-with-us"));
+  it.each(publicRoutes)("matches the public route %s", path => expect(match(path)).not.toBe(rootRouteId));
+  it("matches the account route", () => expect(match("/account")).toBe("/account"));
+  it("keeps the account route out of the indexable sitemap", () => {
     const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
-
+    expect(sitemap).not.toContain("https://vexnovalabs.vercel.app/account");
+  });
+  it("lists the marketing pages in the sitemap", () => {
+    const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
     expect(sitemap).toContain("https://vexnovalabs.vercel.app/mission-vision");
     expect(sitemap).toContain("https://vexnovalabs.vercel.app/work-with-us");
   });

@@ -6,8 +6,7 @@ export const Route = createFileRoute("/account")({
   head: () =>
     createPageSeoHead({
       title: "Your Account — VEXNOVA LABS",
-      description:
-        "Preview the VEXNOVA LABS account and profile experience. Account sign-in is being prepared.",
+      description: "Sign in to your VEXNOVA LABS account with Google or an email link, and manage your profile.",
       path: "/account",
       noIndex: true,
     }),

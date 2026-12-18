@@ -1,5 +1,5 @@
 export const SITE_ORIGIN = "https://vexnovalabs.vercel.app";
-export const SITE_LOGO_URL = `${SITE_ORIGIN}/favicon.png`;
+export const SITE_LOGO_URL = `${SITE_ORIGIN}/hero-poster.webp`;
 
 export const HOME_TITLE = "VEXNOVA LABS — Practical AI, Automation & Dependable Technology";
 export const HOME_DESCRIPTION =
@@ -51,15 +51,13 @@ export function createPageSeoHead({
       { property: "og:url", content: url },
       { property: "og:site_name", content: "VEXNOVA LABS" },
       { property: "og:image", content: SITE_LOGO_URL },
-      { property: "og:image:type", content: "image/png" },
-      { property: "og:image:width", content: "256" },
-      { property: "og:image:height", content: "256" },
-      { property: "og:image:alt", content: "VEXNOVA LABS brand mark" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:alt", content: "VEXNOVA LABS cinematic hero artwork" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: SITE_LOGO_URL },
-      { name: "twitter:image:alt", content: "VEXNOVA LABS brand mark" },
+      { name: "twitter:image:alt", content: "VEXNOVA LABS cinematic hero artwork" },
       ...(noIndex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     ...(breadcrumbs
