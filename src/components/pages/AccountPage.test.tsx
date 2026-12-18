@@ -24,8 +24,23 @@ function fakeClient(session: FakeSession, savedName: string | null = null) {
   };
   return { client, upsert };
 }
-beforeEach(() => getSupabase.mockReset());
-afterEach(cleanup);
+beforeEach(() => {
+  getSupabase.mockReset();
+  vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "test-turnstile-site-key");
+  window.turnstile = {
+    render: vi.fn((_container, options) => {
+      options.callback("test-captcha-token");
+      return "test-widget";
+    }),
+    reset: vi.fn(),
+    remove: vi.fn(),
+  };
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+  window.turnstile = undefined;
+});
 
 describe("AccountPage", () => {
 
@@ -70,9 +85,20 @@ describe("AccountPage", () => {
     expect(client.auth.signInWithOtp).not.toHaveBeenCalled();
     fireEvent.change(input, { target: { value: " Jane@Example.com " } });
     fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
-    await waitFor(() => expect(client.auth.signInWithOtp).toHaveBeenCalledWith(expect.objectContaining({ email: "jane@example.com" })));
+    await waitFor(() => expect(client.auth.signInWithOtp).toHaveBeenCalledWith(expect.objectContaining({ email: "jane@example.com", options: expect.objectContaining({ captchaToken: "test-captcha-token" }) })));
     expect(await screen.findByText(/check jane@example.com/i)).toBeTruthy();
   });
+  it("keeps email sign-in disabled until a Turnstile site key is configured", async () => {
+    vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "");
+    window.turnstile = undefined;
+    const { client } = fakeClient(null);
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    expect(await screen.findByText(/email sign-in is temporarily unavailable until captcha is configured/i)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /email me a sign-in link/i })).toBeDisabled();
+    expect(client.auth.signInWithOtp).not.toHaveBeenCalled();
+  });
+
   it("loads, updates and signs out of a profile", async () => {
     const session: FakeSession = { user: { id: "user-1", email: "jane@example.com", user_metadata: {} } };
     const { client, upsert } = fakeClient(session, "Jane");
