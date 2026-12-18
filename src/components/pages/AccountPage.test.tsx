@@ -39,7 +39,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
-  window.turnstile = undefined;
+  delete window.turnstile;
 });
 
 describe("AccountPage", () => {
@@ -90,7 +90,7 @@ describe("AccountPage", () => {
   });
   it("keeps email sign-in disabled until a Turnstile site key is configured", async () => {
     vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "");
-    window.turnstile = undefined;
+    delete window.turnstile;
     const { client } = fakeClient(null);
     getSupabase.mockReturnValue(client);
     render(<AccountPage />);
