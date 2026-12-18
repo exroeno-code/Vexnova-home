@@ -37,7 +37,7 @@ The dev server runs on http://localhost:8080.
 
 ## Accounts
 
-The `/account` page supports Google OAuth and passwordless email sign-in links. Signed-in visitors can edit their own display name. The migrations in `drizzle/migrations/` create `public.profiles`, enable owner-only row-level security, and restrict authenticated UPDATE access to `display_name`. The table's application-owned columns and check constraint are represented in `drizzle/schema.ts`.
+The `/account` page supports Google OAuth and passwordless email sign-in links. Signed-in visitors can edit their own display name. The migrations in `drizzle/migrations/` create `public.profiles`, enable owner-only row-level security, and grant authenticated users access only to `user_id` and `display_name` for SELECT/INSERT and `display_name` for UPDATE. The table's application-owned columns and check constraint are represented in `drizzle/schema.ts`.
 
 Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel and local `.env.local`. Never expose a service-role key in a browser variable. Follow [docs/account-setup.md](docs/account-setup.md) for Supabase redirect URLs, Google OAuth and SMTP setup. Without the public variables, the account route shows an explicit unavailable state.
 
