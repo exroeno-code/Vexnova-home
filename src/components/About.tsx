@@ -31,8 +31,8 @@ const principles = [
   {
     title: "Keep the scope clear",
     description: "Agree what will be delivered, what it costs, and each side’s responsibilities.",
-    image: "/images/services/computer-network-support-featured.jpg",
-    imageAlt: "Illustrative photo of a technician setting up a computer network in a small office.",
+    image: "/images/how-we-work-scope-control-strategies.webp",
+    imageAlt: "Infographic showing seven strategies for controlling project scope creep.",
   },
   {
     title: "Build with care",
