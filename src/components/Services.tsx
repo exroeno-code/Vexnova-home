@@ -563,7 +563,7 @@ function SearchResult({ offer }: { offer: Offer }) {
 
 function ProductMediaFeature() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const userPaused = useRef(false);
+  const userPaused = useRef(true);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
