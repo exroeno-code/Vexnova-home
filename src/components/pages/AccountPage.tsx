@@ -20,6 +20,7 @@ type Notice = { tone: "ok" | "error"; text: string } | null;
 type AccountUser = { id: string; email: string; suggestedName: string };
 
 const COOLDOWN_SECONDS = 60;
+const SESSION_CHECK_TIMEOUT_MS = 8_000;
 const whatsappUrl = "https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%20need%20help%20with%20my%20account.";
 
 const cutoraStyles = `
@@ -141,7 +142,9 @@ export default function AccountPage() {
       if (!session) { setUser(null); setView("signed-out"); return; }
       setUser({ id: session.user.id, email: session.user.email ?? "", suggestedName: suggestDisplayName(session.user.user_metadata) }); setView("signed-in");
     };
-    void client.auth.getSession().then(({ data, error }) => { if (error) throw error; applySession(data.session); }).catch(() => { if (active) { setNotice({ tone: "error", text: "We could not load your account. Check your connection and try again." }); setView("error"); } });
+    const sessionCheck = client.auth.getSession();
+    const timeout = new Promise<never>((_, reject) => { window.setTimeout(() => reject(new Error("session check timed out")), SESSION_CHECK_TIMEOUT_MS); });
+    void Promise.race([sessionCheck, timeout]).then(({ data, error }) => { if (error) throw error; applySession(data.session); }).catch(() => { if (active) { setNotice({ tone: "error", text: "We could not load your account. Check your connection and try again." }); setView("error"); } });
     const { data } = client.auth.onAuthStateChange((_event, session) => applySession(session));
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);

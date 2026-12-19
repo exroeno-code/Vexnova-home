@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AccountPage from "./AccountPage";
 
@@ -51,6 +51,19 @@ describe("AccountPage", () => {
     render(<AccountPage />);
     expect(await screen.findByText("We could not load your account.")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+  it("does not remain stuck when the session check never resolves", async () => {
+    vi.useFakeTimers();
+    try {
+      const { client } = fakeClient(null);
+      client.auth.getSession.mockReturnValueOnce(new Promise(() => {}));
+      getSupabase.mockReturnValue(client);
+      render(<AccountPage />);
+      await act(async () => { await vi.advanceTimersByTimeAsync(8_000); });
+      expect(screen.getByText("We could not load your account.")).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("shows a safe message when sending a magic link rejects", async () => {
     const { client } = fakeClient(null);
