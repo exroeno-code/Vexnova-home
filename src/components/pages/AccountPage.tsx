@@ -2,19 +2,9 @@ import { LogOut } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DISPLAY_NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, initialsFor, isValidEmail, normalizeDisplayName, normalizeEmail, suggestDisplayName } from "@/lib/profile";
 import { getSupabase } from "@/lib/supabase";
-import { AccountAsciiStage } from "./AccountAsciiStage";
 
 type TurnstileApi = {
-  render: (
-    container: HTMLElement,
-    options: {
-      sitekey: string;
-      theme?: "light" | "dark" | "auto";
-      callback: (token: string) => void;
-      "expired-callback"?: () => void;
-      "error-callback"?: () => void;
-    },
-  ) => string;
+  render: (container: HTMLElement, options: { sitekey: string; theme?: "light" | "dark" | "auto"; callback: (token: string) => void; "expired-callback"?: () => void; "error-callback"?: () => void }) => string;
   reset: (widgetId?: string) => void;
   remove: (widgetId: string) => void;
 };
@@ -28,24 +18,101 @@ declare global {
 type View = "loading" | "unavailable" | "error" | "signed-out" | "signed-in";
 type Notice = { tone: "ok" | "error"; text: string } | null;
 type AccountUser = { id: string; email: string; suggestedName: string };
+
 const COOLDOWN_SECONDS = 60;
 const whatsappUrl = "https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%20need%20help%20with%20my%20account.";
-const inputClass = "h-12 w-full rounded-xl border border-[#171411]/20 bg-white px-4 text-base text-[#191713] outline-hidden transition placeholder:text-[#8a8379] hover:border-[#171411]/35 focus-visible:border-[#9e753c] focus-visible:ring-2 focus-visible:ring-[#c69247]/25";
-const primaryClass = "inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#191713] px-5 text-sm font-semibold text-white transition hover:bg-[#4e381d] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#a77839] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
-const secondaryClass = "inline-flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#191713]/25 bg-white px-5 text-sm font-semibold text-[#191713] transition hover:bg-[#f4f1ec] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#a77839] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
-const linkClass = "font-semibold text-[#191713] underline decoration-[#c69247]/70 underline-offset-4 hover:text-[#76582f]";
 
-function Shell({ children }: { children: ReactNode }) {
-  return <main className="min-h-screen bg-[#f5f3ee] text-[#191713] lg:grid lg:grid-cols-2"><AccountAsciiStage/><section className="relative flex min-h-[620px] items-center justify-center px-5 pb-12 pt-16 sm:px-10 lg:min-h-screen lg:px-12 lg:py-24"><div className="w-full max-w-[390px]"><div className="mb-8 flex items-center gap-3 lg:hidden"><span className="h-px w-8 bg-[#b58a4c]" aria-hidden="true"/><span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.2em] text-[#80663d]">VEXNOVA LABS</span></div>{children}</div></section></main>;
-}
-function Heading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
-  return <><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#80663d]">{eyebrow}</p><h1 className="mt-3 text-4xl font-black leading-[1.05] tracking-[-0.05em] sm:text-5xl">{title}</h1><p className="mt-4 max-w-sm text-base leading-relaxed text-[#625b53] sm:text-lg">{lead}</p></>;
-}
-function StatusLine({ notice }: { notice: Notice }) {
-  return <p role={notice?.tone === "error" ? "alert" : "status"} aria-live="polite" className={`min-h-5 text-sm font-medium ${notice?.tone === "error" ? "text-[#a02c1f]" : "text-[#76582f]"}`}>{notice?.text ?? ""}</p>;
-}
+const cutoraStyles = `
+  .cutora-page, .cutora-page * { box-sizing: border-box; }
+  .cutora-page { --u: max(.62px, min(100vw / 1672, 100dvh / 941)); --ink: #000; --secondary: #5f636b; --muted: #898d94; --placeholder: #95999f; --line: #e2e4e7; --line-soft: #e9eaec; --card: #fefefe; --button: #161515; --amber: #f59a08; --amber-light: #fbae05; min-height: 100dvh; overflow: hidden; background: #16100a; color: var(--ink); font-family: "Red Hat Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .cutora-page a, .cutora-page button, .cutora-page input { font: inherit; }
+  .cutora-stage { position: relative; display: flex; min-height: 100dvh; width: 100%; overflow: hidden; background: #1a120b url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e781b542-a83d-4cf2-a66a-44085485865d.jpg") center / cover no-repeat; }
+  .cutora-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+  .cutora-video.ready { opacity: 1; }
+  .cutora-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,.42), rgba(0,0,0,0) calc(150 * var(--u))), linear-gradient(to bottom, rgba(0,0,0,.46), rgba(0,0,0,0) calc(140 * var(--u))), linear-gradient(to top, rgba(20,10,0,.38), rgba(20,10,0,0) calc(420 * var(--u))); }
+  .cutora-hero { position: relative; z-index: 2; display: flex; min-width: 0; flex: 1 1 auto; min-height: 100dvh; flex-direction: column; justify-content: space-between; padding: calc(57 * var(--u)) calc(54 * var(--u)) calc(64 * var(--u)) calc(92.5 * var(--u)); color: #fff; }
+  .cutora-topbar { display: flex; align-items: center; justify-content: space-between; gap: calc(20 * var(--u)); }
+  .cutora-brand { display: inline-flex; align-items: center; gap: calc(14 * var(--u)); color: #fff; text-decoration: none; animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .05s backwards; }
+  .cutora-brand-tile { display: grid; width: calc(48 * var(--u)); height: calc(48 * var(--u)); flex-shrink: 0; place-items: center; border-radius: calc(12 * var(--u)); background: #0d0c0b; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.28); }
+  .cutora-brand-tile svg { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+  .cutora-brand-name { font-size: calc(35.5 * var(--u)); font-weight: 680; letter-spacing: calc(-.95 * var(--u)); line-height: 1; }
+  .cutora-back { color: var(--amber-light); font-size: calc(17.4 * var(--u)); font-weight: 520; text-decoration: none; white-space: nowrap; animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .14s backwards; }
+  .cutora-back:hover, .cutora-card a:hover { opacity: .78; }
+  .cutora-pitch { max-width: calc(820 * var(--u)); }
+  .cutora-headline { color: #fff; font-size: calc(62 * var(--u)); font-weight: 600; line-height: calc(70 * var(--u)); letter-spacing: calc(-2.6 * var(--u)); text-shadow: 0 calc(2 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.22); }
+  .cutora-headline-line { display: block; white-space: nowrap; animation: cutora-wipe-up .78s cubic-bezier(.22,1,.36,1) backwards; }
+  .cutora-headline-line:nth-child(1) { animation-delay: .22s; }
+  .cutora-headline-line:nth-child(2) { animation-delay: .34s; }
+  .cutora-subline { margin-top: calc(19 * var(--u)); color: rgba(255,255,255,.92); font-size: calc(20 * var(--u)); font-weight: 460; line-height: calc(27.5 * var(--u)); text-shadow: 0 calc(1 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.28); animation: cutora-fade-up .72s cubic-bezier(.22,1,.36,1) .48s backwards; }
+  .cutora-dots { display: flex; align-items: center; gap: calc(9 * var(--u)); margin-top: calc(35.5 * var(--u)); animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .62s backwards; }
+  .cutora-dot { width: calc(9 * var(--u)); height: calc(9 * var(--u)); padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.55); cursor: pointer; transition: width .28s cubic-bezier(.22,1,.36,1), background-color .24s ease; }
+  .cutora-dot.active { width: calc(34.5 * var(--u)); background: var(--amber); }
+  .cutora-card-panel { position: relative; z-index: 2; display: flex; flex: 0 0 calc(742.4 * var(--u)); margin: calc(18 * var(--u)) calc(18 * var(--u)) calc(22.5 * var(--u)) 0; }
+  .cutora-card { display: flex; width: 100%; min-height: 0; align-items: center; overflow: auto; padding: calc(40 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)) calc(96.2 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--card); box-shadow: 0 calc(24 * var(--u)) calc(64 * var(--u)) rgba(0,0,0,.22); animation: cutora-card-settle .72s cubic-bezier(.22,1,.36,1) .1s backwards; }
+  .cutora-form-wrap { width: calc(559 * var(--u)); max-width: 100%; }
+  .cutora-card h1 { margin: 0; color: var(--ink); font-size: calc(50.6 * var(--u)); font-weight: 660; line-height: 1.08; letter-spacing: calc(-1.9 * var(--u)); }
+  .cutora-card-subline { margin: calc(10 * var(--u)) 0 0; color: var(--secondary); font-size: calc(19 * var(--u)); line-height: 1.4; }
+  .cutora-form { display: grid; gap: calc(20 * var(--u)); margin-top: calc(36 * var(--u)); }
+  .cutora-field { display: grid; gap: calc(9 * var(--u)); }
+  .cutora-field label { color: var(--ink); font-size: calc(17.4 * var(--u)); font-weight: 560; }
+  .cutora-input { width: 100%; height: calc(66 * var(--u)); padding: 0 calc(20 * var(--u)); border: max(1px, calc(1 * var(--u))) solid var(--line); border-radius: calc(10 * var(--u)); outline: none; background: #fff; color: var(--ink); font-size: calc(17 * var(--u)); }
+  .cutora-input::placeholder { color: var(--placeholder); }
+  .cutora-input:focus { border-color: var(--amber); box-shadow: 0 0 0 calc(3 * var(--u)) rgba(245,154,8,.16); }
+  .cutora-captcha { min-height: calc(65 * var(--u)); }
+  .cutora-options { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); color: var(--secondary); font-size: calc(16.6 * var(--u)); }
+  .cutora-remember { display: inline-flex; align-items: center; gap: calc(11 * var(--u)); cursor: pointer; }
+  .cutora-remember input { width: calc(26 * var(--u)); height: calc(26 * var(--u)); accent-color: var(--button); }
+  .cutora-link { color: var(--amber); font-weight: 560; text-decoration: none; }
+  .cutora-primary, .cutora-google { display: inline-flex; width: 100%; min-height: calc(66 * var(--u)); align-items: center; justify-content: center; gap: calc(13 * var(--u)); border-radius: 999px; cursor: pointer; font-size: calc(18 * var(--u)); font-weight: 620; transition: background-color .2s ease, box-shadow .22s ease, transform .15s ease; }
+  .cutora-primary { margin-top: calc(18 * var(--u)); border: 0; background: var(--button); color: var(--amber); }
+  .cutora-primary:hover { background: #000; box-shadow: 0 calc(10 * var(--u)) calc(26 * var(--u)) rgba(0,0,0,.22); }
+  .cutora-primary:disabled, .cutora-google:disabled { cursor: not-allowed; opacity: .6; }
+  .cutora-google { border: max(1px, calc(1 * var(--u))) solid var(--line); background: #fff; color: var(--ink); }
+  .cutora-google:hover { background: #f7f8f9; border-color: #d2d5da; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.05); }
+  .cutora-divider { display: flex; align-items: center; gap: calc(16 * var(--u)); margin: calc(28 * var(--u)) 0; color: var(--muted); font-size: calc(15.6 * var(--u)); }
+  .cutora-divider::before, .cutora-divider::after { content: ""; height: 1px; flex: 1; background: var(--line-soft); }
+  .cutora-status { min-height: calc(20 * var(--u)); margin-top: calc(10 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.35; }
+  .cutora-status.ok { color: #76582f; } .cutora-status.error { color: #a02c1f; }
+  .cutora-footer { margin: calc(28 * var(--u)) 0 0; color: var(--secondary); font-size: calc(16.6 * var(--u)); line-height: 1.45; text-align: center; }
+  .cutora-footer a { color: var(--amber); font-weight: 620; text-decoration: none; }
+  .cutora-profile { display: grid; gap: calc(20 * var(--u)); margin-top: calc(28 * var(--u)); }
+  .cutora-profile-row { display: flex; align-items: center; gap: calc(14 * var(--u)); min-width: 0; }
+  .cutora-avatar { display: inline-flex; width: calc(56 * var(--u)); height: calc(56 * var(--u)); flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; background: var(--button); color: #fff; font-size: calc(18 * var(--u)); font-weight: 700; }
+  .cutora-eyebrow { margin: 0; color: #80663d; font-size: calc(12 * var(--u)); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .cutora-email { margin: calc(5 * var(--u)) 0 0; overflow: hidden; font-size: calc(16 * var(--u)); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .cutora-profile-button { display: inline-flex; min-height: calc(54 * var(--u)); align-items: center; justify-content: center; gap: calc(10 * var(--u)); width: 100%; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; }
+  @keyframes cutora-fade-up { from { opacity: 0; transform: translateY(calc(16 * var(--u))); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cutora-wipe-up { from { transform: translateY(105%); } to { transform: translateY(0); } }
+  @keyframes cutora-card-settle { from { opacity: 0; transform: translateY(calc(20 * var(--u))) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @media (orientation: portrait) and (max-width: 900px) { .cutora-stage { flex-direction: column; } .cutora-scrim { background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,.08) 45%, rgba(20,10,0,.55)); } .cutora-hero { min-height: calc(250 * var(--u)); padding: calc(20 * var(--u)); gap: calc(26 * var(--u)); } .cutora-brand-tile { width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: calc(9 * var(--u)); } .cutora-brand-tile svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); } .cutora-brand-name { font-size: calc(22 * var(--u)); } .cutora-back { font-size: calc(13 * var(--u)); } .cutora-headline { font-size: calc(28 * var(--u)); line-height: calc(32 * var(--u)); letter-spacing: calc(-1.1 * var(--u)); } .cutora-subline { margin-top: calc(8 * var(--u)); font-size: calc(12.5 * var(--u)); line-height: calc(17 * var(--u)); } .cutora-dots { margin-top: calc(14 * var(--u)); gap: calc(6 * var(--u)); } .cutora-dot { width: calc(6.5 * var(--u)); height: calc(6.5 * var(--u)); } .cutora-dot.active { width: calc(24 * var(--u)); } .cutora-card-panel { flex: 1 1 auto; margin: 0 calc(12 * var(--u)) calc(12 * var(--u)); } .cutora-card { padding: calc(22 * var(--u)); border-radius: calc(18 * var(--u)); } .cutora-card h1 { font-size: calc(28 * var(--u)); letter-spacing: calc(-.9 * var(--u)); } .cutora-card-subline { font-size: calc(13 * var(--u)); } .cutora-form { gap: calc(12 * var(--u)); margin-top: calc(18 * var(--u)); } .cutora-field { gap: calc(6 * var(--u)); } .cutora-field label { font-size: calc(13 * var(--u)); } .cutora-input { height: calc(46 * var(--u)); border-radius: calc(9 * var(--u)); padding: 0 calc(14 * var(--u)); font-size: calc(14 * var(--u)); } .cutora-options { font-size: calc(12.5 * var(--u)); } .cutora-remember input { width: calc(20 * var(--u)); height: calc(20 * var(--u)); } .cutora-primary, .cutora-google { min-height: calc(46 * var(--u)); font-size: calc(14 * var(--u)); } .cutora-divider { margin: calc(14 * var(--u)) 0; font-size: calc(12 * var(--u)); } .cutora-footer { margin-top: calc(14 * var(--u)); font-size: calc(12.5 * var(--u)); } }
+  @media (orientation: portrait) and (max-width: 900px) and (max-height: 700px) { .cutora-subline { display: none; } .cutora-hero { min-height: calc(185 * var(--u)); gap: calc(18 * var(--u)); } }
+  @media (orientation: landscape) and (max-height: 520px) { .cutora-hero { padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(20 * var(--u)) calc(22 * var(--u)); } .cutora-brand-name { font-size: calc(18 * var(--u)); } .cutora-brand-tile { width: calc(28 * var(--u)); height: calc(28 * var(--u)); } .cutora-brand-tile svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); } .cutora-back { font-size: calc(11 * var(--u)); } .cutora-headline { font-size: calc(24 * var(--u)); line-height: calc(28 * var(--u)); } .cutora-subline { display: none; } .cutora-card-panel { flex-basis: calc(320 * var(--u)); margin: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) 0; } .cutora-card { padding: calc(14 * var(--u)) calc(22 * var(--u)); border-radius: calc(14 * var(--u)); } .cutora-card h1 { font-size: calc(22 * var(--u)); } .cutora-card-subline { font-size: calc(10.5 * var(--u)); } .cutora-form { gap: calc(9 * var(--u)); margin-top: calc(12 * var(--u)); } .cutora-field { gap: calc(4 * var(--u)); } .cutora-field label { font-size: calc(10.5 * var(--u)); } .cutora-input { height: calc(34 * var(--u)); border-radius: calc(7 * var(--u)); padding: 0 calc(11 * var(--u)); font-size: calc(11 * var(--u)); } .cutora-options { font-size: calc(10 * var(--u)); } .cutora-primary, .cutora-google { min-height: calc(34 * var(--u)); font-size: calc(11px); } .cutora-divider { margin: calc(9 * var(--u)) 0; font-size: calc(9.5 * var(--u)); } .cutora-footer { margin-top: calc(9 * var(--u)); font-size: calc(10 * var(--u)); } }
+  @media (prefers-reduced-motion: reduce) { .cutora-page *, .cutora-page *::before, .cutora-page *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; } .cutora-video { display: none; } }
+`;
+
 function GoogleMark() {
-  return <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>;
+  return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.46H12v4.66h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.58-5.15 3.58-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.28A7.21 7.21 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.87 8.87 4.76 12 4.76z"/></svg>;
+}
+
+function CutoraLogo() {
+  return <span className="cutora-brand-tile" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="cutora-c-gradient" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC233"/><stop offset="1" stopColor="#F58A07"/></linearGradient></defs><path d="M23.5 9.8C21.8 7.5 19.1 6 16 6 10.48 6 6 10.48 6 16s4.48 10 10 10c3.1 0 5.8-1.5 7.5-3.8" stroke="url(#cutora-c-gradient)" strokeWidth="5.2" strokeLinecap="round"/></svg></span>;
+}
+
+function StatusLine({ notice }: { notice: Notice }) {
+  return <p className={`cutora-status ${notice?.tone ?? ""}`} role={notice?.tone === "error" ? "alert" : "status"} aria-live="polite">{notice?.text ?? ""}</p>;
+}
+
+function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }) {
+  const [slide, setSlide] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
+  const slideContent = [
+    ["Edit Smarter. Export Faster.", "Create Anywhere.", "From quick social media clips to full-length videos, our powerful editor", "lets you work seamlessly across devices."],
+    ["Grade Color. Shape Sound.", "Finish With Precision.", "Fine-tune LUTs, curves, and multi-track audio in one clean timeline", "built for creators who care about every frame."],
+    ["Render in Minutes.", "Publish Everywhere.", "Export crisp 4K masters or vertical cuts in a single click", "ready for every screen and audience."],
+  ] as const;
+  const slides = slideContent[slide] ?? slideContent[0];
+  const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return <main className="cutora-page"><style>{cutoraStyles}</style><div className="cutora-stage"><video className={`cutora-video ${videoReady ? "ready" : ""}`} src={reducedMotion ? undefined : "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/197f7e27-faac-4bdc-916c-615ac962bf86.mp4"} onLoadedData={() => setVideoReady(true)} onCanPlay={() => setVideoReady(true)} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/><div className="cutora-scrim" aria-hidden="true"/><section className="cutora-hero" aria-label="Cutora highlights"><header className="cutora-topbar"><a className="cutora-brand" href="/" aria-label="Vexnova home"><CutoraLogo/><span className="cutora-brand-name">Cutora</span></a><button className="cutora-back" type="button" onClick={onBack}>← Back to Website</button></header><div className="cutora-pitch"><h2 className="cutora-headline"><span className="cutora-headline-line">{slides[0]}</span><span className="cutora-headline-line">{slides[1]}</span></h2><p className="cutora-subline"><span>{slides[2]}</span><br/><span>{slides[3]}</span></p><div className="cutora-dots" role="tablist" aria-label="Feature slides">{[0, 1, 2].map((index) => <button key={index} className={`cutora-dot ${slide === index ? "active" : ""}`} type="button" role="tab" aria-selected={slide === index} aria-label={`Feature slide ${index + 1}`} onClick={() => setSlide(index)}/>)}</div></div></section><section className="cutora-card-panel" aria-label="Account access"><div className="cutora-card"><div className="cutora-form-wrap">{children}</div></div></section></div></main>;
 }
 
 export default function AccountPage() {
@@ -59,9 +126,7 @@ export default function AccountPage() {
   const [captchaError, setCaptchaError] = useState<string | null>(null);
   const captchaContainerRef = useRef<HTMLDivElement>(null);
   const captchaWidgetIdRef = useRef<string | null>(null);
-  const turnstileSiteKey = (import.meta.env as Record<string, string | undefined>)[
-    "VITE_TURNSTILE_SITE_KEY"
-  ] ?? "";
+  const turnstileSiteKey = (import.meta.env as Record<string, string | undefined>)["VITE_TURNSTILE_SITE_KEY"] ?? "";
   const [displayName, setDisplayName] = useState("");
   const [profileReady, setProfileReady] = useState(false);
 
@@ -69,25 +134,14 @@ export default function AccountPage() {
     const client = getSupabase();
     if (!client) { setView("unavailable"); return; }
     const params = new URLSearchParams(window.location.search);
-    if (params.has("error") || params.has("error_code")) {
-      setNotice({ tone: "error", text: "Sign-in did not complete. Please try again." });
-      window.history.replaceState(null, "", window.location.pathname);
-    }
+    if (params.has("error") || params.has("error_code")) { setNotice({ tone: "error", text: "Sign-in did not complete. Please try again." }); window.history.replaceState(null, "", window.location.pathname); }
     let active = true;
     const applySession = (session: Awaited<ReturnType<typeof client.auth.getSession>>["data"]["session"]) => {
       if (!active) return;
       if (!session) { setUser(null); setView("signed-out"); return; }
-      setUser({ id: session.user.id, email: session.user.email ?? "", suggestedName: suggestDisplayName(session.user.user_metadata) });
-      setView("signed-in");
+      setUser({ id: session.user.id, email: session.user.email ?? "", suggestedName: suggestDisplayName(session.user.user_metadata) }); setView("signed-in");
     };
-    void client.auth.getSession().then(({ data, error }) => {
-      if (error) throw error;
-      applySession(data.session);
-    }).catch(() => {
-      if (!active) return;
-      setNotice({ tone: "error", text: "We could not load your account. Check your connection and try again." });
-      setView("error");
-    });
+    void client.auth.getSession().then(({ data, error }) => { if (error) throw error; applySession(data.session); }).catch(() => { if (active) { setNotice({ tone: "error", text: "We could not load your account. Check your connection and try again." }); setView("error"); } });
     const { data } = client.auth.onAuthStateChange((_event, session) => applySession(session));
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
@@ -97,171 +151,55 @@ export default function AccountPage() {
   useEffect(() => {
     const client = getSupabase();
     if (!client || !userId) { setProfileReady(false); return; }
-    let active = true;
-    setProfileReady(false);
-    void Promise.resolve(client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle()).then(({ data, error }) => {
-      if (!active) return;
-      if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; }
-      setDisplayName(data?.display_name ?? suggestedName);
-      setProfileReady(true);
-    }).catch(() => {
-      if (active) setNotice({ tone: "error", text: "We could not load your profile. Check your connection and try again." });
-    });
+    let active = true; setProfileReady(false);
+    void Promise.resolve(client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle()).then(({ data, error }) => { if (!active) return; if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; } setDisplayName(data?.display_name ?? suggestedName); setProfileReady(true); }).catch(() => { if (active) setNotice({ tone: "error", text: "We could not load your profile. Check your connection and try again." }); });
     return () => { active = false; };
   }, [userId, suggestedName]);
 
   useEffect(() => {
     if (!turnstileSiteKey || view !== "signed-out") return;
-
     let disposed = false;
-    const onLoad = () => {
-      if (disposed || !window.turnstile || !captchaContainerRef.current || captchaWidgetIdRef.current) {
-        return;
-      }
-      try {
-        captchaWidgetIdRef.current = window.turnstile.render(captchaContainerRef.current, {
-          sitekey: turnstileSiteKey,
-          theme: "light",
-          callback: (token) => {
-            setCaptchaToken(token);
-            setCaptchaError(null);
-          },
-          "expired-callback": () => {
-            setCaptchaToken("");
-            setCaptchaError("Verification expired. Please complete it again.");
-          },
-          "error-callback": () => {
-            setCaptchaToken("");
-            setCaptchaError("Verification failed. Please try again.");
-          },
-        });
-      } catch {
-        setCaptchaError("Verification could not load. Refresh and try again.");
-      }
-    };
+    const onLoad = () => { if (disposed || !window.turnstile || !captchaContainerRef.current || captchaWidgetIdRef.current) return; try { captchaWidgetIdRef.current = window.turnstile.render(captchaContainerRef.current, { sitekey: turnstileSiteKey, theme: "light", callback: (token) => { setCaptchaToken(token); setCaptchaError(null); }, "expired-callback": () => { setCaptchaToken(""); setCaptchaError("Verification expired. Please complete it again."); }, "error-callback": () => { setCaptchaToken(""); setCaptchaError("Verification failed. Please try again."); } }); } catch { setCaptchaError("Verification could not load. Refresh and try again."); } };
     const onError = () => setCaptchaError("Verification could not load. Refresh and try again.");
-
-    const existingScript = document.querySelector<HTMLScriptElement>(
-      'script[data-vexnova-turnstile="true"]',
-    );
-    if (window.turnstile) {
-      onLoad();
-    } else if (existingScript) {
-      existingScript.addEventListener("load", onLoad);
-      existingScript.addEventListener("error", onError);
-    } else {
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      script.defer = true;
-      script.dataset["vexnovaTurnstile"] = "true";
-      script.addEventListener("load", onLoad);
-      script.addEventListener("error", onError);
-      document.head.appendChild(script);
-    }
-
-    return () => {
-      disposed = true;
-      existingScript?.removeEventListener("load", onLoad);
-      existingScript?.removeEventListener("error", onError);
-      const widgetId = captchaWidgetIdRef.current;
-      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
-      captchaWidgetIdRef.current = null;
-    };
+    const existingScript = document.querySelector<HTMLScriptElement>('script[data-vexnova-turnstile="true"]');
+    if (window.turnstile) onLoad(); else if (existingScript) { existingScript.addEventListener("load", onLoad); existingScript.addEventListener("error", onError); } else { const script = document.createElement("script"); script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; script.async = true; script.defer = true; script.dataset["vexnovaTurnstile"] = "true"; script.addEventListener("load", onLoad); script.addEventListener("error", onError); document.head.appendChild(script); }
+    return () => { disposed = true; existingScript?.removeEventListener("load", onLoad); existingScript?.removeEventListener("error", onError); const widgetId = captchaWidgetIdRef.current; if (widgetId && window.turnstile) window.turnstile.remove(widgetId); captchaWidgetIdRef.current = null; };
   }, [turnstileSiteKey, view]);
 
-  useEffect(() => {
-    if (cooldown <= 0) return;
-    const timer = window.setTimeout(() => setCooldown(value => value - 1), 1000);
-    return () => window.clearTimeout(timer);
-  }, [cooldown]);
+  useEffect(() => { if (cooldown <= 0) return; const timer = window.setTimeout(() => setCooldown(value => value - 1), 1000); return () => window.clearTimeout(timer); }, [cooldown]);
 
   const signInWithGoogle = useCallback(async () => {
-    const client = getSupabase(); if (!client) return;
-    setBusy(true); setNotice(null);
-    try {
-      const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/account` } });
-      if (error) throw error;
-    } catch {
-      setNotice({ tone: "error", text: "Google sign-in is unavailable right now. Please try again." });
-      setBusy(false);
-    }
+    const client = getSupabase(); if (!client) return; setBusy(true); setNotice(null);
+    try { const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/account` } }); if (error) throw error; } catch { setNotice({ tone: "error", text: "Google sign-in is unavailable right now. Please try again." }); setBusy(false); }
   }, []);
 
   const sendEmailLink = useCallback(async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const client = getSupabase(); if (!client || cooldown > 0) return;
-    if (!turnstileSiteKey || !captchaToken) {
-      setNotice({ tone: "error", text: "Complete the human verification before requesting a sign-in link." });
-      return;
-    }
+    event.preventDefault(); const client = getSupabase(); if (!client || cooldown > 0) return;
+    if (!turnstileSiteKey || !captchaToken) { setNotice({ tone: "error", text: "Complete the human verification before requesting a sign-in link." }); return; }
     if (!isValidEmail(email)) { setNotice({ tone: "error", text: "Enter a valid email address." }); return; }
-    const address = normalizeEmail(email);
-    setBusy(true); setNotice(null);
-    try {
-      const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true, captchaToken } });
-      if (error) throw error;
-    } catch {
-      setBusy(false);
-      setCaptchaToken("");
-      if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current);
-      setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." });
-      return;
-    }
-    setBusy(false);
-    setCaptchaToken("");
-    if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current);
-    setCooldown(COOLDOWN_SECONDS);
-    setNotice({ tone: "ok", text: `Check ${address} for your sign-in link.` });
+    const address = normalizeEmail(email); setBusy(true); setNotice(null);
+    try { const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true, captchaToken } }); if (error) throw error; } catch { setBusy(false); setCaptchaToken(""); if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current); setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." }); return; }
+    setBusy(false); setCaptchaToken(""); if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current); setCooldown(COOLDOWN_SECONDS); setNotice({ tone: "ok", text: `Check ${address} for your sign-in link.` });
   }, [captchaToken, cooldown, email, turnstileSiteKey]);
 
   const saveProfile = useCallback(async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const client = getSupabase(); if (!client || !userId) return;
-    const name = normalizeDisplayName(displayName);
-    setBusy(true); setNotice(null);
-    try {
-      const { error } = await client.from("profiles").upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" });
-      if (error) throw error;
-    } catch {
-      setBusy(false);
-      setNotice({ tone: "error", text: "We could not save your profile. Please try again." });
-      return;
-    }
-    setBusy(false);
-    setDisplayName(name); setNotice({ tone: "ok", text: "Profile saved." });
+    event.preventDefault(); const client = getSupabase(); if (!client || !userId) return; const name = normalizeDisplayName(displayName); setBusy(true); setNotice(null);
+    try { const { error } = await client.from("profiles").upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" }); if (error) throw error; } catch { setBusy(false); setNotice({ tone: "error", text: "We could not save your profile. Please try again." }); return; }
+    setBusy(false); setDisplayName(name); setNotice({ tone: "ok", text: "Profile saved." });
   }, [displayName, userId]);
 
   const signOut = useCallback(async () => {
-    const client = getSupabase(); if (!client) return;
-    setBusy(true); setNotice(null);
-    try {
-      const { error } = await client.auth.signOut();
-      if (error) throw error;
-    } catch {
-      setBusy(false);
-      setNotice({ tone: "error", text: "We could not sign you out. Please try again." });
-      return;
-    }
-    setBusy(false);
-    setDisplayName(""); setEmail("");
+    const client = getSupabase(); if (!client) return; setBusy(true); setNotice(null);
+    try { const { error } = await client.auth.signOut(); if (error) throw error; } catch { setBusy(false); setNotice({ tone: "error", text: "We could not sign you out. Please try again." }); return; }
+    setBusy(false); setDisplayName(""); setEmail("");
   }, []);
 
-  if (view === "loading") return <Shell><p role="status" aria-live="polite" className="text-base text-[#625b53]">Loading your account…</p></Shell>;
-  if (view === "unavailable") return <Shell><Heading eyebrow="Account access" title="Accounts are coming soon." lead="Sign-in is not configured yet. You can still explore Vexnova or contact us directly."/><p className="mt-8 text-sm leading-relaxed text-[#625b53]"><a href="/#solutions" className={linkClass}>Explore our solutions</a>{" "}or{" "}<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>message us on WhatsApp</a>.</p></Shell>;
-  if (view === "error") return <Shell><Heading eyebrow="Account access" title="We could not load your account." lead="Your session could not be checked. This may be a temporary connection issue."/><button type="button" onClick={() => window.location.reload()} className={`${primaryClass} mt-8`}>Try again</button><p className="mt-6 text-sm leading-relaxed text-[#625b53]"><a href="/#hero" className={linkClass}>Return to Vexnova</a>{" "}or{" "}<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>contact support</a>.</p></Shell>;
+  const backToWebsite = () => { window.location.assign("/"); };
+  if (view === "loading") return <Shell onBack={backToWebsite}><p role="status" aria-live="polite">Loading your account…</p></Shell>;
+  if (view === "unavailable") return <Shell onBack={backToWebsite}><h1>Accounts are coming soon.</h1><p className="cutora-card-subline">Sign-in is not configured yet. You can still explore Vexnova or contact us directly.</p><p className="cutora-footer"><a href="/#solutions">Explore our solutions</a> or <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</p></Shell>;
+  if (view === "error") return <Shell onBack={backToWebsite}><h1>We could not load your account.</h1><p className="cutora-card-subline">Your session could not be checked. This may be a temporary connection issue.</p><button className="cutora-primary" type="button" onClick={() => window.location.reload()}>Try again</button><p className="cutora-footer"><a href="/">Return to Vexnova</a> or <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">contact support</a>.</p></Shell>;
 
-  if (view === "signed-in" && user) return <Shell>
-    <Heading eyebrow="Your account" title="Your profile." lead="Manage the display name associated with your Vexnova account."/>
-    <div className="mt-8 flex items-center gap-4"><span aria-hidden="true" className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#191713] text-lg font-bold text-white">{initialsFor(normalizeDisplayName(displayName), user.email)}</span><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#80663d]">Signed in as</p><p className="truncate text-base font-semibold">{user.email || "Your account"}</p></div></div>
-    <form onSubmit={saveProfile} className="mt-8 grid gap-5" autoComplete="off"><div className="grid gap-2"><label htmlFor="profile-display-name" className="text-sm font-semibold">Display name</label><input id="profile-display-name" name="displayName" type="text" autoComplete="nickname" maxLength={DISPLAY_NAME_MAX_LENGTH} disabled={!profileReady} value={displayName} onChange={event => setDisplayName(event.target.value)} placeholder="How should we address you?" className={inputClass}/><p className="text-xs leading-relaxed text-[#746c63]">Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.</p></div><button type="submit" disabled={busy || !profileReady} className={primaryClass}>{busy ? "Saving…" : "Save profile"}</button><StatusLine notice={notice}/></form>
-    <button type="button" onClick={signOut} disabled={busy} className={`${secondaryClass} mt-3`}><LogOut size={18} aria-hidden="true"/>Sign out</button>
-  </Shell>;
+  if (view === "signed-in" && user) return <Shell onBack={backToWebsite}><p className="cutora-eyebrow">Your account</p><h1>Your profile.</h1><p className="cutora-card-subline">Manage the display name associated with your Vexnova account.</p><div className="cutora-profile"><div className="cutora-profile-row"><span className="cutora-avatar" aria-hidden="true">{initialsFor(normalizeDisplayName(displayName), user.email)}</span><div><p className="cutora-eyebrow">Signed in as</p><p className="cutora-email">{user.email || "Your account"}</p></div></div><form onSubmit={saveProfile}><div className="cutora-field"><label htmlFor="profile-display-name">Display name</label><input className="cutora-input" id="profile-display-name" name="displayName" type="text" autoComplete="nickname" maxLength={DISPLAY_NAME_MAX_LENGTH} disabled={!profileReady} value={displayName} onChange={event => setDisplayName(event.target.value)} placeholder="How should we address you?"/><p className="cutora-card-subline">Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.</p></div><button className="cutora-primary" type="submit" disabled={busy || !profileReady}>{busy ? "Saving…" : "Save profile"}</button><StatusLine notice={notice}/></form><button className="cutora-profile-button" type="button" onClick={signOut} disabled={busy}><LogOut size={18} aria-hidden="true"/>Sign out</button></div></Shell>;
 
-  return <Shell>
-    <Heading eyebrow="Account access" title="Welcome to Vexnova." lead="Sign in with Google or receive a secure email link. New visitors can create an account with the same link — no password to remember."/>
-    <div className="mt-8 grid gap-5"><button type="button" onClick={signInWithGoogle} disabled={busy} className={secondaryClass}><GoogleMark/>Continue with Google</button><div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[#746c63]" aria-hidden="true"><span className="h-px flex-1 bg-[#191713]/15"/>or<span className="h-px flex-1 bg-[#191713]/15"/></div><form onSubmit={sendEmailLink} className="grid gap-5" noValidate><div className="grid gap-2"><label htmlFor="account-email" className="text-sm font-semibold">Email address</label><input id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className={inputClass}/></div>{turnstileSiteKey ? <div className="grid gap-2"><div ref={captchaContainerRef} aria-label="Human verification" />{captchaError && <p role="alert" className="text-sm text-[#a02c1f]">{captchaError}</p>}</div> : <p role="alert" className="text-sm leading-relaxed text-[#a02c1f]">Email sign-in is temporarily unavailable until CAPTCHA is configured.</p>}<button type="submit" disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken} className={primaryClass}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Email me a sign-in link"}</button><StatusLine notice={notice}/></form></div>
-    <p className="mt-6 text-xs leading-relaxed text-[#746c63]">By continuing you agree to our <a href="/terms" className={linkClass}>Terms of Service</a>{" "}and{" "}<a href="/privacy" className={linkClass}>Privacy Policy</a>.</p>
-    <p className="mt-7 text-center text-sm leading-relaxed text-[#746c63]">You can explore our solutions or contact Vexnova without an account. <a href="/#solutions" className={linkClass}>Visit Vexnova</a></p>
-  </Shell>;
+  return <Shell onBack={backToWebsite}><h1>Welcome Back!</h1><p className="cutora-card-subline">Log in to start creating stunning work with ease.</p><div className="cutora-form"><button className="cutora-google" type="button" onClick={signInWithGoogle} disabled={busy}><GoogleMark/>Continue with Google</button><div className="cutora-divider">Or continue with:</div><form onSubmit={sendEmailLink} noValidate><div className="cutora-field"><label htmlFor="account-email">Email address</label><input className="cutora-input" id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="Input your email"/></div>{turnstileSiteKey ? <div className="cutora-captcha" ref={captchaContainerRef} aria-label="Human verification"/> : <p className="cutora-status error" role="alert">Email sign-in is temporarily unavailable until CAPTCHA is configured.</p>}{captchaError && <p className="cutora-status error" role="alert">{captchaError}</p>}<button className="cutora-primary" type="submit" disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Email me a sign-in link"}</button><StatusLine notice={notice}/></form></div><p className="cutora-footer">You can explore our solutions or contact Vexnova without an account. <a href="/#solutions">Visit Vexnova</a></p></Shell>;
 }

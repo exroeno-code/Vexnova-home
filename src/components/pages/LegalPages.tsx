@@ -353,9 +353,10 @@ export function PrivacyPolicy() {
           another external service, that provider’s own privacy notice and settings apply.
         </p>
         <p>
-          The website’s account screen is only a preview and does not submit or save the details
-          entered there. This does not change how an external service handles information you choose
-          to send through that service.
+          The website’s account screen supports Google sign-in and passwordless email sign-in links
+          through Supabase Authentication. A signed-in visitor may save a display name to their
+          private VEXNOVA LABS profile. This does not change how an external service handles
+          information you choose to send through that service.
         </p>
       </PolicySection>
 
@@ -437,11 +438,12 @@ export function TermsOfService() {
         </p>
       </PolicySection>
 
-      <PolicySection title="Account page preview and external services">
+      <PolicySection title="Account page and external services">
         <p>
-          The account page is a design preview only. It does not create an account, sign you in,
-          send a password-reset message, or save the information entered. The checkbox on that
-          preview does not create a service agreement.
+          The account page allows Google sign-in or a passwordless email sign-in link through
+          Supabase Authentication. A new visitor may create an account through the same email-link
+          flow, and a signed-in visitor may save a display name. This account feature does not create
+          a service agreement or take project orders or payments.
         </p>
         <p>
           This website links to services operated by others, including WhatsApp. Those services are
