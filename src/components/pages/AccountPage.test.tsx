@@ -77,7 +77,8 @@ describe("AccountPage", () => {
   it("shows an honest unavailable state without Supabase configuration", async () => {
     getSupabase.mockReturnValue(null);
     render(<AccountPage />);
-    expect(await screen.findByText("Accounts are coming soon.")).toBeTruthy();
+    expect(await screen.findByText("Account sign-in is temporarily unavailable.")).toBeTruthy();
+    expect(screen.getByText(/Google sign-in or a secure email link/i)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /google/i })).toBeNull();
   });
   it("offers Google sign-in when configured", async () => {
