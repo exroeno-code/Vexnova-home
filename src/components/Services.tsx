@@ -278,31 +278,28 @@ function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): Featu
 
 const homepageCategories: HomepageCategory[] = [
   {
-    title: "AI, Automation & Training",
-    status: "Flagship & Labs",
-    summary:
-      "AI workflow audits, practical automation, and guided digital-skills coaching for teams and individuals.",
-    offerId: "business-automation",
+    title: "AI & Intelligent Systems",
+    status: "",
+    summary: "AI agents, automation and SaaS.",
+    offerId: "digital-skills-training",
     visual: "training",
     pagePath: "/services/ai-automation-training",
   },
   {
-    title: "IT Support & Infrastructure",
-    status: "Available",
-    summary:
-      "Device setup, repairs, office networking, and reliable support for schools and growing businesses.",
-    offerId: "computer-network-repairs",
-    visual: "computer-support",
-    pagePath: "/services/it-support",
-  },
-  {
-    title: "Websites & Business Systems",
-    status: "On request",
-    summary:
-      "Custom websites, booking tools, and dependable software built around how your operations run.",
+    title: "Software Engineering",
+    status: "",
+    summary: "Applications, websites and platforms.",
     offerId: "business-websites",
     visual: "hotel",
     pagePath: "/services/websites-business-systems",
+  },
+  {
+    title: "Cybersecurity & Infrastructure",
+    status: "",
+    summary: "Security and digital infrastructure.",
+    offerId: "it-cloud-cybersecurity",
+    visual: "computer-support",
+    pagePath: "/services/it-support",
   },
 ];
 
@@ -507,11 +504,13 @@ function FeaturedCard({
   previewSrc,
   displayTitle,
   readMoreHref,
+  showStatus = true,
 }: {
   offer: FeaturedOffer;
   previewSrc?: string | undefined;
   displayTitle?: string;
   readMoreHref?: string;
+  showStatus?: boolean;
 }) {
   return (
     <article className="min-w-0">
@@ -526,9 +525,11 @@ function FeaturedCard({
         </div>
       ) : null}
       <div className="pt-6">
-        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[oklch(0.43_0.14_39)] sm:text-xs">
-          {offer.status}
-        </p>
+        {showStatus ? (
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[oklch(0.43_0.14_39)] sm:text-xs">
+            {offer.status}
+          </p>
+        ) : null}
         <h3 className="mt-3 text-lg font-semibold leading-[1.14] tracking-[-0.035em] text-[oklch(0.18_0_0)] sm:text-xl">
           <span className="sr-only">{offer.title}</span>
           <span aria-hidden="true">{displayTitle ?? featuredCardTitles[offer.visual]}</span>
@@ -767,6 +768,7 @@ export function Services() {
                   offer={offer}
                   displayTitle={offer.title}
                   readMoreHref={offer.pagePath}
+                  showStatus={false}
                 />
               ))}
             </div>
