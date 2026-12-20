@@ -17,10 +17,6 @@ export function Hero() {
             <span className="block">Building intelligent systems</span>
             <span className="block">for a more capable world.</span>
           </h1>
-          <p className="mt-4 max-w-5xl text-[clamp(1rem,1.35vw,1.25rem)] font-medium leading-relaxed text-white/90 sm:mt-5 sm:max-w-4xl">
-            <span className="block">Technology engineered for progress.</span>
-            <span className="block">Vexnova Labs develops intelligent software, AI-powered automation, and connected digital systems that help organizations simplify operations, expand their capabilities, and prepare for what's next.</span>
-          </p>
         </div>
       </div>
     </div>
