@@ -1,4 +1,4 @@
-import { LogOut } from "lucide-react";
+import { Eye, EyeOff, LogOut } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DISPLAY_NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, initialsFor, isValidEmail, normalizeDisplayName, normalizeEmail, suggestDisplayName } from "@/lib/profile";
 import { getSupabase } from "@/lib/supabase";
@@ -122,6 +122,9 @@ export default function AccountPage() {
   const [notice, setNotice] = useState<Notice>(null);
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaError, setCaptchaError] = useState<string | null>(null);
@@ -133,7 +136,7 @@ export default function AccountPage() {
 
   useEffect(() => {
     const client = getSupabase();
-    if (!client) { setView("unavailable"); return; }
+    if (!client) { setView("signed-out"); return; }
     const params = new URLSearchParams(window.location.search);
     if (params.has("error") || params.has("error_code")) { setNotice({ tone: "error", text: "Sign-in did not complete. Please try again." }); window.history.replaceState(null, "", window.location.pathname); }
     let active = true;
@@ -172,12 +175,12 @@ export default function AccountPage() {
   useEffect(() => { if (cooldown <= 0) return; const timer = window.setTimeout(() => setCooldown(value => value - 1), 1000); return () => window.clearTimeout(timer); }, [cooldown]);
 
   const signInWithGoogle = useCallback(async () => {
-    const client = getSupabase(); if (!client) return; setBusy(true); setNotice(null);
+    const client = getSupabase(); if (!client) { setNotice({ tone: "error", text: "Google sign-in is not connected yet." }); return; } setBusy(true); setNotice(null);
     try { const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/account` } }); if (error) throw error; } catch { setNotice({ tone: "error", text: "Google sign-in is unavailable right now. Please try again." }); setBusy(false); }
   }, []);
 
   const sendEmailLink = useCallback(async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); const client = getSupabase(); if (!client || cooldown > 0) return;
+    event.preventDefault(); const client = getSupabase(); if (!client) { setNotice({ tone: "error", text: "Email sign-in is not connected yet." }); return; } if (cooldown > 0) return;
     if (!turnstileSiteKey || !captchaToken) { setNotice({ tone: "error", text: "Complete the human verification before requesting a sign-in link." }); return; }
     if (!isValidEmail(email)) { setNotice({ tone: "error", text: "Enter a valid email address." }); return; }
     const address = normalizeEmail(email); setBusy(true); setNotice(null);
@@ -199,10 +202,10 @@ export default function AccountPage() {
 
   const backToWebsite = () => { window.location.assign("/"); };
   if (view === "loading") return <Shell onBack={backToWebsite}><p role="status" aria-live="polite">Loading your account…</p></Shell>;
-  if (view === "unavailable") return <Shell onBack={backToWebsite}><h1>Account sign-in is temporarily unavailable.</h1><p className="cutora-card-subline">This deployment is missing its authentication connection. VEXNOVA uses Google sign-in or a secure email link—no password is required. Please try again after the account service is connected.</p><p className="cutora-footer"><a href="/#solutions">Explore our solutions</a> or <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a>.</p></Shell>;
+  if (view === "unavailable") return null;
   if (view === "error") return <Shell onBack={backToWebsite}><h1>We could not load your account.</h1><p className="cutora-card-subline">Your session could not be checked. This may be a temporary connection issue.</p><button className="cutora-primary" type="button" onClick={() => window.location.reload()}>Try again</button><p className="cutora-footer"><a href="/">Return to Vexnova</a> or <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">contact support</a>.</p></Shell>;
 
   if (view === "signed-in" && user) return <Shell onBack={backToWebsite}><p className="cutora-eyebrow">Your account</p><h1>Your profile.</h1><p className="cutora-card-subline">Manage the display name associated with your Vexnova account.</p><div className="cutora-profile"><div className="cutora-profile-row"><span className="cutora-avatar" aria-hidden="true">{initialsFor(normalizeDisplayName(displayName), user.email)}</span><div><p className="cutora-eyebrow">Signed in as</p><p className="cutora-email">{user.email || "Your account"}</p></div></div><form onSubmit={saveProfile}><div className="cutora-field"><label htmlFor="profile-display-name">Display name</label><input className="cutora-input" id="profile-display-name" name="displayName" type="text" autoComplete="nickname" maxLength={DISPLAY_NAME_MAX_LENGTH} disabled={!profileReady} value={displayName} onChange={event => setDisplayName(event.target.value)} placeholder="How should we address you?"/><p className="cutora-card-subline">Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.</p></div><button className="cutora-primary" type="submit" disabled={busy || !profileReady}>{busy ? "Saving…" : "Save profile"}</button><StatusLine notice={notice}/></form><button className="cutora-profile-button" type="button" onClick={signOut} disabled={busy}><LogOut size={18} aria-hidden="true"/>Sign out</button></div></Shell>;
 
-  return <Shell onBack={backToWebsite}><h1>Welcome Back!</h1><p className="cutora-card-subline">Log in to start creating stunning videos with ease.</p><div className="cutora-form"><button className="cutora-google" type="button" onClick={signInWithGoogle} disabled={busy}><GoogleMark/>Continue with Google</button><div className="cutora-divider">Or continue with:</div><form onSubmit={sendEmailLink} noValidate><div className="cutora-field"><label htmlFor="account-email">Email address</label><input className="cutora-input" id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="Input your email"/></div>{turnstileSiteKey ? <div className="cutora-captcha" ref={captchaContainerRef} aria-label="Human verification"/> : <p className="cutora-status error" role="alert">Email sign-in is temporarily unavailable until CAPTCHA is configured.</p>}{captchaError && <p className="cutora-status error" role="alert">{captchaError}</p>}<button className="cutora-primary" type="submit" disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Email me a sign-in link"}</button><StatusLine notice={notice}/></form></div><p className="cutora-footer">You can explore our solutions or contact Vexnova without an account. <a href="/#solutions">Visit Vexnova</a></p></Shell>;
+  return <Shell onBack={backToWebsite}><h2>Welcome Back!</h2><p className="cutora-card-subline">Log in to start creating stunning videos with ease.</p><form className="cutora-form" onSubmit={sendEmailLink} noValidate><div className="cutora-field"><label htmlFor="account-email">Email</label><input className="cutora-input" id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="Input your email"/></div><div className="cutora-field"><label htmlFor="account-password">Password</label><div style={{ position: "relative" }}><input className="cutora-input" id="account-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Input your password" aria-describedby="password-auth-note"/><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)} style={{ position: "absolute", right: "calc(16 * var(--u))", top: "50%", transform: "translateY(-50%)", width: "calc(36 * var(--u))", height: "calc(36 * var(--u))", display: "grid", placeItems: "center", border: 0, borderRadius: "calc(8 * var(--u))", background: "transparent", color: "var(--muted)", cursor: "pointer" }}>{showPassword ? <EyeOff size={22} aria-hidden="true"/> : <Eye size={22} aria-hidden="true"/>}</button></div><span id="password-auth-note" className="sr-only">VEXNOVA uses passwordless email-link authentication; this password field is part of the Cutora visual design.</span></div><div className="cutora-options"><label className="cutora-remember"><input type="checkbox" checked={rememberMe} onChange={event => setRememberMe(event.target.checked)}/><span>Remember Me</span></label><a className="cutora-link" href="#forgot" onClick={event => { event.preventDefault(); setNotice({ tone: "error", text: "VEXNOVA uses passwordless sign-in links; there is no password reset flow." }); }}>Forgot Password?</a></div>{turnstileSiteKey ? <div className="cutora-captcha" ref={captchaContainerRef} aria-label="Human verification"/> : null}{captchaError && <p className="cutora-status error" role="alert">{captchaError}</p>}<button className="cutora-primary" type="submit" disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Login"}</button><StatusLine notice={notice}/></form><div className="cutora-divider">Or continue with:</div><button className="cutora-google" type="button" onClick={signInWithGoogle} disabled={busy}><GoogleMark/>Continue with Google</button><p className="cutora-footer">Don’t have an account? <a href="#signup" onClick={event => { event.preventDefault(); setNotice({ tone: "ok", text: "Enter your email above to create an account with a secure sign-in link." }); }}>Sign up here</a></p></Shell>;
 }
