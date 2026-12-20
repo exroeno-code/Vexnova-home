@@ -283,7 +283,7 @@ const homepageCategories: HomepageCategory[] = [
     summary: "AI agents, automation and SaaS.",
     offerId: "digital-skills-training",
     visual: "training",
-    pagePath: "/services/ai-automation-training",
+    pagePath: "/solutions",
   },
   {
     title: "Software Engineering",
@@ -291,7 +291,7 @@ const homepageCategories: HomepageCategory[] = [
     summary: "Applications, websites, and platforms.",
     offerId: "business-websites",
     visual: "hotel",
-    pagePath: "/services/websites-business-systems",
+    pagePath: "/solutions",
   },
   {
     title: "Cybersecurity & Infrastructure",
@@ -299,7 +299,7 @@ const homepageCategories: HomepageCategory[] = [
     summary: "Security and digital infrastructure.",
     offerId: "it-cloud-cybersecurity",
     visual: "computer-support",
-    pagePath: "/services/it-support",
+    pagePath: "/solutions",
   },
 ];
 
@@ -447,7 +447,13 @@ function FeaturedVisual({
   );
 }
 
-function OfferDetails({ offer, readMoreHref }: { offer: Offer; readMoreHref?: string | undefined }) {
+function OfferDetails({
+  offer,
+  readMoreHref,
+}: {
+  offer: Offer;
+  readMoreHref?: string | undefined;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const detailsId = `offer-details-${offer.id}`;
   const enquiryHref = `${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${offer.title}.`)}`;
@@ -519,8 +525,15 @@ function FeaturedCard({
       <FeaturedVisual offer={offer} previewSrc={previewSrc} />
       {previewSrc ? (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs leading-relaxed text-black/55">Interactive demonstration only — no live orders or connected devices.</p>
-          <a href={previewSrc} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]">
+          <p className="text-xs leading-relaxed text-black/55">
+            Interactive demonstration only — no live orders or connected devices.
+          </p>
+          <a
+            href={previewSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+          >
             Open full demonstration
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
