@@ -5,13 +5,13 @@ import { createPageSeoHead } from "@/lib/siteSeo";
 export const Route = createFileRoute("/services/ai-automation-training")({
   head: () => {
     const seo = createPageSeoHead({
-      title: "AI, Automation & Training | VEXNOVA LABS",
+      title: "AI & Intelligent Systems | VEXNOVA LABS",
       description:
         "AI workflow audits, practical automation, and guided digital-skills coaching for teams and individuals.",
       path: "/services/ai-automation-training",
       breadcrumbs: [
         { name: "Home", path: "/" },
-        { name: "AI, Automation & Training", path: "/services/ai-automation-training" },
+        { name: "AI & Intelligent Systems", path: "/services/ai-automation-training" },
       ],
     });
 

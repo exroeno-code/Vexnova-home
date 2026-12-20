@@ -53,7 +53,7 @@ export default function ITSupportPage() {
                 id="it-support-heading"
                 className="mx-auto mt-5 max-w-4xl text-[clamp(1.25rem,min(4.25vw,4.25vh),2.3rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-[oklch(0.18_0_0)]"
               >
-                IT Support & Infrastructure
+                Cybersecurity & Infrastructure
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-[oklch(0.37_0_0)] sm:mt-6 sm:text-lg">
                 Computer setup and configuration, hardware/software troubleshooting and repairs,

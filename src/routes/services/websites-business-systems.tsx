@@ -5,13 +5,13 @@ import { createPageSeoHead } from "@/lib/siteSeo";
 export const Route = createFileRoute("/services/websites-business-systems")({
   head: () => {
     const seo = createPageSeoHead({
-      title: "Websites & Business Systems | VEXNOVA LABS",
+      title: "Software Engineering | VEXNOVA LABS",
       description:
         "Custom websites, booking tools, and dependable software built around how your operations run.",
       path: "/services/websites-business-systems",
       breadcrumbs: [
         { name: "Home", path: "/" },
-        { name: "Websites & Business Systems", path: "/services/websites-business-systems" },
+        { name: "Software Engineering", path: "/services/websites-business-systems" },
       ],
     });
 
