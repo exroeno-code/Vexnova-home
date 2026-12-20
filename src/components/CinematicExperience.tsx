@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 const HIGH_QUALITY_MIN_DOWNLINK_MBPS = 3;
+const HERO_VIDEO_START_DELAY_MS = 300;
 
 type CinematicExperienceProps = {
   children: ReactNode;
@@ -63,7 +64,7 @@ export function CinematicExperience({ children }: CinematicExperienceProps) {
     const videoStartTimer = window.setTimeout(() => {
       videoStartAllowedRef.current = true;
       startVideo();
-    }, 1200);
+    }, HERO_VIDEO_START_DELAY_MS);
 
     return () => {
       window.clearTimeout(videoStartTimer);

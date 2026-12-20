@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Footer } from "@/components/Footer";
 import { mediaUrl } from "@/lib/media";
 
@@ -21,6 +22,50 @@ const chapters = [
     action: false,
   },
 ] as const;
+
+function ChapterBackgroundVideo({ src, eager }: { src: string; eager: boolean }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(eager);
+
+  useEffect(() => {
+    if (shouldLoad || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(container);
+
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  return (
+    <div ref={containerRef} className="absolute inset-0 bg-black" aria-hidden="true">
+      {shouldLoad ? (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+        >
+          <source src={mediaUrl(src)} type="video/mp4" />
+        </video>
+      ) : null}
+    </div>
+  );
+}
 
 export function MissionVisionPage() {
   return (
@@ -68,17 +113,7 @@ export function MissionVisionPage() {
             className="relative isolate min-h-[145svh] bg-black"
           >
             <div className="sticky top-0 h-[100svh] overflow-hidden bg-black pt-16">
-              <video
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-              >
-                <source src={mediaUrl(chapter.video)} type="video/mp4" />
-              </video>
+              <ChapterBackgroundVideo src={chapter.video} eager={chapter.id === "mission"} />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/65"

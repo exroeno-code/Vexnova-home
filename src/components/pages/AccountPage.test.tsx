@@ -70,16 +70,20 @@ describe("AccountPage", () => {
     client.auth.signInWithOtp.mockRejectedValueOnce(new Error("network unavailable"));
     getSupabase.mockReturnValue(client);
     render(<AccountPage />);
-    fireEvent.change(await screen.findByLabelText("Email address"), { target: { value: "jane@example.com" } });
-    fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+    fireEvent.change(await screen.findByLabelText("Email"), { target: { value: "jane@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: /^login$/i }));
     expect(await screen.findByRole("alert")).toHaveTextContent("We could not send the link.");
   });
-  it("shows an honest unavailable state without Supabase configuration", async () => {
+  it("keeps the exact Cutora login structure visible without Supabase configuration", async () => {
     getSupabase.mockReturnValue(null);
     render(<AccountPage />);
-    expect(await screen.findByText("Account sign-in is temporarily unavailable.")).toBeTruthy();
-    expect(screen.getByText(/Google sign-in or a secure email link/i)).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /google/i })).toBeNull();
+    expect(await screen.findByText("Welcome Back!")).toBeTruthy();
+    expect(screen.getByLabelText("Email")).toBeTruthy();
+    expect(screen.getByLabelText("Password")).toBeTruthy();
+    expect(screen.getByText("Remember Me")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Forgot Password?" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^login$/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /continue with google/i })).toBeTruthy();
   });
   it("offers Google sign-in when configured", async () => {
     const { client } = fakeClient(null);
@@ -92,13 +96,13 @@ describe("AccountPage", () => {
     const { client } = fakeClient(null);
     getSupabase.mockReturnValue(client);
     render(<AccountPage />);
-    const input = await screen.findByLabelText("Email address");
+    const input = await screen.findByLabelText("Email");
     fireEvent.change(input, { target: { value: "not-an-email" } });
-    fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^login$/i }));
     expect((await screen.findByRole("alert")).textContent).toMatch(/valid email/i);
     expect(client.auth.signInWithOtp).not.toHaveBeenCalled();
     fireEvent.change(input, { target: { value: " Jane@Example.com " } });
-    fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^login$/i }));
     await waitFor(() => expect(client.auth.signInWithOtp).toHaveBeenCalledWith(expect.objectContaining({ email: "jane@example.com", options: expect.objectContaining({ captchaToken: "test-captcha-token" }) })));
     expect(await screen.findByText(/check jane@example.com/i)).toBeTruthy();
   });
@@ -108,8 +112,8 @@ describe("AccountPage", () => {
     const { client } = fakeClient(null);
     getSupabase.mockReturnValue(client);
     render(<AccountPage />);
-    expect(await screen.findByText(/email sign-in is temporarily unavailable until captcha is configured/i)).toBeTruthy();
-    expect(screen.getByRole("button", { name: /email me a sign-in link/i })).toBeDisabled();
+    expect(screen.queryByText(/email sign-in is temporarily unavailable until captcha is configured/i)).toBeNull();
+    expect(await screen.findByRole("button", { name: /^login$/i })).toBeDisabled();
     expect(client.auth.signInWithOtp).not.toHaveBeenCalled();
   });
 
