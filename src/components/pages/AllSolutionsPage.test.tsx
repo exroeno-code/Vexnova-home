@@ -27,7 +27,7 @@ describe("All Solutions page", () => {
     render(<AllSolutionsPage />);
 
     const search = screen.getByRole("searchbox", { name: "Search all solutions and products" });
-    fireEvent.change(search, { target: { value: "robotics" } });
+    fireEvent.change(search, { target: { value: "robot" } });
 
     expect(
       screen.getByRole("heading", { name: "Research & Emerging Technologies" }),
@@ -41,5 +41,18 @@ describe("All Solutions page", () => {
     expect(
       screen.getByRole("heading", { name: "Software Engineering & Development" }),
     ).not.toBeNull();
+  });
+
+  it("matches partial terms in any order across descriptions and solutions", () => {
+    render(<AllSolutionsPage />);
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search all solutions and products" }), {
+      target: { value: "vuln net" },
+    });
+
+    expect(
+      screen.getByRole("heading", { name: "Cybersecurity & Digital Infrastructure" }),
+    ).not.toBeNull();
+    expect(screen.queryByRole("heading", { name: "Research & Emerging Technologies" })).toBeNull();
   });
 });

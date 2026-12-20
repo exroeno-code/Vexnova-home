@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { matchesSearchTokens, normalizeSearchText, searchTokens } from "@/lib/search";
 import { Footer } from "../Footer";
 
 type SolutionDivision = {
@@ -131,41 +132,47 @@ const divisions: SolutionDivision[] = [
 ];
 
 function searchableText(division: SolutionDivision) {
-  return [
-    division.title,
-    division.description,
-    division.sectionLabel,
-    ...division.solutions,
-    ...division.products,
-  ]
-    .join(" ")
-    .toLowerCase();
+  return normalizeSearchText(
+    [
+      division.title,
+      division.description,
+      division.sectionLabel,
+      ...division.solutions,
+      ...division.products,
+    ].join(" "),
+  );
 }
+
+const indexedDivisions = divisions.map((division) => ({
+  division,
+  searchText: searchableText(division),
+}));
 
 export default function AllSolutionsPage() {
   const [query, setQuery] = useState("");
-  const trimmedQuery = query.trim().toLowerCase();
+  const trimmedQuery = query.trim();
+  const queryTokens = searchTokens(query);
 
   const filteredDivisions = useMemo(() => {
-    if (!trimmedQuery) return divisions;
+    if (!queryTokens.length) return divisions;
 
-    return divisions
+    return indexedDivisions
       .map((division) => {
-        const divisionMatches = searchableText(division).includes(trimmedQuery);
-        if (divisionMatches) return division;
+        const divisionMatches = matchesSearchTokens(division.searchText, queryTokens);
+        if (divisionMatches) return division.division;
 
         return {
-          ...division,
-          solutions: division.solutions.filter((solution) =>
-            solution.toLowerCase().includes(trimmedQuery),
+          ...division.division,
+          solutions: division.division.solutions.filter((solution) =>
+            matchesSearchTokens(normalizeSearchText(solution), queryTokens),
           ),
-          products: division.products.filter((product) =>
-            product.toLowerCase().includes(trimmedQuery),
+          products: division.division.products.filter((product) =>
+            matchesSearchTokens(normalizeSearchText(product), queryTokens),
           ),
         };
       })
       .filter((division) => division.solutions.length > 0 || division.products.length > 0);
-  }, [trimmedQuery]);
+  }, [queryTokens]);
 
   const resultCount = filteredDivisions.reduce(
     (count, division) => count + division.solutions.length + division.products.length,

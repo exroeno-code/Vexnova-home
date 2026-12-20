@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Pause, Play, Search, X } from "lucide-react";
 import { mediaUrl } from "@/lib/media";
+import { matchesSearchTokens, normalizeSearchText, searchTokens } from "@/lib/search";
 
 type Offer = {
   id: string;
@@ -275,6 +276,13 @@ function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): Featu
   }
   return { ...offer, visual };
 }
+
+const indexedOffers = offers.map((offer) => ({
+  offer,
+  searchText: normalizeSearchText(
+    [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords].join(" "),
+  ),
+}));
 
 const homepageCategories: HomepageCategory[] = [
   {
@@ -687,14 +695,12 @@ function ProductMediaFeature() {
 
 export function Services() {
   const [query, setQuery] = useState("");
-  const trimmedQuery = query.trim().toLowerCase();
-  const matchingOffers = trimmedQuery
-    ? offers.filter((offer) =>
-        [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords]
-          .join(" ")
-          .toLowerCase()
-          .includes(trimmedQuery),
-      )
+  const trimmedQuery = query.trim();
+  const queryTokens = searchTokens(query);
+  const matchingOffers = queryTokens.length
+    ? indexedOffers
+        .filter(({ searchText }) => matchesSearchTokens(searchText, queryTokens))
+        .map(({ offer }) => offer)
     : [];
 
   return (
