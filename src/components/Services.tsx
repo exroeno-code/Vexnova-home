@@ -505,12 +505,14 @@ function FeaturedCard({
   displayTitle,
   readMoreHref,
   showStatus = true,
+  singleLineSummary = false,
 }: {
   offer: FeaturedOffer;
   previewSrc?: string | undefined;
   displayTitle?: string;
   readMoreHref?: string;
   showStatus?: boolean;
+  singleLineSummary?: boolean;
 }) {
   return (
     <article className="min-w-0">
@@ -534,7 +536,11 @@ function FeaturedCard({
           <span className="sr-only">{offer.title}</span>
           <span aria-hidden="true">{displayTitle ?? featuredCardTitles[offer.visual]}</span>
         </h3>
-        <p className="mt-3 text-base font-light leading-relaxed text-[oklch(0.37_0_0)] sm:text-lg">{offer.summary}</p>
+        <p
+          className={`mt-3 text-base font-light leading-relaxed text-[oklch(0.37_0_0)] ${singleLineSummary ? "sm:whitespace-nowrap sm:text-base" : "sm:text-lg"}`}
+        >
+          {offer.summary}
+        </p>
         <OfferDetails offer={offer} readMoreHref={readMoreHref} />
       </div>
     </article>
@@ -769,6 +775,7 @@ export function Services() {
                   displayTitle={offer.title}
                   readMoreHref={offer.pagePath}
                   showStatus={false}
+                  singleLineSummary
                 />
               ))}
             </div>
