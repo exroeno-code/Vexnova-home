@@ -459,7 +459,7 @@ function OfferDetails({ offer, readMoreHref }: { offer: Offer; readMoreHref?: st
           href={readMoreHref}
           className="inline-flex min-h-10 items-center gap-2 border-b border-[#D4A017] py-2 text-sm font-semibold text-black transition-colors hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
         >
-          <span>Read more</span>
+          <span>Explore more</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
       ) : (
