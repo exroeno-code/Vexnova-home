@@ -133,19 +133,21 @@ const divisions: SolutionDivision[] = [
 
 function searchableText(division: SolutionDivision) {
   return normalizeSearchText(
-    [
-      division.title,
-      division.description,
-      division.sectionLabel,
-      ...division.solutions,
-      ...division.products,
-    ].join(" "),
+    [division.title, division.description, division.sectionLabel].join(" "),
   );
 }
 
 const indexedDivisions = divisions.map((division) => ({
   division,
   searchText: searchableText(division),
+  solutions: division.solutions.map((solution) => ({
+    value: solution,
+    searchText: normalizeSearchText(solution),
+  })),
+  products: division.products.map((product) => ({
+    value: product,
+    searchText: normalizeSearchText(product),
+  })),
 }));
 
 export default function AllSolutionsPage() {
@@ -163,12 +165,12 @@ export default function AllSolutionsPage() {
 
         return {
           ...division.division,
-          solutions: division.division.solutions.filter((solution) =>
-            matchesSearchTokens(normalizeSearchText(solution), queryTokens),
-          ),
-          products: division.division.products.filter((product) =>
-            matchesSearchTokens(normalizeSearchText(product), queryTokens),
-          ),
+          solutions: division.solutions
+            .filter(({ searchText }) => matchesSearchTokens(searchText, queryTokens))
+            .map(({ value }) => value),
+          products: division.products
+            .filter(({ searchText }) => matchesSearchTokens(searchText, queryTokens))
+            .map(({ value }) => value),
         };
       })
       .filter((division) => division.solutions.length > 0 || division.products.length > 0);

@@ -47,12 +47,27 @@ describe("All Solutions page", () => {
     render(<AllSolutionsPage />);
 
     fireEvent.change(screen.getByRole("searchbox", { name: "Search all solutions and products" }), {
-      target: { value: "vuln net" },
+      target: { value: "vuln" },
     });
 
     expect(
       screen.getByRole("heading", { name: "Cybersecurity & Digital Infrastructure" }),
     ).not.toBeNull();
     expect(screen.queryByRole("heading", { name: "Research & Emerging Technologies" })).toBeNull();
+  });
+
+  it("filters to the matching product instead of returning the entire division", () => {
+    render(<AllSolutionsPage />);
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search all solutions and products" }), {
+      target: { value: "VEX Director" },
+    });
+
+    expect(
+      screen.getByText("VEX Director — AI-agent workforce orchestration and management"),
+    ).not.toBeNull();
+    expect(screen.queryByText("VEX Assistant — Intelligent business assistant")).toBeNull();
+    expect(screen.queryByText("AI agent development and deployment")).toBeNull();
+    expect(screen.getByText(/1 matching item across 1 division/i)).not.toBeNull();
   });
 });
