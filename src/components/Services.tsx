@@ -288,7 +288,7 @@ const homepageCategories: HomepageCategory[] = [
   {
     title: "Software Engineering",
     status: "",
-    summary: "Applications, websites and platforms.",
+    summary: "Applications, websites, and platforms.",
     offerId: "business-websites",
     visual: "hotel",
     pagePath: "/services/websites-business-systems",
