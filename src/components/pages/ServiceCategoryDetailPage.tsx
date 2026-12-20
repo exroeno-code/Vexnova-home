@@ -13,14 +13,14 @@ const categoryContent: Record<
   }
 > = {
   "websites-business-systems": {
-    title: "Websites & Business Systems",
+    title: "Software Engineering",
     status: "On request",
     summary:
       "Custom websites, booking tools, and dependable software built around how your operations run.",
     focusAreas: ["Custom websites", "Booking tools", "Business software shaped around your operations"],
   },
   "ai-automation-training": {
-    title: "AI, Automation & Training",
+    title: "AI & Intelligent Systems",
     status: "Flagship & Labs",
     summary:
       "AI workflow audits, practical automation, and guided digital-skills coaching for teams and individuals.",

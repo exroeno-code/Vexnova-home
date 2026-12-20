@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkWithUsRouteImport } from './routes/work-with-us'
@@ -38,6 +39,11 @@ const MissionVisionRoute = MissionVisionRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsRoute = SolutionsRouteImport.update({
+  id: '/solutions',
+  path: '/solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
+  '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/account': typeof AccountRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
+  '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
+  '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/mission-vision'
     | '/privacy'
+    | '/solutions'
     | '/team'
     | '/terms'
     | '/work-with-us'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/mission-vision'
     | '/privacy'
+    | '/solutions'
     | '/team'
     | '/terms'
     | '/work-with-us'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/mission-vision'
     | '/privacy'
+    | '/solutions'
     | '/team'
     | '/terms'
     | '/work-with-us'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   MissionVisionRoute: typeof MissionVisionRoute
   PrivacyRoute: typeof PrivacyRoute
+  SolutionsRoute: typeof SolutionsRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   WorkWithUsRoute: typeof WorkWithUsRoute
@@ -190,6 +203,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions': {
+      id: '/solutions'
+      path: '/solutions'
+      fullPath: '/solutions'
+      preLoaderRoute: typeof SolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   MissionVisionRoute: MissionVisionRoute,
   PrivacyRoute: PrivacyRoute,
+  SolutionsRoute: SolutionsRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   WorkWithUsRoute: WorkWithUsRoute,

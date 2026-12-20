@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ITSupportPage from "./ITSupportPage";
 
-describe("IT Support & Infrastructure page", () => {
+describe("Cybersecurity & Infrastructure page", () => {
   it("keeps the four requested IT services in their correct page cards", () => {
     render(<ITSupportPage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "IT Support & Infrastructure" })).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Cybersecurity & Infrastructure" })).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Computer setup & configuration" })).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Troubleshooting & repairs" })).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Networks & ongoing support" })).not.toBeNull();

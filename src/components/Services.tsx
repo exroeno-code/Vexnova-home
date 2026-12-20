@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Pause, Play, Search, X } from "lucide-react";
 import { mediaUrl } from "@/lib/media";
+import { matchesSearchTokens, normalizeSearchText, searchTokens } from "@/lib/search";
 
 type Offer = {
   id: string;
@@ -276,6 +277,13 @@ function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): Featu
   return { ...offer, visual };
 }
 
+const indexedOffers = offers.map((offer) => ({
+  offer,
+  searchText: normalizeSearchText(
+    [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords].join(" "),
+  ),
+}));
+
 const homepageCategories: HomepageCategory[] = [
   {
     title: "AI & Intelligent Systems",
@@ -283,7 +291,7 @@ const homepageCategories: HomepageCategory[] = [
     summary: "AI agents, automation and SaaS.",
     offerId: "digital-skills-training",
     visual: "training",
-    pagePath: "/services/ai-automation-training",
+    pagePath: "/solutions",
   },
   {
     title: "Software Engineering",
@@ -291,7 +299,7 @@ const homepageCategories: HomepageCategory[] = [
     summary: "Applications, websites, and platforms.",
     offerId: "business-websites",
     visual: "hotel",
-    pagePath: "/services/websites-business-systems",
+    pagePath: "/solutions",
   },
   {
     title: "Cybersecurity & Infrastructure",
@@ -299,7 +307,7 @@ const homepageCategories: HomepageCategory[] = [
     summary: "Security and digital infrastructure.",
     offerId: "it-cloud-cybersecurity",
     visual: "computer-support",
-    pagePath: "/services/it-support",
+    pagePath: "/solutions",
   },
 ];
 
@@ -447,7 +455,13 @@ function FeaturedVisual({
   );
 }
 
-function OfferDetails({ offer, readMoreHref }: { offer: Offer; readMoreHref?: string | undefined }) {
+function OfferDetails({
+  offer,
+  readMoreHref,
+}: {
+  offer: Offer;
+  readMoreHref?: string | undefined;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const detailsId = `offer-details-${offer.id}`;
   const enquiryHref = `${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${offer.title}.`)}`;
@@ -505,20 +519,29 @@ function FeaturedCard({
   displayTitle,
   readMoreHref,
   showStatus = true,
+  singleLineSummary = false,
 }: {
   offer: FeaturedOffer;
   previewSrc?: string | undefined;
   displayTitle?: string;
   readMoreHref?: string;
   showStatus?: boolean;
+  singleLineSummary?: boolean;
 }) {
   return (
     <article className="min-w-0">
       <FeaturedVisual offer={offer} previewSrc={previewSrc} />
       {previewSrc ? (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs leading-relaxed text-black/55">Interactive demonstration only — no live orders or connected devices.</p>
-          <a href={previewSrc} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]">
+          <p className="text-xs leading-relaxed text-black/55">
+            Interactive demonstration only — no live orders or connected devices.
+          </p>
+          <a
+            href={previewSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+          >
             Open full demonstration
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -534,7 +557,11 @@ function FeaturedCard({
           <span className="sr-only">{offer.title}</span>
           <span aria-hidden="true">{displayTitle ?? featuredCardTitles[offer.visual]}</span>
         </h3>
-        <p className="mt-3 text-base font-light leading-relaxed text-[oklch(0.37_0_0)] sm:text-lg">{offer.summary}</p>
+        <p
+          className={`mt-3 text-base font-light leading-relaxed text-[oklch(0.37_0_0)] ${singleLineSummary ? "sm:whitespace-nowrap sm:text-base" : "sm:text-lg"}`}
+        >
+          {offer.summary}
+        </p>
         <OfferDetails offer={offer} readMoreHref={readMoreHref} />
       </div>
     </article>
@@ -668,14 +695,12 @@ function ProductMediaFeature() {
 
 export function Services() {
   const [query, setQuery] = useState("");
-  const trimmedQuery = query.trim().toLowerCase();
-  const matchingOffers = trimmedQuery
-    ? offers.filter((offer) =>
-        [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords]
-          .join(" ")
-          .toLowerCase()
-          .includes(trimmedQuery),
-      )
+  const trimmedQuery = query.trim();
+  const queryTokens = searchTokens(query);
+  const matchingOffers = queryTokens.length
+    ? indexedOffers
+        .filter(({ searchText }) => matchesSearchTokens(searchText, queryTokens))
+        .map(({ offer }) => offer)
     : [];
 
   return (
@@ -769,6 +794,7 @@ export function Services() {
                   displayTitle={offer.title}
                   readMoreHref={offer.pagePath}
                   showStatus={false}
+                  singleLineSummary
                 />
               ))}
             </div>
