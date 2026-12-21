@@ -136,7 +136,7 @@ export function Footer() {
             <h3 id="footer-emerging" className={columnHeadingClass}>
               More capabilities
             </h3>
-            <a href="/#exploration-heading" className="mb-3 inline-block max-w-xs text-sm leading-relaxed text-background/45 transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+            <a href="/#exploration-heading" className="mb-3 inline-block max-w-xs text-sm leading-relaxed text-background/50 transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
               Areas we can scope and develop with you.
             </a>
             <ul className={linkListClass}>
@@ -164,10 +164,9 @@ export function Footer() {
 
         <div className="mt-12 border-t border-background/15 pt-6 sm:mt-14 sm:pt-7">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-            <p className="text-xs text-background/45">© 2026 VEXNOVA LABS. All rights reserved.</p>
+            <p className="text-xs text-background/50">© 2026 VEXNOVA LABS. All rights reserved.</p>
             <nav aria-label="Legal information" className="flex items-center gap-6 text-xs text-background/50">
-              <a href="/privacy" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Privacy</a>
-              <a href="/terms" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Terms</a>
+              <a href="/privacy" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Privacy Policy &amp; Terms</a>
             </nav>
           </div>
         </div>
