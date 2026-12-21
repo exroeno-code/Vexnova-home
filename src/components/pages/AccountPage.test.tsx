@@ -79,9 +79,9 @@ describe("AccountPage", () => {
     render(<AccountPage />);
     expect(await screen.findByText("Welcome Back!")).toBeTruthy();
     expect(screen.getByLabelText("Email")).toBeTruthy();
-    expect(screen.getByLabelText("Password")).toBeTruthy();
-    expect(screen.getByText("Remember Me")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Forgot Password?" })).toBeTruthy();
+    expect(screen.queryByLabelText("Password")).toBeNull();
+    expect(screen.queryByText("Remember Me")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Forgot Password?" })).toBeNull();
     expect(screen.getByRole("button", { name: /^login$/i })).toBeTruthy();
     expect(screen.getByRole("button", { name: /continue with google/i })).toBeTruthy();
   });
