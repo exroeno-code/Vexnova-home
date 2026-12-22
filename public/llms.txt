@@ -1,66 +1,101 @@
 # VEXNOVA LABS
 
-> To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.
+> Engineering Intelligence. Researching what comes next.
 
-VEXNOVA LABS is a technology company based in Kenya. The website describes current service availability and proposed concepts; an enquiry is required to confirm scope and availability.
+VEXNOVA LABS is an independent AI research and engineering laboratory exploring artificial intelligence, software engineering, intelligent automation, cybersecurity, research, and digital transformation.
 
 ## Official website
 
 - Homepage: https://vexnovalabs.vercel.app/
-- Services and solutions: https://vexnovalabs.vercel.app/#solutions
+- Solutions and products: https://vexnovalabs.vercel.app/solutions
 - About: https://vexnovalabs.vercel.app/#about
 - Mission and vision: https://vexnovalabs.vercel.app/mission-vision
 - Team: https://vexnovalabs.vercel.app/team
-- Hire Us: https://vexnovalabs.vercel.app/work-with-us
+- Work with us: https://vexnovalabs.vercel.app/work-with-us
+
+## Brand direction
+
+- Primary tagline: Engineering Intelligence.
+- Core idea: Beyond Intelligence.
+- Supporting statement: Researching what comes next.
+- Vision theme: Advancing what intelligence makes possible.
+
+## Portfolio divisions
+
+### 1. Software Engineering & Development
+
+- Custom website design and development.
+- E-commerce platforms and online stores.
+- Full-stack web applications and customer portals.
+- REST and GraphQL API architecture and integrations.
+
+Potential products:
+- VEX Commerce — E-commerce management platform.
+- VEX Studio — Modular business site starter kits.
+- VEX Sync — Unified inventory and order API hub.
+
+### 2. Intelligent Automation & AI
+
+- AI workflow automation and multi-step orchestration.
+- Private RAG knowledge bases and internal copilots.
+- WhatsApp, email, and support desk automation.
+- Team AI literacy and applied prompt engineering training.
+
+Potential products:
+- VEX Intelligence — Local-first company RAG assistant.
+- VEX Flow — Ready-to-run business automation templates.
+- VEX Desk — Automated client intake and triage engine.
+
+### 3. Cybersecurity & Digital Protection
+
+- Web application and infrastructure security assessments.
+- Network hardening, firewalling, and endpoint protection.
+- Automated backup, disaster recovery, and uptime monitoring.
+- Identity, access control, and security hygiene audits.
+
+Potential products:
+- VEX Shield — Continuous website and SSL health monitor.
+- VEX Vault — Encrypted backup and recovery checklists.
+
+### 4. Research & Innovation
+
+- Small language model experimentation and quantization.
+- Rapid technical prototyping and feasibility sprints.
+- Applied benchmarks for edge and low-bandwidth deployments.
+
+Potential products:
+- VXLM Tiny — Ultra-compact byte-level experimental language model.
+- VEX Lab Notes — Open engineering benchmarks and guides.
+
+### 5. Digital Transformation & Advisory
+
+- Technology roadmaps and systems consolidation audits.
+- Cloud migration, hosting optimization, and speed tuning.
+- Ongoing IT support, maintenance, and staff onboarding.
+
+Potential products:
+- VEX Care — Monthly IT support and performance retainers.
+- VEX Pulse — Executive operations and KPI dashboard kit.
+
+## Product availability
+
+The named products above are portfolio concepts and proposed product directions. Their appearance in this catalogue does not mean every product is released or available for purchase. Project scope, delivery, and availability are confirmed through a direct discussion.
 
 ## Enquiries
 
 - WhatsApp: https://wa.me/254798303978
 - Email: vexnovaservice@gmail.com
+- Project enquiries: https://vexnovalabs.vercel.app/work-with-us
 
-The Hire Us page links directly to WhatsApp and email. WhatsApp opens a prepared enquiry message; the website does not store enquiries.
+The website opens direct WhatsApp or email enquiries. It does not claim that a submitted website form creates a stored server-side support ticket.
 
-## Current service information
+## Mission
 
-- Computer setup, network installation, and repairs: available on request; scope is confirmed after an enquiry.
-- Online computer classes and digital-skills training: enquire for current schedule, fees, and details.
-- Trading education: concept stage; dates and course details are not confirmed.
-
-## Proposed and early-stage concepts
-
-The following are not presented as operational products or guaranteed available services:
-
-- Hotel management systems: proposed; no hotel demo is currently published.
-- School management systems: proposed.
-- Payment and money-management systems: proposed.
-- Restaurant and café website concepts: proposed.
-- HAVEN smart-home automation concept: proposed.
-- Business software setup and integration: proposed.
-- IT, cloud, and basic cybersecurity support: proposed.
-- AI assistant: idea-stage waitlist.
-- Online trading: idea only.
-- Systems for loan providers: enquire about scope and availability; no partner relationship is implied by examples on the website.
-
-## Product demonstrations
-
-- Blendy: https://vexnovalabs.vercel.app/previews/blendy/index.html — interactive website demonstration only; it does not process live orders.
-- HAVEN: https://vexnovalabs.vercel.app/previews/haven/index.html — interactive dashboard demonstration only; it does not connect to physical devices.
-- Hotel management: no demo is currently available.
-
-## Accounts
-
-- Account page: https://vexnovalabs.vercel.app/account
-- Supports Google OAuth and passwordless email sign-in links when Supabase is configured.
-- Signed-in visitors can edit their own profile display name.
-- The account page is separate from any staff support inbox or client request-management system.
+We explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation. Our work focuses on developing intelligent systems and practical solutions that extend human capabilities and address complex challenges in the real world.
 
 ## Vision
 
-VEXNOVA LABS aims to become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges.
-
-Core idea: Build what comes next. Push the boundaries of intelligence. Engineer the future.
-
-Vision statement: A future shaped by intelligence, discovery, and engineering.
+We envision a future where intelligent systems help people and institutions solve increasingly complex challenges, unlock new possibilities and achieve what was once beyond reach. Through responsible research, advanced engineering and technological innovation, we aim to help shape that future.
 
 ## Legal information
 
