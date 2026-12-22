@@ -1,7 +1,6 @@
 "use client";
 
 import { Instagram, Linkedin, Youtube } from "lucide-react";
-import { solutionDivisions } from "@/data/solutionPortfolio";
 
 type BrandIconProps = {
   size?: number;
@@ -35,7 +34,7 @@ export function Footer() {
       className="relative border-t border-background/10 bg-foreground py-12 text-background sm:py-14 lg:py-16"
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12">
           <section aria-labelledby="footer-brand">
             <h2
               id="footer-brand"
@@ -100,113 +99,81 @@ export function Footer() {
             </div>
           </section>
 
-          <nav aria-labelledby="footer-navigation">
-            <h3 id="footer-navigation" className={columnHeadingClass}>
-              Explore
+          <nav aria-labelledby="footer-capabilities">
+            <h3 id="footer-capabilities" className={columnHeadingClass}>
+              Capabilities
             </h3>
             <ul className={linkListClass}>
               <li>
-                <a
-                  href="/#hero"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Home
+                <a href="/solutions" className="transition-colors hover:text-background">
+                  AI &amp; Intelligent Systems
                 </a>
               </li>
               <li>
-                <a
-                  href="/#about"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  About
+                <a href="/solutions" className="transition-colors hover:text-background">
+                  Trading &amp; Fintech
                 </a>
               </li>
               <li>
-                <a
-                  href="/#exploration-heading"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Research
+                <a href="/solutions" className="transition-colors hover:text-background">
+                  Software Engineering
                 </a>
               </li>
               <li>
-                <a
-                  href="/#solutions"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Solutions
+                <a href="/solutions" className="transition-colors hover:text-background">
+                  Cybersecurity
                 </a>
               </li>
               <li>
-                <a
-                  href="/#team"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Team
-                </a>
-              </li>
-              <li>
-                <a href="/team" className="transition-colors hover:text-background">
-                  Join Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/work-with-us"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Hire Us
+                <a href="/solutions" className="transition-colors hover:text-background">
+                  Automation &amp; Research
                 </a>
               </li>
             </ul>
           </nav>
 
-          <section aria-labelledby="footer-solutions" className="lg:-translate-x-3">
-            <h3 id="footer-solutions" className={columnHeadingClass}>
-              Solutions
-            </h3>
-            <ul className={linkListClass}>
-              {solutionDivisions.map(({ title }) => (
-                <li key={title}>
-                  <a href="/solutions" className="transition-colors hover:text-background">
-                    {title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section aria-labelledby="footer-community">
-            <h3 id="footer-community" className={columnHeadingClass}>
-              Community
+          <nav aria-labelledby="footer-explore">
+            <h3 id="footer-explore" className={columnHeadingClass}>
+              Explore
             </h3>
             <ul className={linkListClass}>
               <li>
-                <a
-                  href="/team"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Creators
+                <a href="/#hero" className="transition-colors hover:text-background">
+                  Home
                 </a>
               </li>
               <li>
-                <a
-                  href="/team"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Developers
+                <a href="/#about" className="transition-colors hover:text-background">
+                  About VEXNOVA
                 </a>
               </li>
               <li>
-                <a
-                  href="/team"
-                  className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  Businesses
+                <a href="/#exploration-heading" className="transition-colors hover:text-background">
+                  Research
+                </a>
+              </li>
+              <li>
+                <a href="/#solutions" className="transition-colors hover:text-background">
+                  Solutions
+                </a>
+              </li>
+              <li>
+                <a href="/#team" className="transition-colors hover:text-background">
+                  Team
+                </a>
+              </li>
+              <li>
+                <a href="/work-with-us" className="transition-colors hover:text-background">
+                  Hire Us
+                </a>
+              </li>
+              <li>
+                <a href="/community" className="transition-colors hover:text-background">
+                  Community
                 </a>
               </li>
             </ul>
-          </section>
+          </nav>
         </div>
 
         <div className="mt-12 border-t border-background/15 pt-6 sm:mt-14 sm:pt-7">
@@ -220,7 +187,19 @@ export function Footer() {
                 href="/privacy"
                 className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                Privacy Policy &amp; Terms
+                Privacy Policy
+              </a>
+              <a
+                href="/terms"
+                className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Terms of Use
+              </a>
+              <a
+                href="/account"
+                className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Account
               </a>
             </nav>
           </div>
