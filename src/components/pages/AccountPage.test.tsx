@@ -92,6 +92,20 @@ describe("AccountPage", () => {
     fireEvent.click(await screen.findByRole("button", { name: /continue with google/i }));
     await waitFor(() => expect(client.auth.signInWithOAuth).toHaveBeenCalledWith(expect.objectContaining({ provider: "google" })));
   });
+  it("opens a real signup mode and requests account creation", async () => {
+    const { client } = fakeClient(null);
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    fireEvent.click(await screen.findByRole("link", { name: "Sign up here" }));
+    expect(await screen.findByRole("heading", { name: "Create your account" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Create account" })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "new@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+    await waitFor(() => expect(client.auth.signInWithOtp).toHaveBeenCalledWith(expect.objectContaining({
+      email: "new@example.com",
+      options: expect.objectContaining({ shouldCreateUser: true }),
+    })));
+  });
   it("validates email and sends a magic link", async () => {
     const { client } = fakeClient(null);
     getSupabase.mockReturnValue(client);

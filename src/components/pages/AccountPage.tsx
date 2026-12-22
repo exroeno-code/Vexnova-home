@@ -1,10 +1,27 @@
 import { Eye, EyeOff, LogOut } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { DISPLAY_NAME_MAX_LENGTH, EMAIL_MAX_LENGTH, initialsFor, isValidEmail, normalizeDisplayName, normalizeEmail, suggestDisplayName } from "@/lib/profile";
+import {
+  DISPLAY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  initialsFor,
+  isValidEmail,
+  normalizeDisplayName,
+  normalizeEmail,
+  suggestDisplayName,
+} from "@/lib/profile";
 import { getSupabase } from "@/lib/supabase";
 
 type TurnstileApi = {
-  render: (container: HTMLElement, options: { sitekey: string; theme?: "light" | "dark" | "auto"; callback: (token: string) => void; "expired-callback"?: () => void; "error-callback"?: () => void }) => string;
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      theme?: "light" | "dark" | "auto";
+      callback: (token: string) => void;
+      "expired-callback"?: () => void;
+      "error-callback"?: () => void;
+    },
+  ) => string;
   reset: (widgetId?: string) => void;
   remove: (widgetId: string) => void;
 };
@@ -21,7 +38,8 @@ type AccountUser = { id: string; email: string; suggestedName: string };
 
 const COOLDOWN_SECONDS = 60;
 const SESSION_CHECK_TIMEOUT_MS = 8_000;
-const whatsappUrl = "https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%20need%20help%20with%20my%20account.";
+const whatsappUrl =
+  "https://wa.me/254798303978?text=Hello%20VEXNOVA%20LABS%2C%20I%20need%20help%20with%20my%20account.";
 
 const cutoraStyles = `
   .cutora-page, .cutora-page * { box-sizing: border-box; }
@@ -92,15 +110,46 @@ const cutoraStyles = `
 `;
 
 function GoogleMark() {
-  return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.46H12v4.66h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.58-5.15 3.58-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.28A7.21 7.21 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.87 8.87 4.76 12 4.76z"/></svg>;
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.52 12.27c0-.85-.08-1.67-.22-2.46H12v4.66h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.58-5.15 3.58-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.28A7.21 7.21 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.87 8.87 4.76 12 4.76z"
+      />
+    </svg>
+  );
 }
 
 function VexnovaLogo() {
-  return <span className="cutora-brand-tile" aria-hidden="true"><img src="/favicon.svg" alt="" /></span>;
+  return (
+    <span className="cutora-brand-tile" aria-hidden="true">
+      <img src="/favicon.svg" alt="" />
+    </span>
+  );
 }
 
 function StatusLine({ notice }: { notice: Notice }) {
-  return <p className={`cutora-status ${notice?.tone ?? ""}`} role={notice?.tone === "error" ? "alert" : "status"} aria-live="polite">{notice?.text ?? ""}</p>;
+  return (
+    <p
+      className={`cutora-status ${notice?.tone ?? ""}`}
+      role={notice?.tone === "error" ? "alert" : "status"}
+      aria-live="polite"
+    >
+      {notice?.text ?? ""}
+    </p>
+  );
 }
 
 function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }) {
@@ -108,24 +157,109 @@ function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }
   const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const slideContent = [
-    ["Edit Smarter. Export Faster.", "Create Anywhere.", "From quick social media clips to full-length videos, our powerful editor", "lets you work seamlessly across devices."],
-    ["Grade Color. Shape Sound.", "Finish With Precision.", "Fine-tune LUTs, curves, and multi-track audio in one clean timeline", "built for creators who care about every frame."],
-    ["Render in Minutes.", "Publish Everywhere.", "Export crisp 4K masters or vertical cuts in a single click", "ready for every screen and audience."],
+    [
+      "Edit Smarter. Export Faster.",
+      "Create Anywhere.",
+      "From quick social media clips to full-length videos, our powerful editor",
+      "lets you work seamlessly across devices.",
+    ],
+    [
+      "Grade Color. Shape Sound.",
+      "Finish With Precision.",
+      "Fine-tune LUTs, curves, and multi-track audio in one clean timeline",
+      "built for creators who care about every frame.",
+    ],
+    [
+      "Render in Minutes.",
+      "Publish Everywhere.",
+      "Export crisp 4K masters or vertical cuts in a single click",
+      "ready for every screen and audience.",
+    ],
   ] as const;
   const slides = slideContent[slide] ?? slideContent[0];
-  const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
     const video = videoRef.current;
     if (!video || reducedMotion) return;
     video.muted = true;
     video.defaultMuted = true;
-    const play = () => { const result = video.play?.(); if (result && typeof result.catch === "function") void result.catch(() => undefined); };
+    const play = () => {
+      const result = video.play?.();
+      if (result && typeof result.catch === "function") void result.catch(() => undefined);
+    };
     video.addEventListener("loadeddata", play, { once: true });
     video.addEventListener("canplay", play, { once: true });
     play();
-    return () => { video.pause(); video.removeEventListener("loadeddata", play); video.removeEventListener("canplay", play); };
+    return () => {
+      video.pause();
+      video.removeEventListener("loadeddata", play);
+      video.removeEventListener("canplay", play);
+    };
   }, [reducedMotion]);
-  return <main className="cutora-page"><style>{cutoraStyles}</style><div className="cutora-stage"><video ref={videoRef} className={`cutora-video ${videoReady ? "ready" : ""}`} src={reducedMotion ? undefined : "/hero-mobile.mp4"} poster="/hero-poster.webp" onLoadedData={() => setVideoReady(true)} onCanPlay={() => setVideoReady(true)} autoPlay muted loop playsInline preload="auto" aria-hidden="true"/><div className="cutora-scrim" aria-hidden="true"/><section className="cutora-hero" aria-label="VEXNOVA LABS highlights"><header className="cutora-topbar"><a className="cutora-brand" href="/" aria-label="VEXNOVA LABS home"><VexnovaLogo/><span className="cutora-brand-name">VEXNOVA LABS</span></a><button className="cutora-back" type="button" onClick={onBack}>← Back to Website</button></header><div className="cutora-pitch"><h1 className="cutora-headline"><span className="cutora-headline-line">{slides[0]}</span><span className="cutora-headline-line">{slides[1]}</span></h1><p className="cutora-subline"><span>{slides[2]}</span><br/><span>{slides[3]}</span></p><div className="cutora-dots" role="tablist" aria-label="Feature slides">{[0, 1, 2].map((index) => <button key={index} className={`cutora-dot ${slide === index ? "active" : ""}`} type="button" role="tab" aria-selected={slide === index} aria-label={`Feature slide ${index + 1}`} onClick={() => setSlide(index)}/>)}</div></div></section><section className="cutora-card-panel" aria-label="Log in form"><div className="cutora-card"><div className="cutora-form-wrap">{children}</div></div></section></div></main>;
+  return (
+    <main className="cutora-page">
+      <style>{cutoraStyles}</style>
+      <div className="cutora-stage">
+        <video
+          ref={videoRef}
+          className={`cutora-video ${videoReady ? "ready" : ""}`}
+          src={reducedMotion ? undefined : "/hero-mobile.mp4"}
+          poster="/hero-poster.webp"
+          onLoadedData={() => setVideoReady(true)}
+          onCanPlay={() => setVideoReady(true)}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+        <div className="cutora-scrim" aria-hidden="true" />
+        <section className="cutora-hero" aria-label="VEXNOVA LABS highlights">
+          <header className="cutora-topbar">
+            <a className="cutora-brand" href="/" aria-label="VEXNOVA LABS home">
+              <VexnovaLogo />
+              <span className="cutora-brand-name">VEXNOVA LABS</span>
+            </a>
+            <button className="cutora-back" type="button" onClick={onBack}>
+              ← Back to Website
+            </button>
+          </header>
+          <div className="cutora-pitch">
+            <h1 className="cutora-headline">
+              <span className="cutora-headline-line">{slides[0]}</span>
+              <span className="cutora-headline-line">{slides[1]}</span>
+            </h1>
+            <p className="cutora-subline">
+              <span>{slides[2]}</span>
+              <br />
+              <span>{slides[3]}</span>
+            </p>
+            <div className="cutora-dots" role="tablist" aria-label="Feature slides">
+              {[0, 1, 2].map((index) => (
+                <button
+                  key={index}
+                  className={`cutora-dot ${slide === index ? "active" : ""}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={slide === index}
+                  aria-label={`Feature slide ${index + 1}`}
+                  onClick={() => setSlide(index)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="cutora-card-panel" aria-label="Log in form">
+          <div className="cutora-card">
+            <div className="cutora-form-wrap">{children}</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
 }
 
 export default function AccountPage() {
@@ -137,87 +271,536 @@ export default function AccountPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [cooldown, setCooldown] = useState(0);
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaError, setCaptchaError] = useState<string | null>(null);
   const captchaContainerRef = useRef<HTMLDivElement>(null);
   const captchaWidgetIdRef = useRef<string | null>(null);
-  const turnstileSiteKey = (import.meta.env as Record<string, string | undefined>)["VITE_TURNSTILE_SITE_KEY"] ?? "";
+  const turnstileSiteKey =
+    (import.meta.env as Record<string, string | undefined>)["VITE_TURNSTILE_SITE_KEY"] ?? "";
   const [displayName, setDisplayName] = useState("");
   const [profileReady, setProfileReady] = useState(false);
 
   useEffect(() => {
     const client = getSupabase();
-    if (!client) { setView("signed-out"); return; }
+    if (!client) {
+      setView("signed-out");
+      return;
+    }
     const params = new URLSearchParams(window.location.search);
-    if (params.has("error") || params.has("error_code")) { setNotice({ tone: "error", text: "Sign-in did not complete. Please try again." }); window.history.replaceState(null, "", window.location.pathname); }
+    if (params.has("error") || params.has("error_code")) {
+      setNotice({ tone: "error", text: "Sign-in did not complete. Please try again." });
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     let active = true;
-    const applySession = (session: Awaited<ReturnType<typeof client.auth.getSession>>["data"]["session"]) => {
+    const applySession = (
+      session: Awaited<ReturnType<typeof client.auth.getSession>>["data"]["session"],
+    ) => {
       if (!active) return;
-      if (!session) { setUser(null); setView("signed-out"); return; }
-      setUser({ id: session.user.id, email: session.user.email ?? "", suggestedName: suggestDisplayName(session.user.user_metadata) }); setView("signed-in");
+      if (!session) {
+        setUser(null);
+        setView("signed-out");
+        return;
+      }
+      setUser({
+        id: session.user.id,
+        email: session.user.email ?? "",
+        suggestedName: suggestDisplayName(session.user.user_metadata),
+      });
+      setView("signed-in");
     };
     const sessionCheck = client.auth.getSession();
-    const timeout = new Promise<never>((_, reject) => { window.setTimeout(() => reject(new Error("session check timed out")), SESSION_CHECK_TIMEOUT_MS); });
-    void Promise.race([sessionCheck, timeout]).then(({ data, error }) => { if (error) throw error; applySession(data.session); }).catch(() => { if (active) { setNotice({ tone: "error", text: "We could not load your account. Check your connection and try again." }); setView("error"); } });
+    const timeout = new Promise<never>((_, reject) => {
+      window.setTimeout(
+        () => reject(new Error("session check timed out")),
+        SESSION_CHECK_TIMEOUT_MS,
+      );
+    });
+    void Promise.race([sessionCheck, timeout])
+      .then(({ data, error }) => {
+        if (error) throw error;
+        applySession(data.session);
+      })
+      .catch(() => {
+        if (active) {
+          setNotice({
+            tone: "error",
+            text: "We could not load your account. Check your connection and try again.",
+          });
+          setView("error");
+        }
+      });
     const { data } = client.auth.onAuthStateChange((_event, session) => applySession(session));
-    return () => { active = false; data.subscription.unsubscribe(); };
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
   const userId = user?.id;
   const suggestedName = user?.suggestedName ?? "";
   useEffect(() => {
     const client = getSupabase();
-    if (!client || !userId) { setProfileReady(false); return; }
-    let active = true; setProfileReady(false);
-    void Promise.resolve(client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle()).then(({ data, error }) => { if (!active) return; if (error) { setNotice({ tone: "error", text: "We could not load your profile. Please try again." }); return; } setDisplayName(data?.display_name ?? suggestedName); setProfileReady(true); }).catch(() => { if (active) setNotice({ tone: "error", text: "We could not load your profile. Check your connection and try again." }); });
-    return () => { active = false; };
+    if (!client || !userId) {
+      setProfileReady(false);
+      return;
+    }
+    let active = true;
+    setProfileReady(false);
+    void Promise.resolve(
+      client.from("profiles").select("display_name").eq("user_id", userId).maybeSingle(),
+    )
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          setNotice({ tone: "error", text: "We could not load your profile. Please try again." });
+          return;
+        }
+        setDisplayName(data?.display_name ?? suggestedName);
+        setProfileReady(true);
+      })
+      .catch(() => {
+        if (active)
+          setNotice({
+            tone: "error",
+            text: "We could not load your profile. Check your connection and try again.",
+          });
+      });
+    return () => {
+      active = false;
+    };
   }, [userId, suggestedName]);
 
   useEffect(() => {
     if (!turnstileSiteKey || view !== "signed-out") return;
     let disposed = false;
-    const onLoad = () => { if (disposed || !window.turnstile || !captchaContainerRef.current || captchaWidgetIdRef.current) return; try { captchaWidgetIdRef.current = window.turnstile.render(captchaContainerRef.current, { sitekey: turnstileSiteKey, theme: "light", callback: (token) => { setCaptchaToken(token); setCaptchaError(null); }, "expired-callback": () => { setCaptchaToken(""); setCaptchaError("Verification expired. Please complete it again."); }, "error-callback": () => { setCaptchaToken(""); setCaptchaError("Verification failed. Please try again."); } }); } catch { setCaptchaError("Verification could not load. Refresh and try again."); } };
+    const onLoad = () => {
+      if (
+        disposed ||
+        !window.turnstile ||
+        !captchaContainerRef.current ||
+        captchaWidgetIdRef.current
+      )
+        return;
+      try {
+        captchaWidgetIdRef.current = window.turnstile.render(captchaContainerRef.current, {
+          sitekey: turnstileSiteKey,
+          theme: "light",
+          callback: (token) => {
+            setCaptchaToken(token);
+            setCaptchaError(null);
+          },
+          "expired-callback": () => {
+            setCaptchaToken("");
+            setCaptchaError("Verification expired. Please complete it again.");
+          },
+          "error-callback": () => {
+            setCaptchaToken("");
+            setCaptchaError("Verification failed. Please try again.");
+          },
+        });
+      } catch {
+        setCaptchaError("Verification could not load. Refresh and try again.");
+      }
+    };
     const onError = () => setCaptchaError("Verification could not load. Refresh and try again.");
-    const existingScript = document.querySelector<HTMLScriptElement>('script[data-vexnova-turnstile="true"]');
-    if (window.turnstile) onLoad(); else if (existingScript) { existingScript.addEventListener("load", onLoad); existingScript.addEventListener("error", onError); } else { const script = document.createElement("script"); script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; script.async = true; script.defer = true; script.dataset["vexnovaTurnstile"] = "true"; script.addEventListener("load", onLoad); script.addEventListener("error", onError); document.head.appendChild(script); }
-    return () => { disposed = true; existingScript?.removeEventListener("load", onLoad); existingScript?.removeEventListener("error", onError); const widgetId = captchaWidgetIdRef.current; if (widgetId && window.turnstile) window.turnstile.remove(widgetId); captchaWidgetIdRef.current = null; };
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[data-vexnova-turnstile="true"]',
+    );
+    if (window.turnstile) onLoad();
+    else if (existingScript) {
+      existingScript.addEventListener("load", onLoad);
+      existingScript.addEventListener("error", onError);
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.dataset["vexnovaTurnstile"] = "true";
+      script.addEventListener("load", onLoad);
+      script.addEventListener("error", onError);
+      document.head.appendChild(script);
+    }
+    return () => {
+      disposed = true;
+      existingScript?.removeEventListener("load", onLoad);
+      existingScript?.removeEventListener("error", onError);
+      const widgetId = captchaWidgetIdRef.current;
+      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+      captchaWidgetIdRef.current = null;
+    };
   }, [turnstileSiteKey, view]);
 
-  useEffect(() => { if (cooldown <= 0) return; const timer = window.setTimeout(() => setCooldown(value => value - 1), 1000); return () => window.clearTimeout(timer); }, [cooldown]);
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setTimeout(() => setCooldown((value) => value - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
 
   const signInWithGoogle = useCallback(async () => {
-    const client = getSupabase(); if (!client) { setNotice({ tone: "error", text: "Google sign-in is not connected yet." }); return; } setBusy(true); setNotice(null);
-    try { const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/account` } }); if (error) throw error; } catch { setNotice({ tone: "error", text: "Google sign-in is unavailable right now. Please try again." }); setBusy(false); }
+    const client = getSupabase();
+    if (!client) {
+      setNotice({ tone: "error", text: "Google sign-in is not connected yet." });
+      return;
+    }
+    setBusy(true);
+    setNotice(null);
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/account` },
+      });
+      if (error) throw error;
+    } catch {
+      setNotice({
+        tone: "error",
+        text: "Google sign-in is unavailable right now. Please try again.",
+      });
+      setBusy(false);
+    }
   }, []);
 
-  const sendEmailLink = useCallback(async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); const client = getSupabase(); if (!client) { setNotice({ tone: "error", text: "Email sign-in is not connected yet." }); return; } if (cooldown > 0) return;
-    if (!turnstileSiteKey || !captchaToken) { setNotice({ tone: "error", text: "Complete the human verification before requesting a sign-in link." }); return; }
-    if (!isValidEmail(email)) { setNotice({ tone: "error", text: "Enter a valid email address." }); return; }
-    const address = normalizeEmail(email); setBusy(true); setNotice(null);
-    try { const { error } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}/account`, shouldCreateUser: true, captchaToken } }); if (error) throw error; } catch { setBusy(false); setCaptchaToken(""); if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current); setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." }); return; }
-    setBusy(false); setCaptchaToken(""); if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current); setCooldown(COOLDOWN_SECONDS); setNotice({ tone: "ok", text: `Check ${address} for your sign-in link.` });
-  }, [captchaToken, cooldown, email, turnstileSiteKey]);
+  const sendEmailLink = useCallback(
+    async (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      const client = getSupabase();
+      if (!client) {
+        setNotice({ tone: "error", text: "Email sign-in is not connected yet." });
+        return;
+      }
+      if (cooldown > 0) return;
+      if (!turnstileSiteKey || !captchaToken) {
+        setNotice({
+          tone: "error",
+          text: "Complete the human verification before requesting a sign-in link.",
+        });
+        return;
+      }
+      if (!isValidEmail(email)) {
+        setNotice({ tone: "error", text: "Enter a valid email address." });
+        return;
+      }
+      const address = normalizeEmail(email);
+      setBusy(true);
+      setNotice(null);
+      try {
+        const { error } = await client.auth.signInWithOtp({
+          email: address,
+          options: {
+            emailRedirectTo: `${window.location.origin}/account`,
+            shouldCreateUser: authMode === "signup",
+            captchaToken,
+          },
+        });
+        if (error) throw error;
+      } catch {
+        setBusy(false);
+        setCaptchaToken("");
+        if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current);
+        setNotice({ tone: "error", text: "We could not send the link. Please try again shortly." });
+        return;
+      }
+      setBusy(false);
+      setCaptchaToken("");
+      if (captchaWidgetIdRef.current) window.turnstile?.reset(captchaWidgetIdRef.current);
+      setCooldown(COOLDOWN_SECONDS);
+      setNotice({
+        tone: "ok",
+        text: `${authMode === "signup" ? "Account created" : "Sign-in link sent"}. Check ${address} for your secure link.`,
+      });
+    },
+    [authMode, captchaToken, cooldown, email, turnstileSiteKey],
+  );
 
-  const saveProfile = useCallback(async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); const client = getSupabase(); if (!client || !userId) return; const name = normalizeDisplayName(displayName); setBusy(true); setNotice(null);
-    try { const { error } = await client.from("profiles").upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" }); if (error) throw error; } catch { setBusy(false); setNotice({ tone: "error", text: "We could not save your profile. Please try again." }); return; }
-    setBusy(false); setDisplayName(name); setNotice({ tone: "ok", text: "Profile saved." });
-  }, [displayName, userId]);
+  const saveProfile = useCallback(
+    async (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      const client = getSupabase();
+      if (!client || !userId) return;
+      const name = normalizeDisplayName(displayName);
+      setBusy(true);
+      setNotice(null);
+      try {
+        const { error } = await client
+          .from("profiles")
+          .upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" });
+        if (error) throw error;
+      } catch {
+        setBusy(false);
+        setNotice({ tone: "error", text: "We could not save your profile. Please try again." });
+        return;
+      }
+      setBusy(false);
+      setDisplayName(name);
+      setNotice({ tone: "ok", text: "Profile saved." });
+    },
+    [displayName, userId],
+  );
 
   const signOut = useCallback(async () => {
-    const client = getSupabase(); if (!client) return; setBusy(true); setNotice(null);
-    try { const { error } = await client.auth.signOut(); if (error) throw error; } catch { setBusy(false); setNotice({ tone: "error", text: "We could not sign you out. Please try again." }); return; }
-    setBusy(false); setDisplayName(""); setEmail("");
+    const client = getSupabase();
+    if (!client) return;
+    setBusy(true);
+    setNotice(null);
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) throw error;
+    } catch {
+      setBusy(false);
+      setNotice({ tone: "error", text: "We could not sign you out. Please try again." });
+      return;
+    }
+    setBusy(false);
+    setDisplayName("");
+    setEmail("");
   }, []);
 
-  const backToWebsite = () => { window.location.assign("/"); };
-  if (view === "loading") return <Shell onBack={backToWebsite}><p role="status" aria-live="polite">Loading your account…</p></Shell>;
+  const backToWebsite = () => {
+    window.location.assign("/");
+  };
+  if (view === "loading")
+    return (
+      <Shell onBack={backToWebsite}>
+        <p role="status" aria-live="polite">
+          Loading your account…
+        </p>
+      </Shell>
+    );
   if (view === "unavailable") return null;
-  if (view === "error") return <Shell onBack={backToWebsite}><h1>We could not load your account.</h1><p className="cutora-card-subline">Your session could not be checked. This may be a temporary connection issue.</p><button className="cutora-primary" type="button" onClick={() => window.location.reload()}>Try again</button><p className="cutora-footer"><a href="/">Return to Vexnova</a> or <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">contact support</a>.</p></Shell>;
+  if (view === "error")
+    return (
+      <Shell onBack={backToWebsite}>
+        <h1>We could not load your account.</h1>
+        <p className="cutora-card-subline">
+          Your session could not be checked. This may be a temporary connection issue.
+        </p>
+        <button className="cutora-primary" type="button" onClick={() => window.location.reload()}>
+          Try again
+        </button>
+        <p className="cutora-footer">
+          <a href="/">Return to Vexnova</a> or{" "}
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            contact support
+          </a>
+          .
+        </p>
+      </Shell>
+    );
 
-  if (view === "signed-in" && user) return <Shell onBack={backToWebsite}><p className="cutora-eyebrow">Your account</p><h1>Your profile.</h1><p className="cutora-card-subline">Manage the display name associated with your Vexnova account.</p><div className="cutora-profile"><div className="cutora-profile-row"><span className="cutora-avatar" aria-hidden="true">{initialsFor(normalizeDisplayName(displayName), user.email)}</span><div><p className="cutora-eyebrow">Signed in as</p><p className="cutora-email">{user.email || "Your account"}</p></div></div><form onSubmit={saveProfile}><div className="cutora-field"><label htmlFor="profile-display-name">Display name</label><input className="cutora-input" id="profile-display-name" name="displayName" type="text" autoComplete="nickname" maxLength={DISPLAY_NAME_MAX_LENGTH} disabled={!profileReady} value={displayName} onChange={event => setDisplayName(event.target.value)} placeholder="How should we address you?"/><p className="cutora-card-subline">Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.</p></div><button className="cutora-primary" type="submit" disabled={busy || !profileReady}>{busy ? "Saving…" : "Save profile"}</button><StatusLine notice={notice}/></form><button className="cutora-profile-button" type="button" onClick={signOut} disabled={busy}><LogOut size={18} aria-hidden="true"/>Sign out</button></div></Shell>;
+  if (view === "signed-in" && user)
+    return (
+      <Shell onBack={backToWebsite}>
+        <p className="cutora-eyebrow">Your account</p>
+        <h1>Your profile.</h1>
+        <p className="cutora-card-subline">
+          Manage the display name associated with your Vexnova account.
+        </p>
+        <div className="cutora-profile">
+          <div className="cutora-profile-row">
+            <span className="cutora-avatar" aria-hidden="true">
+              {initialsFor(normalizeDisplayName(displayName), user.email)}
+            </span>
+            <div>
+              <p className="cutora-eyebrow">Signed in as</p>
+              <p className="cutora-email">{user.email || "Your account"}</p>
+            </div>
+          </div>
+          <form onSubmit={saveProfile}>
+            <div className="cutora-field">
+              <label htmlFor="profile-display-name">Display name</label>
+              <input
+                className="cutora-input"
+                id="profile-display-name"
+                name="displayName"
+                type="text"
+                autoComplete="nickname"
+                maxLength={DISPLAY_NAME_MAX_LENGTH}
+                disabled={!profileReady}
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                placeholder="How should we address you?"
+              />
+              <p className="cutora-card-subline">
+                Up to {DISPLAY_NAME_MAX_LENGTH} characters. Only you can edit your profile.
+              </p>
+            </div>
+            <button className="cutora-primary" type="submit" disabled={busy || !profileReady}>
+              {busy ? "Saving…" : "Save profile"}
+            </button>
+            <StatusLine notice={notice} />
+          </form>
+          <button className="cutora-profile-button" type="button" onClick={signOut} disabled={busy}>
+            <LogOut size={18} aria-hidden="true" />
+            Sign out
+          </button>
+        </div>
+      </Shell>
+    );
 
-  return <Shell onBack={backToWebsite}><h2>Welcome Back!</h2><p className="cutora-card-subline">Log in to start creating stunning videos with ease.</p><form className="cutora-form" onSubmit={sendEmailLink} noValidate><div className="cutora-field"><label htmlFor="account-email">Email</label><input className="cutora-input" id="account-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={EMAIL_MAX_LENGTH} value={email} onChange={event => setEmail(event.target.value)} placeholder="Input your email"/></div><div className="cutora-field"><label htmlFor="account-password">Password</label><div style={{ position: "relative" }}><input className="cutora-input" id="account-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Input your password" aria-describedby="password-auth-note"/><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)} style={{ position: "absolute", right: "calc(16 * var(--u))", top: "50%", transform: "translateY(-50%)", width: "calc(36 * var(--u))", height: "calc(36 * var(--u))", display: "grid", placeItems: "center", border: 0, borderRadius: "calc(8 * var(--u))", background: "transparent", color: "var(--muted)", cursor: "pointer" }}>{showPassword ? <EyeOff size={22} aria-hidden="true"/> : <Eye size={22} aria-hidden="true"/>}</button></div><span id="password-auth-note" className="sr-only">VEXNOVA uses passwordless email-link authentication; this password field is part of the Cutora visual design.</span></div><div className="cutora-options"><label className="cutora-remember"><input type="checkbox" checked={rememberMe} onChange={event => setRememberMe(event.target.checked)}/><span>Remember Me</span></label><a className="cutora-link" href="#forgot" onClick={event => { event.preventDefault(); setNotice({ tone: "error", text: "VEXNOVA uses passwordless sign-in links; there is no password reset flow." }); }}>Forgot Password?</a></div>{turnstileSiteKey ? <div className="cutora-captcha" ref={captchaContainerRef} aria-label="Human verification"/> : null}{captchaError && <p className="cutora-status error" role="alert">{captchaError}</p>}<button className="cutora-primary" type="submit" disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken}>{cooldown > 0 ? `Resend available in ${cooldown}s` : "Login"}</button><StatusLine notice={notice}/></form><div className="cutora-divider">Or continue with:</div><button className="cutora-google" type="button" onClick={signInWithGoogle} disabled={busy}><GoogleMark/>Continue with Google</button><p className="cutora-footer">Don’t have an account? <a href="#signup" onClick={event => { event.preventDefault(); setNotice({ tone: "ok", text: "Enter your email above to create an account with a secure sign-in link." }); }}>Sign up here</a></p></Shell>;
+  return (
+    <Shell onBack={backToWebsite}>
+      <h2>{authMode === "signup" ? "Create your account" : "Welcome Back!"}</h2>
+      <p className="cutora-card-subline">
+        {authMode === "signup"
+          ? "Create a VEXNOVA account with a secure email link."
+          : "Log in to start creating stunning videos with ease."}
+      </p>
+      <form className="cutora-form" onSubmit={sendEmailLink} noValidate>
+        <div className="cutora-field">
+          <label htmlFor="account-email">Email</label>
+          <input
+            className="cutora-input"
+            id="account-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            spellCheck={false}
+            required
+            maxLength={EMAIL_MAX_LENGTH}
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="Input your email"
+          />
+        </div>
+        <div className="cutora-field">
+          <label htmlFor="account-password">Password</label>
+          <div style={{ position: "relative" }}>
+            <input
+              className="cutora-input"
+              id="account-password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Input your password"
+              aria-describedby="password-auth-note"
+            />
+            <button
+              type="button"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword((value) => !value)}
+              style={{
+                position: "absolute",
+                right: "calc(16 * var(--u))",
+                top: "50%",
+                transform: "translateY(-50%)",
+                width: "calc(36 * var(--u))",
+                height: "calc(36 * var(--u))",
+                display: "grid",
+                placeItems: "center",
+                border: 0,
+                borderRadius: "calc(8 * var(--u))",
+                background: "transparent",
+                color: "var(--muted)",
+                cursor: "pointer",
+              }}
+            >
+              {showPassword ? (
+                <EyeOff size={22} aria-hidden="true" />
+              ) : (
+                <Eye size={22} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          <span id="password-auth-note" className="sr-only">
+            VEXNOVA uses passwordless email-link authentication; this password field is part of the
+            Cutora visual design.
+          </span>
+        </div>
+        <div className="cutora-options">
+          <label className="cutora-remember">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(event) => setRememberMe(event.target.checked)}
+            />
+            <span>Remember Me</span>
+          </label>
+          <a
+            className="cutora-link"
+            href="#forgot"
+            onClick={(event) => {
+              event.preventDefault();
+              setNotice({
+                tone: "error",
+                text: "VEXNOVA uses passwordless sign-in links; there is no password reset flow.",
+              });
+            }}
+          >
+            Forgot Password?
+          </a>
+        </div>
+        {turnstileSiteKey ? (
+          <div
+            className="cutora-captcha"
+            ref={captchaContainerRef}
+            aria-label="Human verification"
+          />
+        ) : null}
+        {captchaError && (
+          <p className="cutora-status error" role="alert">
+            {captchaError}
+          </p>
+        )}
+        {!turnstileSiteKey && (
+          <p className="cutora-status error" role="alert">
+            Email sign-up is temporarily unavailable because human verification is not configured.
+            Use Google sign-in or ask the site administrator to configure VITE_TURNSTILE_SITE_KEY.
+          </p>
+        )}
+        <button
+          className="cutora-primary"
+          type="submit"
+          disabled={busy || cooldown > 0 || !turnstileSiteKey || !captchaToken}
+        >
+          {cooldown > 0
+            ? `Resend available in ${cooldown}s`
+            : authMode === "signup"
+              ? "Create account"
+              : "Login"}
+        </button>
+        <StatusLine notice={notice} />
+      </form>
+      <div className="cutora-divider">Or continue with:</div>
+      <button className="cutora-google" type="button" onClick={signInWithGoogle} disabled={busy}>
+        <GoogleMark />
+        Continue with Google
+      </button>
+      <p className="cutora-footer">
+        {authMode === "signup" ? (
+          <>
+            Already have an account?{" "}
+            <a
+              href="#login"
+              onClick={(event) => {
+                event.preventDefault();
+                setAuthMode("login");
+                setNotice(null);
+              }}
+            >
+              Log in here
+            </a>
+          </>
+        ) : (
+          <>
+            Don’t have an account?{" "}
+            <a
+              href="#signup"
+              onClick={(event) => {
+                event.preventDefault();
+                setAuthMode("signup");
+                setNotice(null);
+              }}
+            >
+              Sign up here
+            </a>
+          </>
+        )}
+      </p>
+    </Shell>
+  );
 }
