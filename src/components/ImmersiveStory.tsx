@@ -31,6 +31,7 @@ export function ImmersiveStory() {
       <div className="relative z-10 -mt-[100vh]">
         {immersiveStorySteps.map((step, index) => {
           const isLastStep = index === immersiveStorySteps.length - 1;
+          const isVisionStep = step.id === "vision-story";
           const headingId = `${step.id}-heading`;
 
           return (
@@ -43,17 +44,27 @@ export function ImmersiveStory() {
               <div
                 className={`mx-auto w-full text-center ${isLastStep ? "max-w-5xl" : "max-w-4xl"}`}
               >
+                {isVisionStep ? (
+                  <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#D4A017] md:text-[12px]">
+                    {step.eyebrow}
+                  </p>
+                ) : null}
                 <h2
                   id={headingId}
-                  className={`mx-auto mt-5 font-black leading-[1.02] tracking-[-0.045em] ${isLastStep ? "max-w-6xl" : "max-w-5xl"} text-[clamp(1.875rem,3.5vw,3rem)]`}
+                  className={`mx-auto ${isVisionStep ? "mt-0 max-w-5xl text-[34px] md:text-[56px]" : `mt-5 ${isLastStep ? "max-w-6xl" : "max-w-5xl"} text-[clamp(1.875rem,3.5vw,3rem)]`} font-black leading-[1.02] tracking-[-0.045em]`}
                 >
                   {step.title}
                 </h2>
                 <p
-                  className={`mx-auto mt-6 text-sm leading-relaxed text-white/80 sm:text-base ${isLastStep ? "max-w-2xl" : "max-w-xl"}`}
+                  className={`mx-auto mt-6 leading-relaxed text-white/80 ${isVisionStep ? "max-w-4xl text-[16px] md:text-[19px]" : `text-sm sm:text-base ${isLastStep ? "max-w-2xl" : "max-w-xl"}`}`}
                 >
                   {step.description}
                 </p>
+                {step.closingStatement ? (
+                  <p className="mx-auto mt-5 text-[14px] font-semibold leading-relaxed text-white/90 md:text-[15px]">
+                    {step.closingStatement}
+                  </p>
+                ) : null}
                 {index === 0 ? (
                   <a
                     href="/mission-vision"
