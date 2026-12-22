@@ -26,9 +26,9 @@ export const immersiveStorySteps: StoryStep[] = [
   {
     id: "technologies-story",
     eyebrow: "Our technologies",
-    title: "Technology shaped around real organizations and real needs.",
+    title: "Building, automating, and protecting better systems.",
     description:
-      "Our proposed and available work spans AI and business automation, school and hotel systems, business websites, financial and payment systems, computer setup, networking, repairs, cloud support, and sector solutions for schools, hotels, businesses, and financial service providers.",
+      "Our work spans software engineering, intelligent automation, cybersecurity, research and innovation, and digital transformation. We design and develop digital platforms, intelligent workflows, secure infrastructure, connected systems and experimental technologies that help organizations solve technical challenges and prepare for what comes next.",
     nextLabel: "Technologies",
   },
 ];
