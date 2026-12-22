@@ -6,12 +6,11 @@ import { Footer } from "../Footer";
 import { buildProjectEnquiryHref, emailHref, whatsappHref } from "@/lib/enquiryLinks";
 
 const enquiryTopics = [
-  "Computer setup",
-  "Network installation",
-  "Repairs",
-  "AI Workflow Audit",
-  "Online computer classes and digital-skills training",
-  "Other / not sure",
+  "Software Engineering & Development",
+  "Intelligent Automation & AI",
+  "Cybersecurity & Digital Protection",
+  "Research & Innovation",
+  "Digital Transformation & Advisory",
 ];
 
 export default function WorkWithUsPage() {
