@@ -108,7 +108,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <section aria-labelledby="footer-solutions">
+          <section aria-labelledby="footer-solutions" className="lg:-translate-x-3">
             <h3 id="footer-solutions" className={columnHeadingClass}>Solutions</h3>
             <ul className={linkListClass}>
               {solutionDivisions.map(({ title }) => (
