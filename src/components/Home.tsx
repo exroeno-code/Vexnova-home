@@ -19,7 +19,7 @@ export function Home() {
           </section>
           <ImmersiveStory />
         </CinematicExperience>
-        <DeferredSection id="services-deferred" label="Services" estimatedHeight={1050}>
+        <DeferredSection id="services-deferred" label="Solutions" estimatedHeight={1450}>
           <Services />
         </DeferredSection>
         <DeferredSection id="about-deferred" label="About Vexnova Labs" estimatedHeight={900}>
