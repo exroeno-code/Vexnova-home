@@ -4,7 +4,7 @@ export const SITE_SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/hero-poster.webp`;
 
 export const HOME_TITLE = "VEXNOVA LABS — Practical AI, Automation & Dependable Technology";
 export const HOME_DESCRIPTION =
-  "To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.";
+  "To become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges.";
 
 type PageSeoInput = {
   title: string;
