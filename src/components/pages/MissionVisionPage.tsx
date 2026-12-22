@@ -8,7 +8,7 @@ const chapters = [
     headingId: "mission-heading",
     title: "Our Mission",
     description:
-      "Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.",
+      "To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.",
     video: "/mission-vision-background.mp4",
     action: true,
   },
