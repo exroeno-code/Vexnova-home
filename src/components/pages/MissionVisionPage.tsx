@@ -8,16 +8,16 @@ const chapters = [
     headingId: "mission-heading",
     title: "Our Mission",
     description:
-      "To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.",
+      "We explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation. Our work focuses on developing intelligent systems and practical solutions that extend human capabilities and address complex challenges in the real world.",
     video: "/mission-vision-background.mp4",
     action: true,
   },
   {
     id: "vision",
     headingId: "vision-heading",
-    title: "VEXNOVA LABS — Vision",
+    title: "Advancing what intelligence makes possible.",
     description:
-      "To become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges. Core idea: Build what comes next. Push the boundaries of intelligence. Engineer the future. Vision statement: A future shaped by intelligence, discovery, and engineering.",
+      "We envision a future where intelligent systems help people and institutions solve increasingly complex challenges, unlock new possibilities and achieve what was once beyond reach. Through responsible research, advanced engineering and technological innovation, we aim to help shape that future. A future without limits to what intelligence can achieve.",
     video: "/vision-background.mp4",
     action: false,
   },
