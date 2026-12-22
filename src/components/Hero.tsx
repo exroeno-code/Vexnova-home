@@ -11,11 +11,14 @@ export function Hero() {
       <div className="absolute inset-x-0 top-1/2 z-40 -translate-y-1/2 px-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <h1
-            aria-label="Building intelligent systems for a more capable world."
-            className="text-center font-sans text-[clamp(1.125rem,2vw,2rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
+            aria-label="Engineering intelligence for a world beyond limits."
+            className="text-center font-sans text-[42px] max-[379px]:text-[36px] min-[768px]:max-[1023px]:text-[56px] min-[1024px]:max-[1439px]:text-[72px] min-[1440px]:text-[88px] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
           >
-            Building intelligent systems for a more capable world.
+            Engineering intelligence for a world beyond limits.
           </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-center font-sans text-base leading-relaxed text-white/85 sm:text-lg">
+            We explore emerging technologies, engineer intelligent systems and develop solutions that expand human capabilities and shape what comes next.
+          </p>
         </div>
       </div>
     </div>
