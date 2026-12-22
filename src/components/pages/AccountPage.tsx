@@ -27,7 +27,7 @@ const cutoraStyles = `
   .cutora-page, .cutora-page * { box-sizing: border-box; }
   .cutora-page { --u: max(.62px, min(100vw / 1672, 100dvh / 941)); --ink: #000; --secondary: #5f636b; --muted: #898d94; --placeholder: #95999f; --line: #e2e4e7; --line-soft: #e9eaec; --card: #fefefe; --button: #161515; --amber: #f59a08; --amber-light: #fbae05; min-height: 100dvh; overflow: hidden; background: #16100a; color: var(--ink); font-family: "Red Hat Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
   .cutora-page a, .cutora-page button, .cutora-page input { font: inherit; }
-  .cutora-stage { position: relative; display: flex; height: 100dvh; min-height: 100dvh; width: 100%; overflow: hidden; background: #1a120b url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e781b542-a83d-4cf2-a66a-44085485865d.jpg") center / cover no-repeat; }
+  .cutora-stage { position: relative; display: flex; height: 100dvh; min-height: 100dvh; width: 100%; overflow: hidden; background: #10191e url("/hero-poster.webp") center / cover no-repeat; }
   .cutora-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
   .cutora-video.ready { opacity: 1; }
   .cutora-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,.42), rgba(0,0,0,0) calc(150 * var(--u))), linear-gradient(to bottom, rgba(0,0,0,.46), rgba(0,0,0,0) calc(140 * var(--u))), linear-gradient(to top, rgba(20,10,0,.38), rgba(20,10,0,0) calc(420 * var(--u))); }
@@ -35,8 +35,8 @@ const cutoraStyles = `
   .cutora-topbar { display: flex; align-items: center; justify-content: space-between; gap: calc(20 * var(--u)); }
   .cutora-brand { display: inline-flex; align-items: center; gap: calc(14 * var(--u)); color: #fff; text-decoration: none; animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .05s backwards; }
   .cutora-brand-tile { display: grid; width: calc(48 * var(--u)); height: calc(48 * var(--u)); flex-shrink: 0; place-items: center; border-radius: calc(12 * var(--u)); background: #0d0c0b; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.28); }
-  .cutora-brand-tile svg { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
-  .cutora-brand-name { font-size: calc(35.5 * var(--u)); font-weight: 680; letter-spacing: calc(-.95 * var(--u)); line-height: 1; }
+  .cutora-brand-tile svg, .cutora-brand-tile img { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+  .cutora-brand-name { font-size: calc(27 * var(--u)); font-weight: 800; letter-spacing: calc(-.5 * var(--u)); line-height: 1; }
   .cutora-back { color: var(--amber-light); font-size: calc(17.4 * var(--u)); font-weight: 520; text-decoration: none; white-space: nowrap; animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .14s backwards; }
   .cutora-back:hover, .cutora-card a:hover { opacity: .78; }
   .cutora-pitch { max-width: calc(820 * var(--u)); }
@@ -95,8 +95,8 @@ function GoogleMark() {
   return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.46H12v4.66h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.58-5.15 3.58-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.28A7.21 7.21 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.87 8.87 4.76 12 4.76z"/></svg>;
 }
 
-function CutoraLogo() {
-  return <span className="cutora-brand-tile" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="cutora-c-gradient" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC233"/><stop offset="1" stopColor="#F58A07"/></linearGradient></defs><path d="M23.5 9.8C21.8 7.5 19.1 6 16 6 10.48 6 6 10.48 6 16s4.48 10 10 10c3.1 0 5.8-1.5 7.5-3.8" stroke="url(#cutora-c-gradient)" strokeWidth="5.2" strokeLinecap="round"/></svg></span>;
+function VexnovaLogo() {
+  return <span className="cutora-brand-tile" aria-hidden="true"><img src="/favicon.svg" alt="" /></span>;
 }
 
 function StatusLine({ notice }: { notice: Notice }) {
@@ -106,6 +106,7 @@ function StatusLine({ notice }: { notice: Notice }) {
 function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }) {
   const [slide, setSlide] = useState(0);
   const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const slideContent = [
     ["Edit Smarter. Export Faster.", "Create Anywhere.", "From quick social media clips to full-length videos, our powerful editor", "lets you work seamlessly across devices."],
     ["Grade Color. Shape Sound.", "Finish With Precision.", "Fine-tune LUTs, curves, and multi-track audio in one clean timeline", "built for creators who care about every frame."],
@@ -113,7 +114,18 @@ function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }
   ] as const;
   const slides = slideContent[slide] ?? slideContent[0];
   const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  return <main className="cutora-page"><style>{cutoraStyles}</style><div className="cutora-stage"><video className={`cutora-video ${videoReady ? "ready" : ""}`} src={reducedMotion ? undefined : "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/197f7e27-faac-4bdc-916c-615ac962bf86.mp4"} onLoadedData={() => setVideoReady(true)} onCanPlay={() => setVideoReady(true)} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/><div className="cutora-scrim" aria-hidden="true"/><section className="cutora-hero" aria-label="Cutora highlights"><header className="cutora-topbar"><a className="cutora-brand" href="/" aria-label="Vexnova home"><CutoraLogo/><span className="cutora-brand-name">Cutora</span></a><button className="cutora-back" type="button" onClick={onBack}>← Back to Website</button></header><div className="cutora-pitch"><h1 className="cutora-headline"><span className="cutora-headline-line">{slides[0]}</span><span className="cutora-headline-line">{slides[1]}</span></h1><p className="cutora-subline"><span>{slides[2]}</span><br/><span>{slides[3]}</span></p><div className="cutora-dots" role="tablist" aria-label="Feature slides">{[0, 1, 2].map((index) => <button key={index} className={`cutora-dot ${slide === index ? "active" : ""}`} type="button" role="tab" aria-selected={slide === index} aria-label={`Feature slide ${index + 1}`} onClick={() => setSlide(index)}/>)}</div></div></section><section className="cutora-card-panel" aria-label="Log in form"><div className="cutora-card"><div className="cutora-form-wrap">{children}</div></div></section></div></main>;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reducedMotion) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    const play = () => { const result = video.play?.(); if (result && typeof result.catch === "function") void result.catch(() => undefined); };
+    video.addEventListener("loadeddata", play, { once: true });
+    video.addEventListener("canplay", play, { once: true });
+    play();
+    return () => { video.pause(); video.removeEventListener("loadeddata", play); video.removeEventListener("canplay", play); };
+  }, [reducedMotion]);
+  return <main className="cutora-page"><style>{cutoraStyles}</style><div className="cutora-stage"><video ref={videoRef} className={`cutora-video ${videoReady ? "ready" : ""}`} src={reducedMotion ? undefined : "/hero-mobile.mp4"} poster="/hero-poster.webp" onLoadedData={() => setVideoReady(true)} onCanPlay={() => setVideoReady(true)} autoPlay muted loop playsInline preload="auto" aria-hidden="true"/><div className="cutora-scrim" aria-hidden="true"/><section className="cutora-hero" aria-label="VEXNOVA LABS highlights"><header className="cutora-topbar"><a className="cutora-brand" href="/" aria-label="VEXNOVA LABS home"><VexnovaLogo/><span className="cutora-brand-name">VEXNOVA LABS</span></a><button className="cutora-back" type="button" onClick={onBack}>← Back to Website</button></header><div className="cutora-pitch"><h1 className="cutora-headline"><span className="cutora-headline-line">{slides[0]}</span><span className="cutora-headline-line">{slides[1]}</span></h1><p className="cutora-subline"><span>{slides[2]}</span><br/><span>{slides[3]}</span></p><div className="cutora-dots" role="tablist" aria-label="Feature slides">{[0, 1, 2].map((index) => <button key={index} className={`cutora-dot ${slide === index ? "active" : ""}`} type="button" role="tab" aria-selected={slide === index} aria-label={`Feature slide ${index + 1}`} onClick={() => setSlide(index)}/>)}</div></div></section><section className="cutora-card-panel" aria-label="Log in form"><div className="cutora-card"><div className="cutora-form-wrap">{children}</div></div></section></div></main>;
 }
 
 export default function AccountPage() {
