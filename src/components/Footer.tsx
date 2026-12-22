@@ -1,6 +1,7 @@
 'use client'
 
 import { Instagram, Linkedin, Youtube } from 'lucide-react'
+import { solutionDivisions } from '@/data/solutionPortfolio'
 
 type BrandIconProps = {
   size?: number
@@ -22,17 +23,6 @@ function WhatsAppBrandIcon({ size = 20 }: BrandIconProps) {
   )
 }
 
-const confirmedServices = [
-  'Software Engineering & Development',
-  'Intelligent Automation & AI',
-  'Cybersecurity & Digital Protection',
-]
-
-const emergingSolutions = [
-  'Research & Innovation',
-  'Digital Transformation & Advisory',
-]
-
 const columnHeadingClass = 'mb-4 text-sm font-semibold text-background'
 const linkListClass = 'space-y-2 text-sm leading-relaxed text-background/65'
 const inactiveSocialClass =
@@ -42,8 +32,8 @@ export function Footer() {
   return (
     <footer id="site-footer" className="relative border-t border-background/10 bg-foreground py-12 text-background sm:py-14 lg:py-16">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-[1.25fr_0.8fr_1.15fr_1fr_0.7fr] xl:gap-x-16">
-          <section aria-labelledby="footer-brand" className="lg:row-span-2 xl:row-span-1">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
+          <section aria-labelledby="footer-brand">
             <h2 id="footer-brand" className="whitespace-nowrap font-bagel text-[clamp(1.25rem,2vw,1.875rem)] tracking-wider">
               VEXNOVA LABS
             </h2>
@@ -113,38 +103,17 @@ export function Footer() {
               <li><a href="/#about" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">About</a></li>
               <li><a href="/#solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Solutions</a></li>
               <li><a href="/#team" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Team</a></li>
+              <li><a href="/team" className="transition-colors hover:text-background">Join Us</a></li>
               <li><a href="/work-with-us" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Hire Us</a></li>
             </ul>
           </nav>
 
-          <section aria-labelledby="footer-confirmed">
-            <h3 id="footer-confirmed" className={columnHeadingClass}>
-              Solutions we offer
-            </h3>
+          <section aria-labelledby="footer-solutions">
+            <h3 id="footer-solutions" className={columnHeadingClass}>Solutions</h3>
             <ul className={linkListClass}>
-              {confirmedServices.map((service) => (
-                <li key={service}>
-                  <a href="/solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                    {service}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section aria-labelledby="footer-emerging">
-            <h3 id="footer-emerging" className={columnHeadingClass}>
-              More capabilities
-            </h3>
-            <a href="/#exploration-heading" className="mb-3 inline-block max-w-xs text-sm leading-relaxed text-background/50 transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-              Areas we can scope and develop with you.
-            </a>
-            <ul className={linkListClass}>
-              {emergingSolutions.map((solution) => (
-                <li key={solution}>
-                  <a href="/solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                    {solution}
-                  </a>
+              {solutionDivisions.map(({ title }) => (
+                <li key={title}>
+                  <a href="/solutions" className="transition-colors hover:text-background">{title}</a>
                 </li>
               ))}
             </ul>
