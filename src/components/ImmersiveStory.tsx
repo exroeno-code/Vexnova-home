@@ -54,11 +54,6 @@ export function ImmersiveStory() {
                 >
                   {step.description}
                 </p>
-                {step.closingStatement && (
-                  <p className="mx-auto mt-5 max-w-xl text-sm font-bold leading-relaxed text-white sm:text-base">
-                    {step.closingStatement}
-                  </p>
-                )}
                 {index === 0 ? (
                   <a
                     href="/mission-vision"
