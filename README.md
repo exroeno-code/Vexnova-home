@@ -1,6 +1,6 @@
 # Vexnova Labs
 
-Marketing site for VEXNOVA LABS: company information, services and their availability, product demonstrations, a mission and vision page, legal pages, direct WhatsApp enquiries, and a Supabase-backed account/profile page.
+Marketing site for VEXNOVA LABS: company positioning, a five-division solutions portfolio, mission and vision, project enquiries, legal pages, and a Supabase-backed account/profile page.
 
 Live site: https://vexnovalabs.vercel.app
 
@@ -41,11 +41,11 @@ The `/account` page supports Google OAuth and passwordless email sign-in links. 
 
 Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel and local `.env.local`. Never expose a service-role key in a browser variable. Follow [docs/account-setup.md](docs/account-setup.md) for Supabase redirect URLs, Google OAuth and SMTP setup. Without the public variables, the account route shows an explicit unavailable state.
 
-## Enquiries and previews
+## Enquiries and archived previews
 
 The Hire Us page provides direct WhatsApp and email links. WhatsApp opens a prepared service enquiry; the website does not store or submit enquiries to a Vexnova server.
 
-The Blendy and HAVEN routes are interactive demonstrations, not live customer services. Hotel management is shown as a proposed offering and intentionally has no product demo yet. See [PRODUCT_PREVIEWS.md](PRODUCT_PREVIEWS.md).
+Two older interactive demonstrations remain in `public/previews/` as archived examples. They are not featured as current products or services. See [PRODUCT_PREVIEWS.md](PRODUCT_PREVIEWS.md).
 
 ## Project layout
 
