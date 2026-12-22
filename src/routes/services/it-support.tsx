@@ -5,13 +5,13 @@ import { createPageSeoHead } from "@/lib/siteSeo";
 export const Route = createFileRoute("/services/it-support")({
   head: () => {
     const seo = createPageSeoHead({
-      title: "Cybersecurity & Infrastructure | VEXNOVA LABS",
+      title: "Cybersecurity & Digital Protection | VEXNOVA LABS",
       description:
-        "Computer setup, hardware and software troubleshooting, network installation, maintenance, and on-site IT support in Kakamega and surrounding areas.",
+        "Web application and infrastructure security assessments, network hardening, firewalling, endpoint protection, backup and recovery planning, uptime monitoring, and identity and access reviews.",
       path: "/services/it-support",
       breadcrumbs: [
         { name: "Home", path: "/" },
-        { name: "Cybersecurity & Infrastructure", path: "/services/it-support" },
+        { name: "Cybersecurity & Digital Protection", path: "/services/it-support" },
       ],
     });
 
