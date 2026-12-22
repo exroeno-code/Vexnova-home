@@ -23,16 +23,14 @@ function WhatsAppBrandIcon({ size = 20 }: BrandIconProps) {
 }
 
 const confirmedServices = [
-  'Computer Setup',
-  'Network Installation',
-  'Repairs',
-  'AI Workflow Audit',
+  'Software Engineering & Development',
+  'Intelligent Automation & AI',
+  'Cybersecurity & Digital Protection',
 ]
 
 const emergingSolutions = [
-  'AI & workflow tools',
-  'Immersive learning',
-  'Digital commerce',
+  'Research & Innovation',
+  'Digital Transformation & Advisory',
 ]
 
 const columnHeadingClass = 'mb-4 text-sm font-semibold text-background'
@@ -121,12 +119,12 @@ export function Footer() {
 
           <section aria-labelledby="footer-confirmed">
             <h3 id="footer-confirmed" className={columnHeadingClass}>
-              Available solutions
+              Solutions we offer
             </h3>
             <ul className={linkListClass}>
               {confirmedServices.map((service) => (
                 <li key={service}>
-                  <a href="/#solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                  <a href="/solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
                     {service}
                   </a>
                 </li>
@@ -136,15 +134,15 @@ export function Footer() {
 
           <section aria-labelledby="footer-emerging">
             <h3 id="footer-emerging" className={columnHeadingClass}>
-              Areas we explore
+              More capabilities
             </h3>
-            <a href="/#exploration-heading" className="mb-3 inline-block max-w-xs text-sm leading-relaxed text-background/45 transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+            <a href="/#exploration-heading" className="mb-3 inline-block max-w-xs text-sm leading-relaxed text-background/50 transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
               Areas we can scope and develop with you.
             </a>
             <ul className={linkListClass}>
               {emergingSolutions.map((solution) => (
                 <li key={solution}>
-                  <a href="/#exploration-heading" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                  <a href="/solutions" className="transition-colors hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
                     {solution}
                   </a>
                 </li>
@@ -166,10 +164,9 @@ export function Footer() {
 
         <div className="mt-12 border-t border-background/15 pt-6 sm:mt-14 sm:pt-7">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-            <p className="text-xs text-background/45">© 2026 VEXNOVA LABS. All rights reserved.</p>
+            <p className="text-xs text-background/50">© 2026 VEXNOVA LABS. All rights reserved.</p>
             <nav aria-label="Legal information" className="flex items-center gap-6 text-xs text-background/50">
-              <a href="/privacy" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Privacy</a>
-              <a href="/terms" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Terms</a>
+              <a href="/privacy" className="underline-offset-4 transition-colors hover:text-background hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Privacy Policy &amp; Terms</a>
             </nav>
           </div>
         </div>
