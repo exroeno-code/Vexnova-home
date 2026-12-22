@@ -17,7 +17,9 @@ const chapters = [
     headingId: "vision-heading",
     title: "Our Vision",
     description:
-      "A future where every organization can use trusted AI and next-generation technology to reach its potential, serve people better, and create lasting progress.",
+      "To become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges.",
+    coreIdea: "Build what comes next. Push the boundaries of intelligence. Engineer the future.",
+    visionStatement: "A future shaped by intelligence, discovery, and engineering.",
     video: "/vision-background.mp4",
     action: false,
   },
@@ -140,6 +142,12 @@ export function MissionVisionPage() {
                 <p className="mx-auto mt-7 max-w-5xl text-[clamp(1.25rem,2.6vw,2.25rem)] font-semibold leading-snug tracking-[-0.025em] text-white/95">
                   {chapter.description}
                 </p>
+                {"coreIdea" in chapter && (
+                  <div className="mt-7 max-w-4xl space-y-3 text-sm font-semibold tracking-wide text-white/90 sm:text-base">
+                    <p><span className="text-[#D4A017]">Core idea:</span> {chapter.coreIdea}</p>
+                    <p><span className="text-[#D4A017]">Vision statement:</span> {chapter.visionStatement}</p>
+                  </div>
+                )}
                 {chapter.action && (
                   <a
                     href="/"
