@@ -8,7 +8,7 @@ export const Route = createFileRoute("/mission-vision")({
     createPageSeoHead({
       title: "Our Mission & Vision — VEXNOVA LABS",
       description:
-        "VEXNOVA LABS aims to become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges.",
+        "VEXNOVA LABS explores artificial intelligence through scientific research and advanced engineering, developing intelligent systems that extend human capabilities and address complex real-world challenges.",
       path: "/mission-vision",
       breadcrumbs: [
         { name: "Home", path: "/" },
