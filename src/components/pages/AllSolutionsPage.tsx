@@ -4,6 +4,12 @@ import { matchesSearchTokens, normalizeSearchText, searchTokens } from "@/lib/se
 import { Footer } from "../Footer";
 import { solutionDivisions as divisions, type SolutionDivision } from "@/data/solutionPortfolio";
 
+type WheelCard = {
+  num: string;
+  label: string;
+  image: string;
+};
+
 const wheelCardData: [string, string, string][] = [
   ["01", "Web Engineering", "systems"],
   ["02", "AI Workflows", "ai"],
