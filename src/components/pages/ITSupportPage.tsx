@@ -47,7 +47,7 @@ export default function ITSupportPage() {
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-4xl text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-700">
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[oklch(0.43_0.14_39)] sm:text-xs">
-                On-site support · Kakamega & surrounding areas
+                APPLICATION & INFRASTRUCTURE SECURITY
               </p>
               <h1
                 id="it-support-heading"
