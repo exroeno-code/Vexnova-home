@@ -56,17 +56,28 @@ describe("App routing", () => {
     expect(footer).toContain('href="/#exploration-heading"');
   });
 
-  it("keeps each advertised product demo mapped to an existing static file", () => {
-    const services = readFileSync(resolve(process.cwd(), "src/components/Services.tsx"), "utf8");
-    expect(services).toContain('"/previews/blendy/index.html"');
-    expect(services).toContain('"/previews/haven/index.html"');
-    expect(
-      readFileSync(resolve(process.cwd(), "public/previews/blendy/index.html"), "utf8"),
-    ).toContain("<title>");
-    expect(
-      readFileSync(resolve(process.cwd(), "public/previews/haven/index.html"), "utf8"),
-    ).toContain("<title>");
-    expect(services).toContain('"hotel-management-systems": null');
+  it("uses one shared portfolio source for homepage and full solutions", () => {
+    const homeSolutions = readFileSync(resolve(process.cwd(), "src/components/Services.tsx"), "utf8");
+    const fullSolutions = readFileSync(resolve(process.cwd(), "src/components/pages/AllSolutionsPage.tsx"), "utf8");
+    const portfolio = readFileSync(resolve(process.cwd(), "src/data/solutionPortfolio.ts"), "utf8");
+    const enquiry = readFileSync(resolve(process.cwd(), "src/components/pages/WorkWithUsPage.tsx"), "utf8");
+
+    expect(homeSolutions).toContain("solutionDivisions");
+    expect(fullSolutions).toContain("solutionDivisions as divisions");
+    for (const division of [
+      "Software Engineering & Development",
+      "Intelligent Automation & AI",
+      "Cybersecurity & Digital Protection",
+      "Research & Innovation",
+      "Digital Transformation & Advisory",
+    ]) {
+      expect(portfolio).toContain(division);
+      expect(enquiry).toContain(division);
+    }
+    expect(homeSolutions).not.toContain("Hotel management systems");
+    expect(homeSolutions).not.toContain("School management systems");
+    expect(homeSolutions).not.toContain("Computer setup, network installation, and repairs");
+    expect(enquiry).not.toContain("Online computer classes and digital-skills training");
   });
 
   it("keeps the account route out of the indexable sitemap", () => {
