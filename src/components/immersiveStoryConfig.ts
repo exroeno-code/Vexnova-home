@@ -10,7 +10,7 @@ export const immersiveStorySteps: StoryStep[] = [
   {
     id: "mission-story",
     eyebrow: "Our mission",
-    title: "Work smarter. Operate stronger. Grow with confidence.",
+    title: "Engineering Intelligence.",
     description:
       "To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.",
     nextLabel: "Mission",

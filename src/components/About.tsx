@@ -60,12 +60,10 @@ export function About() {
               Helping organizations work smarter, operate stronger, and grow with confidence.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              We turn complex technology into clear, dependable systems that make everyday work easier and create room for sustainable growth.
+              To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS puts this mission into
-              practice through computer and network support, business technology, and AI workflow
-              audits.
+              Founded by Enosh Yeswa in Kakamega, Kenya, VEXNOVA LABS organizes its work around AI research, intelligent systems, software and systems engineering, and technology services.
             </p>
           </article>
 
