@@ -18,9 +18,9 @@ export const immersiveStorySteps: StoryStep[] = [
   {
     id: "vision-story",
     eyebrow: "Our vision",
-    title: "A future where every organization can grow with confidence.",
+    title: "Build what comes next. Push the boundaries of intelligence. Engineer the future.",
     description:
-      "We deliver next-generation AI, automation, and business technology solutions for organizations in Kenya and beyond, including intelligent workflow systems, websites, software integration, financial management, cloud services, and cybersecurity support.",
+      "To become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges. A future shaped by intelligence, discovery, and engineering.",
     nextLabel: "Vision",
   },
   {

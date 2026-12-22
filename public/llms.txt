@@ -54,6 +54,14 @@ The following are not presented as operational products or guaranteed available 
 - Signed-in visitors can edit their own profile display name.
 - The account page is separate from any staff support inbox or client request-management system.
 
+## Vision
+
+VEXNOVA LABS aims to become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges.
+
+Core idea: Build what comes next. Push the boundaries of intelligence. Engineer the future.
+
+Vision statement: A future shaped by intelligence, discovery, and engineering.
+
 ## Legal information
 
 - Privacy policy: https://vexnovalabs.vercel.app/privacy

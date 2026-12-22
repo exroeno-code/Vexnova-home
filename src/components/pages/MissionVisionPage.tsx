@@ -15,9 +15,9 @@ const chapters = [
   {
     id: "vision",
     headingId: "vision-heading",
-    title: "Our Vision",
+    title: "VEXNOVA LABS — Vision",
     description:
-      "A future where every organization can use trusted AI and next-generation technology to reach its potential, serve people better, and create lasting progress.",
+      "To become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges. Core idea: Build what comes next. Push the boundaries of intelligence. Engineer the future. Vision statement: A future shaped by intelligence, discovery, and engineering.",
     video: "/vision-background.mp4",
     action: false,
   },
