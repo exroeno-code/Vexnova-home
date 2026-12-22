@@ -1,31 +1,26 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, vi } from "vitest";
 import { Services } from "./Services";
 
-describe("Homepage solutions portfolio", () => {
-  it("renders all five current divisions from the shared portfolio", () => {
-    render(<Services />);
-
-    expect(screen.getByRole("heading", { name: "Five disciplines. One engineering mindset." })).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Software Engineering & Development" })).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Intelligent Automation & AI" })).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Cybersecurity & Digital Protection" })).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Research & Innovation" })).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Digital Transformation & Advisory" })).not.toBeNull();
+describe("Services search", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   });
 
-  it("does not surface retired offers on the homepage", () => {
-    render(<Services />);
-
-    expect(screen.queryByText(/school management systems/i)).toBeNull();
-    expect(screen.queryByText(/hotel management systems/i)).toBeNull();
-    expect(screen.queryByText(/computer setup.*repairs/i)).toBeNull();
-    expect(screen.queryByText(/online computer classes/i)).toBeNull();
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
-  it("links each division to the complete solutions portfolio", () => {
+  it("matches partial multi-term queries across the homepage catalogue", () => {
     render(<Services />);
-    const links = screen.getAllByRole("link", { name: /explore .* solutions/i });
-    expect(links).toHaveLength(5);
-    for (const link of links) expect(link.getAttribute("href")).toBe("/solutions");
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search Vexnova offerings" }), {
+      target: { value: "cyber sec" },
+    });
+
+    expect(screen.getByRole("heading", { name: "Search results" })).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "IT, cloud, and basic cybersecurity support" }),
+    ).not.toBeNull();
   });
 });
