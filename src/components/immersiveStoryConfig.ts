@@ -3,6 +3,7 @@ export type StoryStep = {
   eyebrow: string;
   title: string;
   description: string;
+  closingStatement?: string;
   nextLabel: string;
 };
 
@@ -18,9 +19,10 @@ export const immersiveStorySteps: StoryStep[] = [
   {
     id: "vision-story",
     eyebrow: "Our vision",
-    title: "Researching what comes next.",
+    title: "Advancing what intelligence makes possible.",
     description:
-      "We explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation. Our work focuses on developing intelligent systems and practical solutions that extend human capabilities and address complex challenges in the real world.",
+      "We envision a future where intelligent systems help people and institutions solve increasingly complex challenges, unlock new possibilities and achieve what was once beyond reach. Through responsible research, advanced engineering and technological innovation, we aim to help shape that future.",
+    closingStatement: "A future without limits to what intelligence can achieve.",
     nextLabel: "Vision",
   },
   {
