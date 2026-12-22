@@ -14,8 +14,7 @@ export function Hero() {
             aria-label="Building intelligent systems for a more capable world."
             className="text-center font-sans text-[clamp(1.125rem,2vw,2rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
           >
-            <span className="block">Building intelligent systems</span>
-            <span className="block">for a more capable world.</span>
+            Building intelligent systems for a more capable world.
           </h1>
         </div>
       </div>
