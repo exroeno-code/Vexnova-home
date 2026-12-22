@@ -3,10 +3,10 @@ import { Footer } from "../Footer";
 import { ITSupportServiceCards } from "./ITSupportServiceCards";
 
 const whatsappHref = `https://wa.me/254798303978?text=${encodeURIComponent(
-  "Hello VEXNOVA LABS, I would like to book IT support.",
+  "Hello VEXNOVA LABS, I would like to discuss a cybersecurity project.",
 )}`;
 const emailHref = `mailto:vexnovaservice@gmail.com?subject=${encodeURIComponent(
-  "Book IT Support — VEXNOVA LABS",
+  "Cybersecurity & Digital Protection — VEXNOVA LABS",
 )}`;
 
 export default function ITSupportPage() {
@@ -53,11 +53,10 @@ export default function ITSupportPage() {
                 id="it-support-heading"
                 className="mx-auto mt-5 max-w-4xl text-[clamp(1.25rem,min(4.25vw,4.25vh),2.3rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-[oklch(0.18_0_0)]"
               >
-                Cybersecurity & Infrastructure
+                Cybersecurity & Digital Protection
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-[oklch(0.37_0_0)] sm:mt-6 sm:text-lg">
-                Computer setup and configuration, hardware/software troubleshooting and repairs,
-                network installation, and ongoing support.
+                Security assessments, network hardening, firewalling, endpoint protection, backup and recovery planning, uptime monitoring, and identity and access reviews.
               </p>
               <div
                 aria-hidden="true"
@@ -65,7 +64,7 @@ export default function ITSupportPage() {
               />
             </div>
 
-            <section aria-label="IT support services" className="mt-8 sm:mt-10 lg:mt-12">
+            <section aria-label="Cybersecurity and digital protection services" className="mt-8 sm:mt-10 lg:mt-12">
               <ITSupportServiceCards />
             </section>
           </div>
@@ -84,10 +83,10 @@ export default function ITSupportPage() {
                 id="it-support-cta-heading"
                 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-3xl"
               >
-                Book IT Support
+                Discuss a Security Project
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[oklch(0.37_0_0)] sm:text-base">
-                Contact VEXNOVA LABS to discuss the support you need.
+                Contact VEXNOVA LABS to discuss your application, infrastructure, or security requirements.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -97,7 +96,7 @@ export default function ITSupportPage() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[oklch(0.289_0_0/0.14)] bg-[oklch(1_0_0)] px-5 py-2.5 text-sm font-medium text-[oklch(0.22_0_0)] shadow-[0_1px_4px_oklch(0.289_0_0/0.08)] transition-transform hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[oklch(0.543_0.159_41)] focus-visible:ring-offset-2"
               >
-                Book IT Support on WhatsApp
+                Discuss a Security Project on WhatsApp
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </a>
               <a
