@@ -15,9 +15,10 @@ const chapters = [
   {
     id: "vision",
     headingId: "vision-heading",
-    title: "VEXNOVA LABS — Vision",
+    title: "Advancing what intelligence makes possible.",
     description:
-      "To become an internationally respected Artificial Intelligence Research and Engineering Laboratory, advancing the frontiers of intelligent systems through scientific discovery, technological innovation, and engineering excellence — shaping a future where intelligence expands human capabilities and helps solve humanity's most complex challenges. Core idea: Build what comes next. Push the boundaries of intelligence. Engineer the future. Vision statement: A future shaped by intelligence, discovery, and engineering.",
+      "We envision a future where intelligent systems help people and institutions solve increasingly complex challenges, unlock new possibilities and achieve what was once beyond reach. Through responsible research, advanced engineering and technological innovation, we aim to help shape that future.",
+    closingStatement: "A future without limits to what intelligence can achieve.",
     video: "/vision-background.mp4",
     action: false,
   },
@@ -140,6 +141,11 @@ export function MissionVisionPage() {
                 <p className="mx-auto mt-7 max-w-5xl text-[clamp(1.25rem,2.6vw,2.25rem)] font-semibold leading-snug tracking-[-0.025em] text-white/95">
                   {chapter.description}
                 </p>
+                {chapter.id === "vision" && (
+                  <p className="mx-auto mt-5 max-w-5xl text-[clamp(1.125rem,2.2vw,1.75rem)] font-bold leading-snug text-white">
+                    {chapter.closingStatement}
+                  </p>
+                )}
                 {chapter.action && (
                   <a
                     href="/"
