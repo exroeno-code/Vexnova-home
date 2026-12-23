@@ -52,7 +52,7 @@ const cutoraStyles = `
   .cutora-hero { position: relative; z-index: 2; display: flex; min-width: 0; flex: 1 1 auto; min-height: 100dvh; flex-direction: column; justify-content: space-between; padding: calc(57 * var(--u)) calc(54 * var(--u)) calc(64 * var(--u)) calc(92.5 * var(--u)); color: #fff; }
   .cutora-topbar { display: flex; align-items: center; justify-content: space-between; gap: calc(20 * var(--u)); }
   .cutora-brand { display: inline-flex; align-items: center; gap: calc(14 * var(--u)); color: #fff; text-decoration: none; animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .05s backwards; }
-  .cutora-brand-tile { display: grid; width: calc(48 * var(--u)); height: calc(48 * var(--u)); flex-shrink: 0; place-items: center; border-radius: calc(12 * var(--u)); background: #0d0c0b; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.28); }
+  .cutora-brand-tile { display: grid; width: calc(48 * var(--u)); height: calc(48 * var(--u)); flex-shrink: 0; place-items: center; border-radius: calc(12 * var(--u)); }
   .cutora-brand-tile svg, .cutora-brand-tile img { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
   .cutora-brand-name { font-size: calc(27 * var(--u)); font-weight: 800; letter-spacing: calc(-.5 * var(--u)); line-height: 1; }
   .cutora-back { color: var(--amber-light); font-size: calc(17.4 * var(--u)); font-weight: 520; text-decoration: none; white-space: nowrap; animation: cutora-fade-up .65s cubic-bezier(.22,1,.36,1) .14s backwards; }
@@ -226,7 +226,6 @@ function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }
           <header className="cutora-topbar">
             <a className="cutora-brand" href="/" aria-label="VEXNOVA LABS home">
               <VexnovaLogo />
-              <span className="cutora-brand-name">VEXNOVA LABS</span>
             </a>
             <button className="cutora-back" type="button" onClick={onBack}>
               ← Back to Website
