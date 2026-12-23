@@ -28,16 +28,19 @@ const focusAreas = [
 const principles = [
   {
     title: "Understand the problem",
+    image: "/images/how-we-work-real-need.webp",
     description:
       "We begin by understanding the challenge, the people involved, and the environment in which a solution must operate.",
   },
   {
     title: "Research and engineer",
+    image: "/hero-poster.webp",
     description:
       "We investigate possible approaches, evaluate technologies, and develop systems or prototypes suited to the problem.",
   },
   {
     title: "Test, refine and deliver",
+    image: "/practical-technology-in-motion-poster.webp",
     description:
       "We evaluate the results, address weaknesses, consider security and reliability, and define clear next steps.",
   },
@@ -103,17 +106,18 @@ export function About() {
               How we work
             </p>
             <ol className="mt-4 grid gap-3">
-              {principles.map((principle, index) => (
+              {principles.map((principle) => (
                 <li
                   key={principle.title}
                   className="flex items-start gap-4 rounded-3xl border border-border bg-card p-5"
                 >
-                  <span
+                  <img
+                    src={principle.image}
+                    alt=""
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F6F2] font-mono text-xs font-semibold text-[#6B5000]"
-                  >
-                    0{index + 1}
-                  </span>
+                    loading="lazy"
+                    className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                  />
                   <div className="min-w-0">
                     <h3 className="text-base font-semibold text-foreground">{principle.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
