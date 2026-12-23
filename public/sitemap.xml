@@ -7,6 +7,9 @@
     <loc>https://vexnovalabs.vercel.app/solutions</loc>
   </url>
   <url>
+    <loc>https://vexnovalabs.vercel.app/community</loc>
+  </url>
+  <url>
     <loc>https://vexnovalabs.vercel.app/team</loc>
   </url>
   <url>
@@ -14,5 +17,14 @@
   </url>
   <url>
     <loc>https://vexnovalabs.vercel.app/work-with-us</loc>
+  </url>
+  <url>
+    <loc>https://vexnovalabs.vercel.app/services/ai-automation-training</loc>
+  </url>
+  <url>
+    <loc>https://vexnovalabs.vercel.app/services/it-support</loc>
+  </url>
+  <url>
+    <loc>https://vexnovalabs.vercel.app/services/websites-business-systems</loc>
   </url>
 </urlset>

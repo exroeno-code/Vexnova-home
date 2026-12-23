@@ -1,5 +1,5 @@
 export const SITE_ORIGIN = "https://vexnovalabs.vercel.app";
-export const SITE_LOGO_URL = `${SITE_ORIGIN}/favicon.png`;
+export const SITE_LOGO_URL = `${SITE_ORIGIN}/vexnova-oauth-logo-120.png`;
 export const SITE_SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/hero-poster.webp`;
 
 export const HOME_TITLE = "VEXNOVA LABS — Engineering Intelligence";
