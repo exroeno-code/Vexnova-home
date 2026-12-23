@@ -1,5 +1,5 @@
-import { Eye, EyeOff, LogOut } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Camera, Eye, EyeOff, LogOut } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
   DISPLAY_NAME_MAX_LENGTH,
   EMAIL_MAX_LENGTH,
@@ -34,7 +34,7 @@ declare global {
 
 type View = "loading" | "unavailable" | "error" | "signed-out" | "signed-in";
 type Notice = { tone: "ok" | "error"; text: string } | null;
-type AccountUser = { id: string; email: string; suggestedName: string };
+type AccountUser = { id: string; email: string; suggestedName: string; avatarUrl?: string };
 
 const COOLDOWN_SECONDS = 60;
 const SESSION_CHECK_TIMEOUT_MS = 8_000;
@@ -67,7 +67,7 @@ const cutoraStyles = `
   .cutora-dot { width: calc(9 * var(--u)); height: calc(9 * var(--u)); padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.55); cursor: pointer; transition: width .28s cubic-bezier(.22,1,.36,1), background-color .24s ease; }
   .cutora-dot.active { width: calc(34.5 * var(--u)); background: var(--amber); }
   .cutora-card-panel { position: relative; z-index: 2; display: flex; flex: 0 0 calc(742.4 * var(--u)); margin: calc(18 * var(--u)) calc(18 * var(--u)) calc(22.5 * var(--u)) 0; }
-  .cutora-card { display: flex; width: 100%; height: 100%; min-height: 0; align-items: center; overflow: auto; padding: calc(40 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)) calc(96.2 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--card); box-shadow: 0 calc(24 * var(--u)) calc(64 * var(--u)) rgba(0,0,0,.22); animation: cutora-card-settle .72s cubic-bezier(.22,1,.36,1) .1s backwards; }
+  .cutora-card { display: flex; width: 100%; height: 100%; min-height: 0; align-items: center; overflow: auto; padding: calc(40 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)) calc(96.2 * var(--u)); border: 1px solid rgba(255,255,255,.42); border-radius: calc(20 * var(--u)); background: rgba(255,255,255,.62); box-shadow: 0 calc(24 * var(--u)) calc(64 * var(--u)) rgba(0,0,0,.18); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); animation: cutora-card-settle .72s cubic-bezier(.22,1,.36,1) .1s backwards; }
   .cutora-form-wrap { width: calc(559 * var(--u)); max-width: 100%; }
   .cutora-card h1 { margin: 0; color: var(--ink); font-size: calc(50.6 * var(--u)); font-weight: 660; line-height: 1.08; letter-spacing: calc(-1.9 * var(--u)); }
   .cutora-card-subline { margin: calc(10 * var(--u)) 0 0; color: var(--secondary); font-size: calc(19 * var(--u)); line-height: 1.4; }
@@ -96,7 +96,12 @@ const cutoraStyles = `
   .cutora-footer a { color: var(--amber); font-weight: 620; text-decoration: none; }
   .cutora-profile { display: grid; gap: calc(20 * var(--u)); margin-top: calc(28 * var(--u)); }
   .cutora-profile-row { display: flex; align-items: center; gap: calc(14 * var(--u)); min-width: 0; }
-  .cutora-avatar { display: inline-flex; width: calc(56 * var(--u)); height: calc(56 * var(--u)); flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; background: var(--button); color: #fff; font-size: calc(18 * var(--u)); font-weight: 700; }
+  .cutora-avatar-wrap { position: relative; width: calc(72 * var(--u)); height: calc(72 * var(--u)); flex-shrink: 0; }
+  .cutora-avatar { display: inline-flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: var(--button); color: #fff; font-size: calc(18 * var(--u)); font-weight: 700; }
+  .cutora-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .cutora-avatar-camera { position: absolute; right: calc(-3 * var(--u)); bottom: calc(-3 * var(--u)); display: grid; width: calc(30 * var(--u)); height: calc(30 * var(--u)); place-items: center; border: 2px solid rgba(255,255,255,.9); border-radius: 50%; background: var(--button); color: var(--amber); cursor: pointer; box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) rgba(0,0,0,.25); }
+  .cutora-avatar-camera:hover { background: #000; }
+  .cutora-avatar-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
   .cutora-eyebrow { margin: 0; color: #80663d; font-size: calc(12 * var(--u)); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
   .cutora-email { margin: calc(5 * var(--u)) 0 0; overflow: hidden; font-size: calc(16 * var(--u)); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
   .cutora-profile-button { display: inline-flex; min-height: calc(54 * var(--u)); align-items: center; justify-content: center; gap: calc(10 * var(--u)); width: 100%; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; }
@@ -280,6 +285,7 @@ export default function AccountPage() {
   const turnstileSiteKey =
     (import.meta.env as Record<string, string | undefined>)["VITE_TURNSTILE_SITE_KEY"] ?? "";
   const [displayName, setDisplayName] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("");
   const [profileReady, setProfileReady] = useState(false);
 
   useEffect(() => {
@@ -307,6 +313,7 @@ export default function AccountPage() {
         id: session.user.id,
         email: session.user.email ?? "",
         suggestedName: suggestDisplayName(session.user.user_metadata),
+        avatarUrl: typeof session.user.user_metadata?.avatar_url === "string" ? session.user.user_metadata.avatar_url : undefined,
       });
       setView("signed-in");
     };
@@ -358,6 +365,7 @@ export default function AccountPage() {
           return;
         }
         setDisplayName(data?.display_name ?? suggestedName);
+        setAvatarUrl(user?.avatarUrl ?? "");
         setProfileReady(true);
       })
       .catch(() => {
@@ -370,7 +378,7 @@ export default function AccountPage() {
     return () => {
       active = false;
     };
-  }, [userId, suggestedName]);
+  }, [userId, suggestedName, user?.avatarUrl]);
 
   useEffect(() => {
     if (!turnstileSiteKey || view !== "signed-out") return;
@@ -522,10 +530,14 @@ export default function AccountPage() {
       setBusy(true);
       setNotice(null);
       try {
-        const { error } = await client
+        const { error: authError } = await client.auth.updateUser({ data: { display_name: name } });
+        if (authError) throw authError;
+        const { error: profileError } = await client
           .from("profiles")
           .upsert({ user_id: userId, display_name: name }, { onConflict: "user_id" });
-        if (error) throw error;
+        if (profileError) {
+          console.warn("Profile table save failed; Auth metadata was saved.", profileError);
+        }
       } catch {
         setBusy(false);
         setNotice({ tone: "error", text: "We could not save your profile. Please try again." });
@@ -536,6 +548,43 @@ export default function AccountPage() {
       setNotice({ tone: "ok", text: "Profile saved." });
     },
     [displayName, userId],
+  );
+
+  const handleAvatarChange = useCallback(
+    async (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      const client = getSupabase();
+      if (!file || !client || !userId) return;
+      if (!file.type.startsWith("image/")) {
+        setNotice({ tone: "error", text: "Choose an image file for your avatar." });
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        setNotice({ tone: "error", text: "Choose an image smaller than 2 MB." });
+        return;
+      }
+      setBusy(true);
+      setNotice(null);
+      try {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error("avatar read failed"));
+          reader.readAsDataURL(file);
+        });
+        const { error } = await client.auth.updateUser({ data: { avatar_url: dataUrl } });
+        if (error) throw error;
+        setAvatarUrl(dataUrl);
+        setUser((current) => (current ? { ...current, avatarUrl: dataUrl } : current));
+        setNotice({ tone: "ok", text: "Avatar updated." });
+      } catch {
+        setNotice({ tone: "error", text: "We could not update your avatar. Please try again." });
+      } finally {
+        setBusy(false);
+      }
+    },
+    [userId],
   );
 
   const signOut = useCallback(async () => {
@@ -598,9 +647,23 @@ export default function AccountPage() {
         </p>
         <div className="cutora-profile">
           <div className="cutora-profile-row">
-            <span className="cutora-avatar" aria-hidden="true">
-              {initialsFor(normalizeDisplayName(displayName), user.email)}
-            </span>
+            <div className="cutora-avatar-wrap">
+              <span className="cutora-avatar" aria-label={avatarUrl ? "Profile avatar" : "Profile initials"}>
+                {avatarUrl ? <img src={avatarUrl} alt="" /> : initialsFor(normalizeDisplayName(displayName), user.email)}
+              </span>
+              <label className="cutora-avatar-camera" htmlFor="profile-avatar" title="Choose an avatar">
+                <Camera size={15} aria-hidden="true" />
+                <span className="sr-only">Choose an avatar</span>
+              </label>
+              <input
+                className="cutora-avatar-input"
+                id="profile-avatar"
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+                disabled={busy}
+              />
+            </div>
             <div>
               <p className="cutora-eyebrow">Signed in as</p>
               <p className="cutora-email">{user.email || "Your account"}</p>
