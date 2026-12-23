@@ -203,34 +203,6 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-labelledby="footer-company">
-            <h3 id="footer-company" className={columnHeadingClass}>
-              Company
-            </h3>
-            <ul className={linkListClass}>
-              <li>
-                <a href="/#about" className="transition-colors hover:text-background">
-                  About VEXNOVA
-                </a>
-              </li>
-              <li>
-                <a href="/mission-vision" className="transition-colors hover:text-background">
-                  Mission &amp; Vision
-                </a>
-              </li>
-              <li>
-                <a href="/team" className="transition-colors hover:text-background">
-                  Team
-                </a>
-              </li>
-              <li>
-                <a href="/work-with-us" className="transition-colors hover:text-background">
-                  Work With Us
-                </a>
-              </li>
-            </ul>
-          </nav>
-
         </div>
 
         <div className="mt-12 border-t border-background/15 pt-6 sm:mt-14 sm:pt-7">
