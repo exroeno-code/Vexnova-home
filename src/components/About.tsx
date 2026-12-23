@@ -28,7 +28,7 @@ const focusAreas = [
 const principles = [
   {
     title: "Understand the problem",
-    image: "/images/how-we-work-real-need.webp",
+    image: "/images/how-we-work-understand-problem.png",
     description:
       "We begin by understanding the challenge, the people involved, and the environment in which a solution must operate.",
   },
