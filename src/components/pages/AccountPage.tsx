@@ -140,7 +140,7 @@ function GoogleMark() {
 function VexnovaLogo() {
   return (
     <span className="cutora-brand-tile" aria-hidden="true">
-      <img src="/favicon.svg" alt="" />
+      <img src="/vexnova-oauth-logo-120.png" alt="" />
     </span>
   );
 }
