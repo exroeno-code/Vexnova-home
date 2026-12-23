@@ -177,7 +177,27 @@ export function Footer() {
             <ul className={linkListClass}>
               <li>
                 <a href="/community" className="transition-colors hover:text-background">
-                  Community
+                  Business
+                </a>
+              </li>
+              <li>
+                <a href="/community" className="transition-colors hover:text-background">
+                  Developers
+                </a>
+              </li>
+              <li>
+                <a href="/community" className="transition-colors hover:text-background">
+                  Researchers
+                </a>
+              </li>
+              <li>
+                <a href="/community" className="transition-colors hover:text-background">
+                  Creators
+                </a>
+              </li>
+              <li>
+                <a href="/community" className="transition-colors hover:text-background">
+                  Students
                 </a>
               </li>
             </ul>
