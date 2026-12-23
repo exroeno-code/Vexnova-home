@@ -746,12 +746,6 @@ export default function AccountPage() {
             {captchaError}
           </p>
         )}
-        {!turnstileSiteKey && (
-          <p className="cutora-status error" role="alert">
-            Email sign-up is temporarily unavailable because human verification is not configured.
-            Use Google sign-in or ask the site administrator to configure VITE_TURNSTILE_SITE_KEY.
-          </p>
-        )}
         <button
           className="cutora-primary"
           type="submit"
