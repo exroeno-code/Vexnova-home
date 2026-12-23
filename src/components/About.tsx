@@ -40,7 +40,7 @@ const principles = [
   },
   {
     title: "Test, refine and deliver",
-    image: "/practical-technology-in-motion-poster.webp",
+    image: "/images/how-we-work-test-refine-deliver.png",
     description:
       "We evaluate the results, address weaknesses, consider security and reliability, and define clear next steps.",
   },
@@ -109,14 +109,14 @@ export function About() {
               {principles.map((principle) => (
                 <li
                   key={principle.title}
-                  className="flex items-start gap-4 rounded-3xl border border-border bg-card p-5"
+                  className="flex items-start gap-4 py-4"
                 >
                   <img
                     src={principle.image}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                    className="h-20 w-20 shrink-0 rounded-2xl object-cover"
                   />
                   <div className="min-w-0">
                     <h3 className="text-base font-semibold text-foreground">{principle.title}</h3>
