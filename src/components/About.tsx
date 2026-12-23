@@ -34,7 +34,7 @@ const principles = [
   },
   {
     title: "Research and engineer",
-    image: "/hero-poster.webp",
+    image: "/images/how-we-work-research-engineer.jpg",
     description:
       "We investigate possible approaches, evaluate technologies, and develop systems or prototypes suited to the problem.",
   },
