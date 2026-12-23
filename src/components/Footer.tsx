@@ -34,7 +34,7 @@ export function Footer() {
       className="relative border-t border-background/10 bg-foreground py-12 text-background sm:py-14 lg:py-16"
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-12 lg:gap-y-12">
           <section aria-labelledby="footer-brand">
             <h2
               id="footer-brand"
@@ -175,6 +175,57 @@ export function Footer() {
               Community
             </h3>
             <ul className={linkListClass}>
+              <li>
+                <a href="/community" className="transition-colors hover:text-background">
+                  Community
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-company">
+            <h3 id="footer-company" className={columnHeadingClass}>
+              Company
+            </h3>
+            <ul className={linkListClass}>
+              <li>
+                <a href="/#about" className="transition-colors hover:text-background">
+                  About VEXNOVA
+                </a>
+              </li>
+              <li>
+                <a href="/mission-vision" className="transition-colors hover:text-background">
+                  Mission &amp; Vision
+                </a>
+              </li>
+              <li>
+                <a href="/team" className="transition-colors hover:text-background">
+                  Team
+                </a>
+              </li>
+              <li>
+                <a href="/work-with-us" className="transition-colors hover:text-background">
+                  Work With Us
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-resources">
+            <h3 id="footer-resources" className={columnHeadingClass}>
+              Resources
+            </h3>
+            <ul className={linkListClass}>
+              <li>
+                <a href="/#exploration-heading" className="transition-colors hover:text-background">
+                  Research
+                </a>
+              </li>
+              <li>
+                <a href="/solutions" className="transition-colors hover:text-background">
+                  Solutions
+                </a>
+              </li>
               <li>
                 <a href="/community" className="transition-colors hover:text-background">
                   Community
