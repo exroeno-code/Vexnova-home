@@ -20,15 +20,11 @@ const organizationJsonLd = {
     width: 256,
     height: 256,
   },
+  image: SITE_LOGO_URL,
   founder: {
     "@type": "Person",
     name: "Enosh Yeswa",
     sameAs: ["https://github.com/enigmacxenosx"],
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kakamega",
-    addressCountry: "KE",
   },
   areaServed: [
     { "@type": "AdministrativeArea", name: "Kakamega" },
