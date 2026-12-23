@@ -34,8 +34,8 @@ export function Footer() {
       className="relative border-t border-background/10 bg-foreground py-12 text-background sm:py-14 lg:py-16"
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-12 lg:gap-y-12">
-          <section aria-labelledby="footer-brand">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
+          <section aria-labelledby="footer-brand" className="lg:-translate-x-6">
             <h2
               id="footer-brand"
               className="whitespace-nowrap font-bagel text-[clamp(1.25rem,2vw,1.875rem)] tracking-wider"
@@ -45,7 +45,7 @@ export function Footer() {
             <p className="mt-2 text-sm font-medium tracking-wide text-background/70">
               Useful ideas. Real-world progress.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social profiles">
+            <div className="mt-5 flex flex-nowrap items-center gap-2" aria-label="Social profiles">
               <a
                 href="https://wa.me/254798303978"
                 target="_blank"
@@ -211,28 +211,6 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-labelledby="footer-resources">
-            <h3 id="footer-resources" className={columnHeadingClass}>
-              Resources
-            </h3>
-            <ul className={linkListClass}>
-              <li>
-                <a href="/#exploration-heading" className="transition-colors hover:text-background">
-                  Research
-                </a>
-              </li>
-              <li>
-                <a href="/solutions" className="transition-colors hover:text-background">
-                  Solutions
-                </a>
-              </li>
-              <li>
-                <a href="/community" className="transition-colors hover:text-background">
-                  Community
-                </a>
-              </li>
-            </ul>
-          </nav>
         </div>
 
         <div className="mt-12 border-t border-background/15 pt-6 sm:mt-14 sm:pt-7">
