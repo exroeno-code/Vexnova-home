@@ -58,3 +58,8 @@ Two older interactive demonstrations remain in `public/previews/` as archived ex
 - `docs`: contributor and setup notes
 
 More notes for contributors are in [docs/project-conventions.md](docs/project-conventions.md).
+
+
+## AI agent workflow
+
+Every AI assistant, coding agent, subagent, or automation working in this repository must follow [AGENTS.md](AGENTS.md) before substantive work. This includes reading and applying the relevant skills from the [VEXNOVA LABS Skills Archive](https://github.com/exroeno-code/Vexnovalabs-A-Skills) before changes or task-specific advice.
