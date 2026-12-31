@@ -33,6 +33,7 @@ type TeamMember = {
   id: string;
   name: string;
   role: string;
+  website?: string;
   open: boolean;
   badge: string;
   photo?: string;
@@ -64,6 +65,7 @@ const members: TeamMember[] = [
     id: "enosh-yeswa",
     name: "Enosh Yeswa",
     role: "Founder & Director",
+    website: "https://enoshyblog.vercel.app",
     open: false,
     badge: "Founder",
     photo: teamPortrait,
@@ -235,7 +237,13 @@ export default function TeamPage() {
               <article key={member.id} className="group">
                 <button
                   type="button"
-                  onClick={(event) => openMember(member, event.currentTarget)}
+                  onClick={(event) => {
+                    if (member.website) {
+                      window.location.href = member.website;
+                      return;
+                    }
+                    openMember(member, event.currentTarget);
+                  }}
                   className="block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b44318]"
                   aria-label={`Read bio for ${member.name}`}
                 >
