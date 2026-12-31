@@ -19,7 +19,7 @@ const navigationLinks = [
   { label: "Solutions", href: "/#solutions" },
   { label: "About", href: "/#about" },
   { label: "Team", href: "/team" },
-  { label: "Join us", href: "/work-with-us" },
+  { label: "Join Us", href: "/work-with-us" },
   { label: "Hire Us", href: "/work-with-us" },
 ];
 

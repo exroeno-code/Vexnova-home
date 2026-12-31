@@ -598,6 +598,7 @@ html {
 /* VEXNOVA portfolio wheel page */
 .solutions-wheel-hero { position: relative; min-height: clamp(500px, 76vh, 660px); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 72px 24px 68px; background: oklch(1 0 0); }
 .solutions-wheel-stage, .solutions-wheel-scrim { position: absolute; inset: 0; overflow: hidden; }
+.solutions-wheel-stage { clip-path: inset(0 0 26% 0); }
 .solutions-wheel-stage { z-index: 1; pointer-events: none; }
 .solutions-wheel-scrim { z-index: 2; pointer-events: none; background: radial-gradient(ellipse 46% 56% at 50% 48%, oklch(1 0 0 / .94) 0%, oklch(1 0 0 / .84) 44%, oklch(1 0 0 / .42) 74%, oklch(1 0 0 / .14) 100%), linear-gradient(180deg, oklch(1 0 0 / .58) 0%, transparent 18%, transparent 76%, oklch(1 0 0 / .96) 100%); }
 .solutions-wheel-card { position: absolute; left: 0; top: 0; width: var(--solutions-wheel-card-width, 152px); height: calc(var(--solutions-wheel-card-width, 152px) * 1.32); margin-left: calc(var(--solutions-wheel-card-width, 152px) * -.5); margin-top: calc(var(--solutions-wheel-card-width, 152px) * -.66); border-radius: calc(var(--solutions-wheel-card-width, 152px) * .085); overflow: hidden; background-color: oklch(.96 .01 75); background-position: center; background-size: cover; box-shadow: 0 18px 42px oklch(.24 .03 260 / .13), 0 4px 12px oklch(.24 .03 260 / .06), inset 0 0 0 1px oklch(1 0 0 / .55); transform-origin: center; will-change: transform, opacity; }
@@ -618,7 +619,7 @@ html {
 .solutions-wheel-search-wrap:focus-within { border-color: oklch(.543 .159 41); box-shadow: 0 8px 28px oklch(.543 .159 41 / .12); }
 .solutions-wheel-search-icon { position: absolute; left: 22px; width: 18px; height: 18px; color: oklch(.58 .02 260); pointer-events: none; }
 .solutions-wheel-search-input { width: 100%; height: 54px; padding: 0 54px 0 52px; border: 0; border-radius: 999px; background: transparent; color: oklch(.18 0 0); font: inherit; font-size: 15px; outline: none; }
-.solutions-wheel-search-input::placeholder { color: oklch(.58 .02 260); }
+.solutions-wheel-search-input::placeholder { color: oklch(.40 .02 260); opacity: 1; }
 .solutions-wheel-search-clear { position: absolute; right: 16px; display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: oklch(.94 .005 260); color: oklch(.37 .02 260); cursor: pointer; }
 @media (max-width: 900px) { .solutions-wheel-hero { min-height: 490px; padding: 58px 20px 64px; } }
 @media (prefers-reduced-motion: reduce) { .solutions-wheel-motion { display: none; } }
