@@ -11,11 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkWithUsRouteImport } from './routes/work-with-us'
+import { Route as ServicesAiAutomationTrainingRouteImport } from './routes/services/ai-automation-training'
+import { Route as ServicesItSupportRouteImport } from './routes/services/it-support'
+import { Route as ServicesWebsitesBusinessSystemsRouteImport } from './routes/services/websites-business-systems'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,6 +32,11 @@ const AccountRoute = AccountRouteImport.update({
   path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissionVisionRoute = MissionVisionRouteImport.update({
   id: '/mission-vision',
   path: '/mission-vision',
@@ -35,6 +45,11 @@ const MissionVisionRoute = MissionVisionRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsRoute = SolutionsRouteImport.update({
+  id: '/solutions',
+  path: '/solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -52,73 +67,125 @@ const WorkWithUsRoute = WorkWithUsRouteImport.update({
   path: '/work-with-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesAiAutomationTrainingRoute =
+  ServicesAiAutomationTrainingRouteImport.update({
+    id: '/services/ai-automation-training',
+    path: '/services/ai-automation-training',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesItSupportRoute = ServicesItSupportRouteImport.update({
+  id: '/services/it-support',
+  path: '/services/it-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesWebsitesBusinessSystemsRoute =
+  ServicesWebsitesBusinessSystemsRouteImport.update({
+    id: '/services/websites-business-systems',
+    path: '/services/websites-business-systems',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/community': typeof CommunityRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
+  '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
+  '/services/ai-automation-training': typeof ServicesAiAutomationTrainingRoute
+  '/services/it-support': typeof ServicesItSupportRoute
+  '/services/websites-business-systems': typeof ServicesWebsitesBusinessSystemsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/community': typeof CommunityRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
+  '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
+  '/services/ai-automation-training': typeof ServicesAiAutomationTrainingRoute
+  '/services/it-support': typeof ServicesItSupportRoute
+  '/services/websites-business-systems': typeof ServicesWebsitesBusinessSystemsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/community': typeof CommunityRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
+  '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/work-with-us': typeof WorkWithUsRoute
+  '/services/ai-automation-training': typeof ServicesAiAutomationTrainingRoute
+  '/services/it-support': typeof ServicesItSupportRoute
+  '/services/websites-business-systems': typeof ServicesWebsitesBusinessSystemsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/account'
+    | '/community'
     | '/mission-vision'
     | '/privacy'
+    | '/solutions'
     | '/team'
     | '/terms'
     | '/work-with-us'
+    | '/services/ai-automation-training'
+    | '/services/it-support'
+    | '/services/websites-business-systems'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/account'
+    | '/community'
     | '/mission-vision'
     | '/privacy'
+    | '/solutions'
     | '/team'
     | '/terms'
     | '/work-with-us'
+    | '/services/ai-automation-training'
+    | '/services/it-support'
+    | '/services/websites-business-systems'
   id:
     | '__root__'
     | '/'
     | '/account'
+    | '/community'
     | '/mission-vision'
     | '/privacy'
+    | '/solutions'
     | '/team'
     | '/terms'
     | '/work-with-us'
+    | '/services/ai-automation-training'
+    | '/services/it-support'
+    | '/services/websites-business-systems'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  CommunityRoute: typeof CommunityRoute
   MissionVisionRoute: typeof MissionVisionRoute
   PrivacyRoute: typeof PrivacyRoute
+  SolutionsRoute: typeof SolutionsRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   WorkWithUsRoute: typeof WorkWithUsRoute
+  ServicesAiAutomationTrainingRoute: typeof ServicesAiAutomationTrainingRoute
+  ServicesItSupportRoute: typeof ServicesItSupportRoute
+  ServicesWebsitesBusinessSystemsRoute: typeof ServicesWebsitesBusinessSystemsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mission-vision': {
       id: '/mission-vision'
       path: '/mission-vision'
@@ -149,6 +223,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions': {
+      id: '/solutions'
+      path: '/solutions'
+      fullPath: '/solutions'
+      preLoaderRoute: typeof SolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -172,17 +253,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkWithUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/ai-automation-training': {
+      id: '/services/ai-automation-training'
+      path: '/services/ai-automation-training'
+      fullPath: '/services/ai-automation-training'
+      preLoaderRoute: typeof ServicesAiAutomationTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/it-support': {
+      id: '/services/it-support'
+      path: '/services/it-support'
+      fullPath: '/services/it-support'
+      preLoaderRoute: typeof ServicesItSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/websites-business-systems': {
+      id: '/services/websites-business-systems'
+      path: '/services/websites-business-systems'
+      fullPath: '/services/websites-business-systems'
+      preLoaderRoute: typeof ServicesWebsitesBusinessSystemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  CommunityRoute: CommunityRoute,
   MissionVisionRoute: MissionVisionRoute,
   PrivacyRoute: PrivacyRoute,
+  SolutionsRoute: SolutionsRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   WorkWithUsRoute: WorkWithUsRoute,
+  ServicesAiAutomationTrainingRoute: ServicesAiAutomationTrainingRoute,
+  ServicesItSupportRoute: ServicesItSupportRoute,
+  ServicesWebsitesBusinessSystemsRoute: ServicesWebsitesBusinessSystemsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

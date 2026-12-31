@@ -1,10 +1,10 @@
 export const SITE_ORIGIN = "https://vexnovalabs.vercel.app";
-export const SITE_LOGO_URL = `${SITE_ORIGIN}/favicon.png`;
+export const SITE_LOGO_URL = `${SITE_ORIGIN}/vexnova-oauth-logo-120.png`;
 export const SITE_SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/hero-poster.webp`;
 
-export const HOME_TITLE = "VEXNOVA LABS — Practical AI, Automation & Dependable Technology";
+export const HOME_TITLE = "VEXNOVA LABS — Engineering Intelligence";
 export const HOME_DESCRIPTION =
-  "Practical technology, intelligent automation, and responsible AI that help organizations work smarter and grow with confidence.";
+  "To explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation, developing intelligent systems and solutions that expand human capabilities and address complex real-world challenges.";
 
 type PageSeoInput = {
   title: string;

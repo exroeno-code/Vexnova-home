@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon-mark.png", type: "image/png" },
+      { rel: "icon", href: "/vexnova-oauth-logo-120.png", type: "image/png", sizes: "120x120" },
       {
         rel: "preload",
         href: "/fonts/bagel-fat-one.woff2",

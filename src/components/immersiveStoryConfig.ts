@@ -10,25 +10,25 @@ export const immersiveStorySteps: StoryStep[] = [
   {
     id: "mission-story",
     eyebrow: "Our mission",
-    title: "Work smarter. Operate stronger. Grow with confidence.",
+    title: "Researching what comes next.",
     description:
-      "We combine practical technology, intelligent automation, and responsible AI to make better ways of working accessible to real organizations.",
+      "We explore the frontiers of artificial intelligence through scientific research, advanced engineering and technological innovation. Our work focuses on developing intelligent systems and practical solutions that extend human capabilities and address complex challenges in the real world.",
     nextLabel: "Mission",
   },
   {
     id: "vision-story",
     eyebrow: "Our vision",
-    title: "A future where every organization can grow with confidence.",
+    title: "Advancing what intelligence makes possible.",
     description:
-      "We deliver next-generation AI, automation, and business technology solutions for organizations in Kenya and beyond, including intelligent workflow systems, websites, software integration, financial management, cloud services, and cybersecurity support.",
+      "We envision a future where intelligent systems help people and institutions solve increasingly complex challenges, unlock new possibilities and achieve what was once beyond reach. Through responsible research, advanced engineering and technological innovation, we aim to help shape that future.",
     nextLabel: "Vision",
   },
   {
     id: "technologies-story",
-    eyebrow: "Our technologies",
-    title: "Technology shaped around real organizations and real needs.",
+    eyebrow: "Our solutions",
+    title: "Building, automating, and protecting better systems.",
     description:
-      "Our proposed and available work spans AI and business automation, school and hotel systems, business websites, financial and payment systems, computer setup, networking, repairs, cloud support, and sector solutions for schools, hotels, businesses, and financial service providers.",
-    nextLabel: "Technologies",
+      "Our work spans software engineering, intelligent automation, cybersecurity, research and innovation, and digital transformation. We design and develop digital platforms, intelligent workflows, secure infrastructure, connected systems and experimental technologies that help organizations solve technical challenges and prepare for what comes next.",
+    nextLabel: "Solutions",
   },
 ];
