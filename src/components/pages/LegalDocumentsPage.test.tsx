@@ -41,9 +41,9 @@ describe("Combined legal documents page", () => {
       "mailto:vexnovaservice@gmail.com",
     );
     expect(screen.getByText(/Obtain qualified Kenyan legal review before treating it as final/i)).not.toBeNull();
-    expect(screen.getByRole("link", { name: "Privacy Policy & Terms" }).getAttribute("href")).toBe(
-      "/privacy",
-    );
+    expect(screen.getByRole("link", { name: "Privacy Policy" }).getAttribute("href")).toBe("/privacy");
+    expect(screen.getByRole("link", { name: "Terms of Use" }).getAttribute("href")).toBe("/terms");
+    expect(screen.getByRole("link", { name: "Account" }).getAttribute("href")).toBe("/account");
   });
 
   it("reveals both documents for printing and restores the selected tab afterward", () => {

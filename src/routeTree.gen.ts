@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SolutionsRouteImport } from './routes/solutions'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionVisionRoute = MissionVisionRouteImport.update({
@@ -82,6 +88,7 @@ const ServicesWebsitesBusinessSystemsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/community': typeof CommunityRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
   '/solutions': typeof SolutionsRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/community': typeof CommunityRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
   '/solutions': typeof SolutionsRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/community': typeof CommunityRoute
   '/mission-vision': typeof MissionVisionRoute
   '/privacy': typeof PrivacyRoute
   '/solutions': typeof SolutionsRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/account'
+    | '/community'
     | '/mission-vision'
     | '/privacy'
     | '/solutions'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/account'
+    | '/community'
     | '/mission-vision'
     | '/privacy'
     | '/solutions'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/account'
+    | '/community'
     | '/mission-vision'
     | '/privacy'
     | '/solutions'
@@ -164,6 +176,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  CommunityRoute: typeof CommunityRoute
   MissionVisionRoute: typeof MissionVisionRoute
   PrivacyRoute: typeof PrivacyRoute
   SolutionsRoute: typeof SolutionsRoute
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mission-vision': {
@@ -260,6 +280,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  CommunityRoute: CommunityRoute,
   MissionVisionRoute: MissionVisionRoute,
   PrivacyRoute: PrivacyRoute,
   SolutionsRoute: SolutionsRoute,
