@@ -74,6 +74,12 @@ export function MissionVisionPage() {
                 <p className="mx-auto mt-7 max-w-5xl text-[clamp(1.25rem,2.6vw,2.25rem)] font-semibold leading-snug tracking-[-0.025em] text-white/95">
                   {chapter.description}
                 </p>
+                {"coreIdea" in chapter && (
+                  <div className="mt-7 max-w-4xl space-y-3 text-sm font-semibold tracking-wide text-white/90 sm:text-base">
+                    <p><span className="text-[#D4A017]">Core idea:</span> {chapter.coreIdea}</p>
+                    <p><span className="text-[#D4A017]">Vision statement:</span> {chapter.visionStatement}</p>
+                  </div>
+                )}
                 {chapter.action && (
                   <a
                     href="/"
