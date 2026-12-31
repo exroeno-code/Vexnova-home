@@ -105,27 +105,27 @@ export function Footer() {
             </h3>
             <ul className={linkListClass}>
               <li>
-                <a href="/solutions" className="transition-colors hover:text-background">
+                <a href="/solutions#intelligent-automation-ai" className="transition-colors hover:text-background">
                   AI &amp; Intelligent Systems
                 </a>
               </li>
               <li>
-                <a href="/solutions" className="transition-colors hover:text-background">
+                <a href="/solutions#research-innovation" className="transition-colors hover:text-background">
                   Trading &amp; Fintech
                 </a>
               </li>
               <li>
-                <a href="/solutions" className="transition-colors hover:text-background">
+                <a href="/solutions#software-engineering-development" className="transition-colors hover:text-background">
                   Software Engineering
                 </a>
               </li>
               <li>
-                <a href="/solutions" className="transition-colors hover:text-background">
+                <a href="/solutions#cybersecurity-digital-protection" className="transition-colors hover:text-background">
                   Cybersecurity
                 </a>
               </li>
               <li>
-                <a href="/solutions" className="transition-colors hover:text-background">
+                <a href="/solutions#digital-transformation-advisory" className="transition-colors hover:text-background">
                   Automation &amp; Research
                 </a>
               </li>

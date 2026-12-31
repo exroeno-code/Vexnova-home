@@ -251,7 +251,7 @@ export default function AllSolutionsPage() {
 
             <div className="mt-8 space-y-12 sm:mt-12 sm:space-y-16">
               {filteredDivisions.map((division, divisionIndex) => (
-                <section key={division.title} aria-labelledby={`division-heading-${divisionIndex}`} className="border-t border-[oklch(0.289_0_0/0.14)] pt-8 sm:pt-10">
+                <section key={division.title} id={division.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} aria-labelledby={`division-heading-${divisionIndex}`} className="border-t border-[oklch(0.289_0_0/0.14)] pt-8 sm:pt-10">
                   <div className="grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-12">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[oklch(0.43_0.14_39)]">{String(divisionIndex + 1).padStart(2, "0")}</p>

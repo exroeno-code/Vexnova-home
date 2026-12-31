@@ -43,7 +43,7 @@ const whatsappUrl =
 
 const cutoraStyles = `
   .cutora-page, .cutora-page * { box-sizing: border-box; }
-  .cutora-page { --u: max(.62px, min(100vw / 1672, 100dvh / 941)); --ink: #000; --secondary: #5f636b; --muted: #898d94; --placeholder: #95999f; --line: #e2e4e7; --line-soft: #e9eaec; --card: #fefefe; --button: #161515; --amber: #f59a08; --amber-light: #fbae05; min-height: 100dvh; overflow: hidden; background: #16100a; color: var(--ink); font-family: "Red Hat Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .cutora-page { --u: max(.62px, min(100vw / 1672, 100dvh / 941)); --ink: #14171b; --secondary: #3f4852; --muted: #55616d; --placeholder: #5d6873; --line: #d8dde2; --line-soft: #e7eaed; --card: #fefefe; --button: #171b20; --amber: #b77718; --amber-light: #9a6413; min-height: 100dvh; overflow: hidden; background: #1b1f23; color: var(--ink); font-family: "Lexend", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
   .cutora-page a, .cutora-page button, .cutora-page input { font: inherit; }
   .cutora-stage { position: relative; display: flex; height: 100dvh; min-height: 100dvh; width: 100%; overflow: hidden; background: #10191e url("/hero-poster.webp") center / cover no-repeat; }
   .cutora-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
@@ -163,22 +163,22 @@ function Shell({ children, onBack }: { children: ReactNode; onBack: () => void }
   const videoRef = useRef<HTMLVideoElement>(null);
   const slideContent = [
     [
-      "Edit Smarter. Export Faster.",
-      "Create Anywhere.",
-      "From quick social media clips to full-length videos, our powerful editor",
-      "lets you work seamlessly across devices.",
+      "Build Clearly. Operate Reliably.",
+      "Move Beyond Limits.",
+      "VEXNOVA LABS helps teams turn complex ideas into practical systems",
+      "with accountable intelligence, dependable software, and human oversight.",
     ],
     [
-      "Grade Color. Shape Sound.",
-      "Finish With Precision.",
-      "Fine-tune LUTs, curves, and multi-track audio in one clean timeline",
-      "built for creators who care about every frame.",
+      "Research Deeply. Engineer Carefully.",
+      "Make Progress Visible.",
+      "Explore AI, automation, and software engineering through focused work",
+      "that keeps real-world needs and clear decisions in view.",
     ],
     [
-      "Render in Minutes.",
-      "Publish Everywhere.",
-      "Export crisp 4K masters or vertical cuts in a single click",
-      "ready for every screen and audience.",
+      "Start with the Problem.",
+      "Deliver with Care.",
+      "From first brief to working review, keep scope, security, and next steps",
+      "clear before anything goes live.",
     ],
   ] as const;
   const slides = slideContent[slide] ?? slideContent[0];
@@ -706,7 +706,7 @@ export default function AccountPage() {
       <p className="cutora-card-subline">
         {authMode === "signup"
           ? "Create a VEXNOVA account with a secure email link."
-          : "Log in to start creating stunning videos with ease."}
+          : "Log in to manage your VEXNOVA LABS profile and project access."}
       </p>
       <form className="cutora-form" onSubmit={sendEmailLink} noValidate>
         <div className="cutora-field">

@@ -5,6 +5,7 @@ import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 import { Footer } from "../Footer";
 import { SiteNavbar } from "../SiteNavbar";
 import { buildProjectEnquiryHref, emailHref } from "@/lib/enquiryLinks";
+import { solutionDivisions } from "@/data/solutionPortfolio";
 
 const solutions = [
   ["AI agents and automation", "Agents and workflows with human approval steps."],
@@ -134,24 +135,12 @@ export default function WorkWithUsPage() {
                 VEXNOVA LABS is about building systems, exploring intelligence and empowering
                 what&apos;s next.
               </strong>{" "}
-              Our work spans three areas, so one brief can cover the model, the money logic and the
-              software around it.
+              Our work is organized across five divisions, with trading technology and fintech
+              research grouped under Research &amp; Innovation rather than presented as a separate
+              standalone division.
             </p>
-            <div className="mt-11 grid gap-4 sm:grid-cols-3">
-              {[
-                [
-                  "AI and intelligent systems",
-                  "Models, agents, retrieval, evaluation and AI safety.",
-                ],
-                [
-                  "Trading and fintech",
-                  "Market research tools, backtesting, paper trading and risk analytics.",
-                ],
-                [
-                  "Software and systems",
-                  "Applications, APIs, databases, infrastructure and security.",
-                ],
-              ].map(([title, description]) => (
+            <div className="mt-11 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+              {solutionDivisions.map(({ title, description }) => (
                 <article key={title} className="rounded-[14px] bg-[#f4f3f8] p-6">
                   <h2 className="text-[19px] font-bold leading-tight">{title}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed text-[#5d5b6b]">{description}</p>

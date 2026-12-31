@@ -113,8 +113,7 @@ export function About() {
                 >
                   <img
                     src={principle.image}
-                    alt=""
-                    aria-hidden="true"
+                    alt={`${principle.title}: ${principle.description}`}
                     loading="lazy"
                     className="h-20 w-20 shrink-0 rounded-2xl object-cover"
                   />
@@ -193,9 +192,9 @@ export function About() {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Have a challenge, research idea, or technology project worth exploring?
           </p>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#6B5000]">
+          <a href="/work-with-us" className="mt-4 inline-flex text-sm font-semibold uppercase tracking-[0.12em] text-[#6B5000] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6B5000]">
             Start a Conversation with VEXNOVA LABS.
-          </p>
+          </a>
         </section>
       </div>
     </section>
