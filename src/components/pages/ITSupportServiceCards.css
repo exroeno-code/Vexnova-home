@@ -1,0 +1,45 @@
+.it-support-card--one {
+  background: radial-gradient(
+    circle at 22% 14%,
+    oklch(0.522372 0.155613 39.448) 0%,
+    oklch(0.212398 0.057512 37.854) 88%
+  );
+  color: oklch(1 0 0);
+}
+
+.it-support-card--two {
+  background: linear-gradient(
+    160deg,
+    oklch(0.65988 0.187821 41.906) 0%,
+    oklch(0.762763 0.158036 59.244) 100%
+  );
+  color: oklch(0.212398 0.057512 37.854);
+}
+
+.it-support-card--three {
+  background: radial-gradient(
+    circle at 78% 14%,
+    oklch(0.432575 0.117907 39.576) 0%,
+    oklch(0.161694 0.028735 39.084) 88%
+  );
+  color: oklch(1 0 0);
+}
+
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  .it-support-card--three {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .it-support-card--one,
+  .it-support-card--two,
+  .it-support-card--three,
+  .it-support-card--one img,
+  .it-support-card--two img,
+  .it-support-card--three img {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

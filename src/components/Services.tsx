@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Pause, Play, Search, X } from "lucide-react";
 import { mediaUrl } from "@/lib/media";
+import { matchesSearchTokens, normalizeSearchText, searchTokens } from "@/lib/search";
 
 type Offer = {
   id: string;
@@ -14,6 +15,15 @@ type Offer = {
 
 type FeaturedOffer = Offer & {
   visual: "training" | "computer-support" | "hotel" | "website" | "automation";
+};
+
+type HomepageCategory = {
+  title: string;
+  status: string;
+  summary: string;
+  offerId: string;
+  visual: FeaturedOffer["visual"];
+  pagePath: string;
 };
 
 const whatsappBase = "https://wa.me/254798303978?text=";
@@ -267,11 +277,50 @@ function selectFeaturedOffer(id: string, visual: FeaturedOffer["visual"]): Featu
   return { ...offer, visual };
 }
 
-const featuredOffers = [
-  selectFeaturedOffer("digital-skills-training", "training"),
-  selectFeaturedOffer("computer-network-repairs", "computer-support"),
-  selectFeaturedOffer("hotel-management-systems", "hotel"),
+const indexedOffers = offers.map((offer) => ({
+  offer,
+  searchText: normalizeSearchText(
+    [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords].join(" "),
+  ),
+}));
+
+const homepageCategories: HomepageCategory[] = [
+  {
+    title: "AI & Intelligent Systems",
+    status: "",
+    summary: "AI agents, automation and SaaS.",
+    offerId: "digital-skills-training",
+    visual: "training",
+    pagePath: "/solutions",
+  },
+  {
+    title: "Software Engineering",
+    status: "",
+    summary: "Applications, websites, and platforms.",
+    offerId: "business-websites",
+    visual: "hotel",
+    pagePath: "/solutions",
+  },
+  {
+    title: "Cybersecurity & Infrastructure",
+    status: "",
+    summary: "Security and digital infrastructure.",
+    offerId: "it-cloud-cybersecurity",
+    visual: "computer-support",
+    pagePath: "/solutions",
+  },
 ];
+
+const homepageCategoryOffers = homepageCategories.map((category) => {
+  const offer = selectFeaturedOffer(category.offerId, category.visual);
+  return {
+    ...offer,
+    title: category.title,
+    status: category.status,
+    summary: category.summary,
+    pagePath: category.pagePath,
+  };
+});
 
 const productOffers = [
   selectFeaturedOffer("business-websites", "website"),
@@ -378,7 +427,7 @@ function FeaturedVisual({
     { src: string; alt: string }
   > = {
     training: {
-      src: "/images/services/digital-skills-training-featured.jpg",
+      src: "/images/services/computer-support-featured.jpg",
       alt: "Illustrative photo of an instructor guiding adult learners during digital-skills training.",
     },
     "computer-support": {
@@ -386,7 +435,7 @@ function FeaturedVisual({
       alt: "Illustrative photo of a technician setting up a computer network in a small office.",
     },
     hotel: {
-      src: "/images/services/hotel-management-featured.jpg",
+      src: "/images/services/school-management-featured.jpg",
       alt: "Illustrative photo of hotel staff reviewing operations at a reception desk.",
     },
   };
@@ -406,42 +455,60 @@ function FeaturedVisual({
   );
 }
 
-function OfferDetails({ offer }: { offer: Offer }) {
+function OfferDetails({
+  offer,
+  readMoreHref,
+}: {
+  offer: Offer;
+  readMoreHref?: string | undefined;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const detailsId = `offer-details-${offer.id}`;
   const enquiryHref = `${whatsappBase}${encodeURIComponent(`Hello VEXNOVA LABS, I would like to ask about ${offer.title}.`)}`;
 
   return (
     <div className="mt-4">
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={detailsId}
-        onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex min-h-10 items-center gap-2 border-b border-[#D4A017] py-2 text-sm font-semibold text-black transition-colors hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
-      >
-        <span>{isOpen ? "Read less" : "Read more"}</span>
-        <ChevronDown
-          className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
-          aria-hidden="true"
-        />
-      </button>
-      <div id={detailsId} hidden={!isOpen} className="pt-4">
-        <ul className="space-y-2 text-sm leading-relaxed text-black/70">
-          {offer.details.map((detail) => (
-            <li key={detail}>{detail}</li>
-          ))}
-        </ul>
+      {readMoreHref ? (
         <a
-          href={enquiryHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-10 items-center gap-2 border-b border-black/30 py-2 text-sm font-semibold text-black transition-colors hover:border-[#D4A017] hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+          href={readMoreHref}
+          className="inline-flex min-h-10 items-center gap-2 border-b border-[#D4A017] py-2 text-sm font-semibold text-black transition-colors hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
         >
-          <span>{offer.action}</span>
+          <span>Explore more</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
-      </div>
+      ) : (
+        <>
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={detailsId}
+            onClick={() => setIsOpen((open) => !open)}
+            className="inline-flex min-h-10 items-center gap-2 border-b border-[#D4A017] py-2 text-sm font-semibold text-black transition-colors hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+          >
+            <span>{isOpen ? "Read less" : "Read more"}</span>
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
+          <div id={detailsId} hidden={!isOpen} className="pt-4">
+            <ul className="space-y-2 text-sm leading-relaxed text-black/70">
+              {offer.details.map((detail) => (
+                <li key={detail}>{detail}</li>
+              ))}
+            </ul>
+            <a
+              href={enquiryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-10 items-center gap-2 border-b border-black/30 py-2 text-sm font-semibold text-black transition-colors hover:border-[#D4A017] hover:text-[#6B5000] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+            >
+              <span>{offer.action}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -449,32 +516,53 @@ function OfferDetails({ offer }: { offer: Offer }) {
 function FeaturedCard({
   offer,
   previewSrc,
+  displayTitle,
+  readMoreHref,
+  showStatus = true,
+  singleLineSummary = false,
 }: {
   offer: FeaturedOffer;
   previewSrc?: string | undefined;
+  displayTitle?: string;
+  readMoreHref?: string;
+  showStatus?: boolean;
+  singleLineSummary?: boolean;
 }) {
   return (
     <article className="min-w-0">
       <FeaturedVisual offer={offer} previewSrc={previewSrc} />
       {previewSrc ? (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs leading-relaxed text-black/55">Interactive demonstration only — no live orders or connected devices.</p>
-          <a href={previewSrc} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]">
+          <p className="text-xs leading-relaxed text-black/55">
+            Interactive demonstration only — no live orders or connected devices.
+          </p>
+          <a
+            href={previewSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-[#D4A017] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+          >
             Open full demonstration
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       ) : null}
       <div className="pt-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5F4A12]">
-          {offer.status}
-        </p>
-        <h3 className="mt-3 text-xl font-semibold leading-tight tracking-tight text-black sm:text-2xl">
+        {showStatus ? (
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[oklch(0.43_0.14_39)] sm:text-xs">
+            {offer.status}
+          </p>
+        ) : null}
+        <h3 className="mt-3 text-lg font-semibold leading-[1.14] tracking-[-0.035em] text-[oklch(0.18_0_0)] sm:text-xl">
           <span className="sr-only">{offer.title}</span>
-          <span aria-hidden="true">{featuredCardTitles[offer.visual]}</span>
+          <span aria-hidden="true">{displayTitle ?? featuredCardTitles[offer.visual]}</span>
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-black/65 sm:text-base">{offer.summary}</p>
-        <OfferDetails offer={offer} />
+        <p
+          className={`mt-3 text-base font-light leading-relaxed text-[oklch(0.37_0_0)] ${singleLineSummary ? "sm:whitespace-nowrap sm:text-base" : "sm:text-lg"}`}
+        >
+          {offer.summary}
+        </p>
+        <OfferDetails offer={offer} readMoreHref={readMoreHref} />
       </div>
     </article>
   );
@@ -484,13 +572,13 @@ function SearchResult({ offer }: { offer: Offer }) {
   return (
     <article className="grid gap-3 border-t border-black/15 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5F4A12]">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[oklch(0.43_0.14_39)] sm:text-xs">
           {offer.status}
         </p>
-        <h3 className="mt-2 text-lg font-semibold leading-snug text-black sm:text-xl">
+        <h3 className="mt-2 text-lg font-semibold leading-[1.14] tracking-[-0.035em] text-[oklch(0.18_0_0)] sm:text-xl">
           {offer.title}
         </h3>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-black/65 sm:text-base">
+        <p className="mt-2 max-w-3xl text-base font-light leading-relaxed text-[oklch(0.37_0_0)] sm:text-lg">
           {offer.summary}
         </p>
       </div>
@@ -503,7 +591,7 @@ function SearchResult({ offer }: { offer: Offer }) {
 
 function ProductMediaFeature() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const userPaused = useRef(false);
+  const userPaused = useRef(true);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -553,7 +641,7 @@ function ProductMediaFeature() {
           id="product-media-heading"
           className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-5xl"
         >
-          See practical technology in motion
+          A look at how ideas take shape
         </h3>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-black/65 sm:text-base">
           Explore the kind of product experience VEXNOVA LABS can shape around a real business need.
@@ -607,27 +695,25 @@ function ProductMediaFeature() {
 
 export function Services() {
   const [query, setQuery] = useState("");
-  const trimmedQuery = query.trim().toLowerCase();
-  const matchingOffers = trimmedQuery
-    ? offers.filter((offer) =>
-        [offer.title, offer.summary, offer.status, ...offer.details, ...offer.keywords]
-          .join(" ")
-          .toLowerCase()
-          .includes(trimmedQuery),
-      )
+  const trimmedQuery = query.trim();
+  const queryTokens = searchTokens(query);
+  const matchingOffers = queryTokens.length
+    ? indexedOffers
+        .filter(({ searchText }) => matchesSearchTokens(searchText, queryTokens))
+        .map(({ offer }) => offer)
     : [];
 
   return (
     <section
       id="solutions"
-      className="scroll-mt-20 bg-white py-20 text-black sm:py-24 lg:py-28"
+      className="scroll-mt-20 bg-white py-20 font-[Lexend] text-black sm:py-24 lg:py-28"
       aria-labelledby="solutions-heading"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
           <h2
             id="solutions-heading"
-            className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
+            className="text-[clamp(1.25rem,min(4.25vw,4.25vh),2.3rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-[oklch(0.18_0_0)]"
           >
             Build smarter systems with AI, automation, and technology for business growth.
           </h2>
@@ -645,7 +731,7 @@ export function Services() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search systems, solutions or training"
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent py-4 text-base text-black outline-none placeholder:text-black/45"
+                className="min-w-0 flex-1 bg-transparent py-4 text-base text-black outline-none placeholder:text-black/70"
               />
               {query && (
                 <button
@@ -701,8 +787,15 @@ export function Services() {
               Featured offerings
             </h3>
             <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-10">
-              {featuredOffers.map((offer) => (
-                <FeaturedCard key={offer.id} offer={offer} />
+              {homepageCategoryOffers.map((offer) => (
+                <FeaturedCard
+                  key={offer.id}
+                  offer={offer}
+                  displayTitle={offer.title}
+                  readMoreHref={offer.pagePath}
+                  showStatus={false}
+                  singleLineSummary
+                />
               ))}
             </div>
             <section

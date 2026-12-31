@@ -1,322 +1,362 @@
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, type FormEvent } from "react";
+
+import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 
 import { Footer } from "../Footer";
-import { emailHref, whatsappHref } from "@/lib/enquiryLinks";
+import { SiteNavbar } from "../SiteNavbar";
+import { buildProjectEnquiryHref, emailHref } from "@/lib/enquiryLinks";
+import { solutionDivisions } from "@/data/solutionPortfolio";
 
-const collaborationPaths = [
-  {
-    number: "01",
-    title: "Build a digital foundation",
-    description:
-      "Websites, systems, and dependable technology that give your organization a stronger place to start.",
-  },
-  {
-    number: "02",
-    title: "Make operations work harder",
-    description:
-      "Practical automation and AI workflows that remove friction, improve visibility, and free your team to focus.",
-  },
-  {
-    number: "03",
-    title: "Create something distinct",
-    description:
-      "Creative digital experiences that make your message clearer, your offer stronger, and your next step easier.",
-  },
-];
+const solutions = [
+  ["AI agents and automation", "Agents and workflows with human approval steps."],
+  ["Knowledge and RAG systems", "Search and answers grounded in your own documents."],
+  ["Trading technology", "Research, backtesting and paper-trading tools."],
+  ["Risk and data analytics", "Portfolio, risk and reporting dashboards."],
+  ["Web apps and APIs", "Products, portals, integrations and databases."],
+  ["Infrastructure and security", "Deployment, monitoring and security reviews."],
+] as const;
 
-const processSteps: Array<[number: string, title: string, description: string]> = [
-  ["01", "Tell us what is moving", "Share the idea, challenge, or opportunity in front of you."],
-  [
-    "02",
-    "Shape the useful next step",
-    "We clarify the scope, priorities, and the technology that makes sense.",
-  ],
-  [
-    "03",
-    "Move from plan to progress",
-    "You get a focused team and a clear path from first build to handover.",
-  ],
-];
+const exampleBriefs = [
+  ["A support agent grounded in your documents", "AI agents and automation"],
+  ["A backtesting workbench for your strategy research", "Trading technology"],
+  ["A customer web platform with a secure API", "Web apps and APIs"],
+  ["A security and reliability review before launch", "Infrastructure and security"],
+] as const;
+
+const processSteps = [
+  ["Send a brief", "Describe the problem, who it is for and any deadline."],
+  ["Agree the scope", "We settle deliverables, cost and timing in writing before work starts."],
+  ["Build and review", "You see working progress and approve anything before it goes live."],
+] as const;
 
 export default function WorkWithUsPage() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const [selectedSolution, setSelectedSolution] = useState("");
+  const [preparedBrief, setPreparedBrief] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isMenuOpen]);
+  const selectSolution = (solution: string) => {
+    setSelectedSolution(solution);
+    setCopied(false);
+  };
 
-  const reveal = (delay = 0) =>
-    reducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.2 },
-          transition: { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-        };
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    const service = String(form.get("service") ?? "").trim();
+    const brief = String(form.get("brief") ?? "").trim();
+    const text = `Name: ${name}\nEmail: ${email}\nSolution: ${service}\n\n${brief}`;
+
+    setPreparedBrief(text);
+    setCopied(false);
+  };
+
+  const copyBrief = async () => {
+    if (!preparedBrief) return;
+    try {
+      await navigator.clipboard.writeText(preparedBrief);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#f5f3ef] text-[#171411]">
-      <header className="absolute left-0 right-0 top-0 z-50 border-b border-white/15 bg-black/10 text-white backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-          <a
-            href="/"
-            aria-label="Vexnova Labs home"
-            className="font-bagel text-base tracking-wider transition-opacity hover:opacity-75 sm:text-lg"
-          >
-            VEXNOVA LABS
-          </a>
-
-          <nav aria-label="Hire Us navigation" className="hidden items-center gap-8 md:flex">
-            <a href="/" className="text-sm font-medium text-white/90 transition hover:text-white">
-              Home
-            </a>
-            <a
-              href="#conversation"
-              className="text-sm font-medium text-white/90 transition hover:text-white"
+    <div className="min-h-screen bg-white text-[#100d1c]">
+      <header
+        className="relative mx-3 mt-3 flex min-h-[640px] flex-col overflow-hidden rounded-[22px] bg-[#08050f] text-white"
+        aria-labelledby="work-with-us-heading"
+      >
+        <div
+          className="absolute inset-0 bg-[radial-gradient(circle_at_74%_38%,#8d1230_0,transparent_34%),radial-gradient(circle_at_12%_100%,#2b22b8_0,transparent_42%)]"
+          aria-hidden="true"
+        />
+        <SiteNavbar />
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pb-10 pt-28 sm:px-8 lg:px-12">
+          <div>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#b9adff]">
+              Hire VEXNOVA LABS
+            </p>
+            <h1
+              id="work-with-us-heading"
+              className="max-w-[760px] text-[clamp(2.75rem,7vw,5rem)] font-medium leading-[1.1] tracking-[-0.04em]"
             >
-              Contact
-            </a>
-          </nav>
-
-          <button
-            type="button"
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
-          >
-            {isMenuOpen ? (
-              <X size={20} aria-hidden="true" />
-            ) : (
-              <Menu size={20} aria-hidden="true" />
-            )}
-          </button>
-        </div>
-
-        {isMenuOpen ? (
-          <nav
-            aria-label="Mobile navigation"
-            className="border-t border-white/15 bg-[#171411]/95 px-5 py-4 md:hidden"
-          >
-            <div className="mx-auto flex max-w-7xl flex-col gap-1">
-              <a
-                href="/"
-                onClick={() => setIsMenuOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-medium text-white transition hover:bg-white/10"
+              Hire the team building intelligent systems
+            </h1>
+          </div>
+          <div>
+            <p className="mb-5 max-w-[420px] text-base leading-relaxed text-[#ddd9ee] sm:text-lg">
+              AI, fintech and software engineering. Tell us what you need built, from agents and
+              automation to web platforms.
+            </p>
+            <div className="flex max-w-[520px] flex-col gap-2 rounded-[18px] border border-white/25 bg-white/10 p-1.5 sm:flex-row sm:rounded-full">
+              <label className="sr-only" htmlFor="quick-solution">
+                Choose a solution
+              </label>
+              <select
+                id="quick-solution"
+                value={selectedSolution}
+                onChange={(event) => selectSolution(event.target.value)}
+                className="min-w-0 flex-1 bg-transparent px-3 py-3 text-white outline-none sm:px-3"
               >
-                Home
-              </a>
+                <option value="" className="text-[#100d1c]">
+                  Choose a solution
+                </option>
+                {solutions.map(([name]) => (
+                  <option key={name} value={name} className="text-[#100d1c]">
+                    {name}
+                  </option>
+                ))}
+              </select>
               <a
-                href="#conversation"
-                onClick={() => setIsMenuOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-medium text-white transition hover:bg-white/10"
+                href="#enquire"
+                className="inline-flex items-center justify-center rounded-full bg-[#5b45e0] px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9adff]"
               >
-                Contact
+                Start your brief
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-          </nav>
-        ) : null}
+          </div>
+        </div>
+        <div
+          className="pointer-events-none absolute -bottom-9 right-[-10px] text-[clamp(5.5rem,17vw,14.375rem)] font-bold leading-none tracking-[-0.04em] text-white/[0.07]"
+          aria-hidden="true"
+        >
+          HIRE US
+        </div>
       </header>
 
       <main>
-        <section
-          className="relative flex min-h-[min(780px,92vh)] items-end overflow-hidden bg-[#171411] text-white"
-          aria-labelledby="work-with-us-heading"
-        >
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-          >
-            <source src="/videos/work-with-us-background.mp4" type="video/mp4" />
-          </video>
-          <div
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,10,9,0.34)_0%,rgba(11,10,9,0.18)_38%,rgba(11,10,9,0.88)_100%)]"
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 bg-black/10" aria-hidden="true" />
+        <section id="about" className="scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+          <div className="mx-auto max-w-7xl">
+            <p className="ml-auto max-w-[820px] text-[clamp(1.375rem,3vw,2rem)] leading-[1.4] text-[#5d5b6b]">
+              <strong className="font-medium text-[#100d1c]">
+                VEXNOVA LABS is about building systems, exploring intelligence and empowering
+                what&apos;s next.
+              </strong>{" "}
+              Our work is organized across five divisions, with trading technology and fintech
+              research grouped under Research &amp; Innovation rather than presented as a separate
+              standalone division.
+            </p>
+            <div className="mt-11 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+              {solutionDivisions.map(({ title, description }) => (
+                <article key={title} className="rounded-[14px] bg-[#f4f3f8] p-6">
+                  <h2 className="text-[19px] font-bold leading-tight">{title}</h2>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#5d5b6b]">{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
-            <motion.div {...reveal()} className="max-w-4xl">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-white/70">
-                Hire Us
-              </p>
-              <h1
-                id="work-with-us-heading"
-                className="mt-6 max-w-4xl text-5xl font-black leading-[0.96] tracking-[-0.06em] sm:text-7xl lg:text-[6.75rem]"
+        <section id="solutions" className="scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="mb-7 text-[clamp(1.75rem,4vw,2.625rem)] font-medium leading-tight tracking-[-0.03em]">
+              What you can hire us for
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {solutions.map(([name, description]) => {
+                const isSelected = selectedSolution === name;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => selectSolution(name)}
+                    className={`rounded-[14px] p-6 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f7cff] ${isSelected ? "bg-[#100d1c] text-white" : "bg-[#f4f3f8] text-[#100d1c] hover:bg-[#100d1c] hover:text-white"}`}
+                  >
+                    <h3 className="text-[19px] font-bold leading-tight">{name}</h3>
+                    <p
+                      className={`mt-2 text-[15px] leading-relaxed ${isSelected ? "text-[#c9c6da]" : "text-[#5d5b6b]"}`}
+                    >
+                      {description}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="briefs"
+          className="scroll-mt-20 bg-[radial-gradient(circle_at_0_100%,#2b22b8_0,transparent_45%),#08050f] px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12"
+        >
+          <div className="mx-auto max-w-7xl">
+            <h2 className="mb-7 text-center text-[clamp(1.75rem,4vw,2.625rem)] font-medium leading-tight tracking-[-0.03em]">
+              Example briefs you could send
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {exampleBriefs.map(([title, category]) => (
+                <article key={title} className="rounded-[14px] bg-white p-6 text-[#100d1c]">
+                  <h3 className="text-[19px] font-bold leading-tight">{title}</h3>
+                  <p className="mt-2 text-[15px] text-[#5d5b6b]">{category}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-7 text-center">
+              <a
+                href="#enquire"
+                className="inline-flex items-center rounded-full bg-[#5b45e0] px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9adff]"
               >
-                Useful ideas deserve room to move.
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
-                Bring us the problem, the ambition, or the next idea. We turn it into practical
-                technology and real-world progress.
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <a
-                  href="#conversation"
-                  className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#171411] transition hover:-translate-y-0.5 hover:bg-[#f2a28d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Start a conversation{" "}
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </a>
-                <a
-                  href="#ways-to-work"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  See how we can help <ArrowDown size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </motion.div>
-            <p className="mt-16 text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
-              Technology · Creativity · Progress
+                Send your own brief
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </a>
             </p>
           </div>
         </section>
 
+        <section id="process" className="scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="mb-7 text-[clamp(1.75rem,4vw,2.625rem)] font-medium leading-tight tracking-[-0.03em]">
+              How an enquiry works
+            </h2>
+            <ol className="grid gap-4 sm:grid-cols-3">
+              {processSteps.map(([title, description], index) => (
+                <li key={title} className="rounded-[14px] bg-[#f4f3f8] p-6">
+                  <span className="block text-[32px] font-bold leading-none text-[#5b45e0]">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-3 text-[19px] font-bold leading-tight">{title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#5d5b6b]">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section
-          id="ways-to-work"
-          className="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
-          aria-labelledby="ways-heading"
+          id="enquire"
+          className="scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:px-12"
+          aria-labelledby="enquire-heading"
         >
           <div className="mx-auto max-w-7xl">
-            <motion.div
-              {...reveal()}
-              className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"
+            <h2
+              id="enquire-heading"
+              className="mb-7 text-[clamp(1.75rem,4vw,2.625rem)] font-medium leading-tight tracking-[-0.03em]"
             >
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-800">
-                  Ways to work together
-                </p>
-                <h2
-                  id="ways-heading"
-                  className="mt-4 max-w-2xl text-4xl font-black leading-tight tracking-[-0.05em] sm:text-5xl lg:text-6xl"
-                >
-                  From a clear need to a useful outcome.
-                </h2>
-              </div>
-              <p className="max-w-2xl text-lg leading-relaxed text-[#625b53] lg:justify-self-end">
-                We work with organizations, founders, teams, and creative partners who want
-                technology to do more than look impressive. It should make the next step clearer.
-              </p>
-            </motion.div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-3 sm:mt-16">
-              {collaborationPaths.map((path, index) => (
-                <motion.article
-                  {...reveal(index * 0.08)}
-                  key={path.number}
-                  className="group overflow-hidden rounded-[1.75rem] border border-[#171411]/[0.08] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(40,24,13,0.10)]"
-                >
-                  <div className="h-1.5 bg-linear-to-r from-[#a72d26] to-[#f2a28d]" />
-                  <div className="p-7 sm:p-8 lg:p-9">
-                    <span className="font-mono text-sm text-red-800/70">{path.number}</span>
-                    <h3 className="mt-8 text-2xl font-bold leading-snug tracking-[-0.025em]">
-                      {path.title}
-                    </h3>
-                    <p className="mt-4 text-base leading-relaxed text-[#625b53]">
-                      {path.description}
-                    </p>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="bg-[#171411] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28"
-          aria-labelledby="process-heading"
-        >
-          <div className="mx-auto max-w-7xl">
-            <motion.div {...reveal()} className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#f2a28d]">
-                A simple process
-              </p>
-              <h2
-                id="process-heading"
-                className="mt-4 text-4xl font-black leading-tight tracking-[-0.05em] sm:text-5xl lg:text-6xl"
-              >
-                Good collaboration makes progress feel possible.
-              </h2>
-            </motion.div>
-            <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-3 sm:mt-16">
-              {processSteps.map(([number, title, description], index) => (
-                <motion.article {...reveal(index * 0.08)} key={number}>
-                  <span className="font-mono text-sm text-[#f2a28d]">{number}</span>
-                  <h3 className="mt-7 text-2xl font-bold tracking-[-0.025em]">{title}</h3>
-                  <p className="mt-3 max-w-sm text-base leading-relaxed text-white/65">
-                    {description}
-                  </p>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="conversation"
-          className="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
-          aria-labelledby="conversation-heading"
-        >
-          <motion.div
-            {...reveal()}
-            className="mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-[2rem] bg-[#e8ded2] p-8 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-end lg:p-16"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-800">
-                Let&apos;s make progress
-              </p>
-              <h2
-                id="conversation-heading"
-                className="mt-4 max-w-3xl text-4xl font-black leading-tight tracking-[-0.05em] sm:text-5xl lg:text-6xl"
-              >
-                Have a problem worth solving together?
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#625b53] sm:text-lg">
-                Tell us what you are working on. We&apos;ll help clarify the opportunity, the next
-                step, and the technology it needs.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#171411] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171411]"
-              >
-                <MessageCircle size={17} aria-hidden="true" />
-                Message VexNova
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
+              Tell us about your project
+            </h2>
+            <form onSubmit={handleSubmit} className="grid max-w-[760px] gap-4 sm:grid-cols-2">
+              <label className="grid gap-1.5 text-sm font-bold" htmlFor="project-name">
+                Your name
+                <input
+                  id="project-name"
+                  name="name"
+                  autoComplete="name"
+                  required
+                  className="w-full rounded-[10px] border border-[#c9c6d6] bg-white p-3 text-base font-normal outline-none focus:border-[#5b45e0] focus:ring-2 focus:ring-[#8f7cff]/25"
                 />
-              </a>
-              <a
-                href={emailHref}
-                className="inline-flex w-fit items-center gap-3 rounded-full border border-[#171411]/20 px-6 py-3.5 text-sm font-semibold text-[#171411] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171411]"
+              </label>
+              <label className="grid gap-1.5 text-sm font-bold" htmlFor="project-email">
+                Email
+                <input
+                  id="project-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  className="w-full rounded-[10px] border border-[#c9c6d6] bg-white p-3 text-base font-normal outline-none focus:border-[#5b45e0] focus:ring-2 focus:ring-[#8f7cff]/25"
+                />
+              </label>
+              <label
+                className="full grid gap-1.5 text-sm font-bold sm:col-span-2"
+                htmlFor="project-service"
               >
-                <Mail size={17} aria-hidden="true" />
-                Email VexNova
+                Solution
+                <select
+                  id="project-service"
+                  name="service"
+                  value={selectedSolution}
+                  onChange={(event) => selectSolution(event.target.value)}
+                  required
+                  className="w-full rounded-[10px] border border-[#c9c6d6] bg-white p-3 text-base font-normal outline-none focus:border-[#5b45e0] focus:ring-2 focus:ring-[#8f7cff]/25"
+                >
+                  <option value="">Choose a solution</option>
+                  {solutions.map(([name]) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label
+                className="full grid gap-1.5 text-sm font-bold sm:col-span-2"
+                htmlFor="project-brief"
+              >
+                What do you need built?
+                <textarea
+                  id="project-brief"
+                  name="brief"
+                  rows={5}
+                  required
+                  className="w-full resize-y rounded-[10px] border border-[#c9c6d6] bg-white p-3 text-base font-normal outline-none focus:border-[#5b45e0] focus:ring-2 focus:ring-[#8f7cff]/25"
+                />
+              </label>
+              <div className="full sm:col-span-2">
+                <button
+                  type="submit"
+                  className="inline-flex items-center rounded-full bg-[#5b45e0] px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f7cff]"
+                >
+                  Prepare my brief
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </form>
+            {preparedBrief ? (
+              <div
+                className="mt-5 max-w-[760px] rounded-[14px] bg-[#f4f3f8] p-5"
+                role="status"
+                aria-live="polite"
+              >
+                <p className="text-sm text-[#5d5b6b]">
+                  Nothing has been sent yet. Copy your brief below or open an editable email draft.
+                </p>
+                <textarea
+                  aria-label="Your prepared project brief"
+                  readOnly
+                  rows={8}
+                  value={preparedBrief}
+                  className="mt-3 w-full resize-y rounded-[10px] border border-[#c9c6d6] bg-white p-3 text-sm"
+                />
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={copyBrief}
+                    className="inline-flex items-center rounded-full bg-[#100d1c] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#5b45e0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f7cff]"
+                  >
+                    {copied ? (
+                      <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Copy className="mr-2 h-4 w-4" aria-hidden="true" />
+                    )}
+                    {copied ? "Copied" : "Copy brief"}
+                  </button>
+                  <a
+                    href={buildProjectEnquiryHref({
+                      name: preparedBrief.split("\n")[0]?.replace("Name: ", "") ?? "",
+                      email: preparedBrief.split("\n")[1]?.replace("Email: ", "") ?? "",
+                      message: preparedBrief.split("\n\n")[1] ?? "",
+                      topics: selectedSolution ? [selectedSolution] : [],
+                    })}
+                    className="inline-flex items-center rounded-full border border-[#c9c6d6] bg-white px-4 py-2.5 text-sm font-bold text-[#100d1c] transition hover:border-[#5b45e0] hover:text-[#5b45e0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f7cff]"
+                  >
+                    <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Open email draft
+                  </a>
+                </div>
+              </div>
+            ) : null}
+            <p className="mt-5 text-[13px] text-[#5d5b6b]">
+              Trading work covers technology and research. It is not investment advice. You can also
+              email us directly at{" "}
+              <a href={emailHref} className="underline underline-offset-4 hover:text-[#5b45e0]">
+                vexnovaservice@gmail.com
               </a>
-            </div>
-          </motion.div>
+              .
+            </p>
+          </div>
         </section>
       </main>
 
