@@ -286,6 +286,8 @@ export default function AccountPage() {
   const [displayName, setDisplayName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [profileReady, setProfileReady] = useState(false);
+  const [profileLoadError, setProfileLoadError] = useState(false);
+  const [profileRetryCount, setProfileRetryCount] = useState(0);
 
   useEffect(() => {
     const client = getSupabase();
