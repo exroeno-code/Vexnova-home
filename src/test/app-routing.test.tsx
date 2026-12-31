@@ -26,6 +26,11 @@ describe("App routing", () => {
   it.each(publicRoutes)("matches the public route %s", (path) =>
     expect(match(path)).not.toBe(rootRouteId),
   );
+  it("redirects the legacy Terms URL to the combined legal page", () => {
+    const termsRoute = readFileSync(resolve(process.cwd(), "src/routes/terms.tsx"), "utf8");
+    expect(termsRoute).toContain('redirect({ to: "/privacy" })');
+    expect(termsRoute).not.toContain("TermsOfService");
+  });
   it("matches the account route", () => expect(match("/account")).toBe("/account"));
 
   it("keeps every homepage navigation anchor connected to a rendered section", () => {

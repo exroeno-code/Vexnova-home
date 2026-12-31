@@ -16,6 +16,7 @@ function fakeClient(session: FakeSession, savedName: string | null = null) {
       signInWithOAuth: vi.fn().mockResolvedValue({ error: null }),
       signInWithOtp: vi.fn().mockResolvedValue({ error: null }),
       signOut: vi.fn().mockResolvedValue({ error: null }),
+      updateUser: vi.fn().mockResolvedValue({ data: { user: session?.user ?? null }, error: null }),
     },
     from: vi.fn().mockReturnValue({
       select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: savedName === null ? null : { display_name: savedName }, error: null }) }) }),
@@ -92,6 +93,20 @@ describe("AccountPage", () => {
     fireEvent.click(await screen.findByRole("button", { name: /continue with google/i }));
     await waitFor(() => expect(client.auth.signInWithOAuth).toHaveBeenCalledWith(expect.objectContaining({ provider: "google" })));
   });
+  it("opens a real signup mode and requests account creation", async () => {
+    const { client } = fakeClient(null);
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    fireEvent.click(await screen.findByRole("link", { name: "Sign up here" }));
+    expect(await screen.findByRole("heading", { name: "Create your account" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Create account" })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "new@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+    await waitFor(() => expect(client.auth.signInWithOtp).toHaveBeenCalledWith(expect.objectContaining({
+      email: "new@example.com",
+      options: expect.objectContaining({ shouldCreateUser: true }),
+    })));
+  });
   it("validates email and sends a magic link", async () => {
     const { client } = fakeClient(null);
     getSupabase.mockReturnValue(client);
@@ -127,10 +142,24 @@ describe("AccountPage", () => {
     fireEvent.change(name, { target: { value: "  Jane   Wanjiku " } });
     fireEvent.click(screen.getByRole("button", { name: /save profile/i }));
     await waitFor(() => expect(upsert).toHaveBeenCalledWith({ user_id: "user-1", display_name: "Jane Wanjiku" }, { onConflict: "user_id" }));
+    expect(client.auth.updateUser).toHaveBeenCalledWith({ data: { display_name: "Jane Wanjiku" } });
     expect(await screen.findByText("Profile saved.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
     await waitFor(() => expect(client.auth.signOut).toHaveBeenCalled());
   });
+  it("rejects avatar files larger than 2 MB before upload", async () => {
+    const session: FakeSession = { user: { id: "user-avatar", email: "avatar@example.com", user_metadata: {} } };
+    const { client } = fakeClient(session, "Avatar User");
+    getSupabase.mockReturnValue(client);
+    render(<AccountPage />);
+    await screen.findByLabelText("Display name");
+    const input = screen.getByLabelText("Choose an avatar") as HTMLInputElement;
+    const oversizedFile = new File([new Uint8Array(2 * 1024 * 1024 + 1)], "large-avatar.png", { type: "image/png" });
+    fireEvent.change(input, { target: { files: [oversizedFile] } });
+    expect(await screen.findByRole("alert")).toHaveTextContent("smaller than 2 MB");
+    expect(client.auth.updateUser).not.toHaveBeenCalled();
+  });
+
   it("uses provider metadata when no profile row exists", async () => {
     const session: FakeSession = { user: { id: "user-2", email: "a@b.co", user_metadata: { full_name: "Amina Otieno" } } };
     const { client } = fakeClient(session, null);
