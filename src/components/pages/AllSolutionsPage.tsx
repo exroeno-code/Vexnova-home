@@ -2,93 +2,13 @@ import { ArrowLeft, ArrowUpRight, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { matchesSearchTokens, normalizeSearchText, searchTokens } from "@/lib/search";
 import { Footer } from "../Footer";
-
-type SolutionDivision = {
-  title: string;
-  description?: string;
-  solutions: string[];
-  products: string[];
-  keywords: string;
-};
+import { solutionDivisions as divisions, type SolutionDivision } from "@/data/solutionPortfolio";
 
 type WheelCard = {
   num: string;
   label: string;
   image: string;
 };
-
-const divisions: SolutionDivision[] = [
-  {
-    title: "Software Engineering & Development",
-    solutions: [
-      "Custom website design and development",
-      "E-commerce platforms and online stores",
-      "Full-stack web applications and customer portals",
-      "REST & GraphQL API architecture and integrations",
-    ],
-    products: [
-      "VEX Commerce — E-commerce management platform",
-      "VEX Studio — Modular business site starter kits",
-      "VEX Sync — Unified inventory and order API hub",
-    ],
-    keywords: "software engineering development custom website web apps ecommerce online stores vex commerce client portal mobile api",
-  },
-  {
-    title: "Intelligent Automation & AI",
-    solutions: [
-      "AI workflow automation and multi-step orchestration",
-      "Private RAG knowledge bases and internal copilots",
-      "WhatsApp, email, and support desk automation",
-      "Team AI literacy and applied prompt engineering training",
-    ],
-    products: [
-      "VEX Intelligence — Local-first company RAG assistant",
-      "VEX Flow — Ready-to-run business automation templates",
-      "VEX Desk — Automated client intake and triage engine",
-    ],
-    keywords: "intelligent automation ai workflows agents rag knowledge base whatsapp crm chatbots document processing training",
-  },
-  {
-    title: "Cybersecurity & Digital Protection",
-    solutions: [
-      "Web application and infrastructure security assessments",
-      "Network hardening, firewalling, and endpoint protection",
-      "Automated backup, disaster recovery, and uptime monitoring",
-      "Identity, access control, and security hygiene audits",
-    ],
-    products: [
-      "VEX Shield — Continuous website and SSL health monitor",
-      "VEX Vault — Encrypted backup and recovery checklists",
-    ],
-    keywords: "cybersecurity digital protection audits network hardening endpoint security backup recovery compliance zero trust",
-  },
-  {
-    title: "Research & Innovation",
-    solutions: [
-      "Small language model (SLM) experimentation and quantization",
-      "Rapid technical prototyping and feasibility sprints",
-      "Applied benchmarks for edge and low-bandwidth deployments",
-    ],
-    products: [
-      "VXLM Tiny — Ultra-compact byte-level experimental LM",
-      "VEX Lab Notes — Open engineering benchmarks and guides",
-    ],
-    keywords: "research innovation vxlm tiny language models edge ai benchmarks prototyping experiments",
-  },
-  {
-    title: "Digital Transformation & Advisory",
-    solutions: [
-      "Technology roadmaps and systems consolidation audits",
-      "Cloud migration, hosting optimization, and speed tuning",
-      "Ongoing IT support, maintenance, and staff onboarding",
-    ],
-    products: [
-      "VEX Care — Monthly IT support and performance retainers",
-      "VEX Pulse — Executive operations and KPI dashboard kit",
-    ],
-    keywords: "digital transformation advisory it support cloud migration operations strategy training analytics",
-  },
-];
 
 const wheelCardData: [string, string, string][] = [
   ["01", "Web Engineering", "systems"],
@@ -331,11 +251,12 @@ export default function AllSolutionsPage() {
 
             <div className="mt-8 space-y-12 sm:mt-12 sm:space-y-16">
               {filteredDivisions.map((division, divisionIndex) => (
-                <section key={division.title} aria-labelledby={`division-heading-${divisionIndex}`} className="border-t border-[oklch(0.289_0_0/0.14)] pt-8 sm:pt-10">
+                <section key={division.title} id={division.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} aria-labelledby={`division-heading-${divisionIndex}`} className="border-t border-[oklch(0.289_0_0/0.14)] pt-8 sm:pt-10">
                   <div className="grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-12">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[oklch(0.43_0.14_39)]">{String(divisionIndex + 1).padStart(2, "0")}</p>
                       <h2 id={`division-heading-${divisionIndex}`} className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.035em] text-[oklch(0.18_0_0)] sm:text-3xl">{division.title}</h2>
+                      <p className="mt-4 max-w-xl text-sm leading-relaxed text-[oklch(0.37_0_0)]">{division.description}</p>
                     </div>
                     <div className="grid gap-8 sm:grid-cols-2">
                       {division.solutions.length > 0 ? <SolutionList heading="Solutions we offer" values={division.solutions} solid /> : null}

@@ -427,7 +427,7 @@ function FeaturedVisual({
     { src: string; alt: string }
   > = {
     training: {
-      src: "/images/services/digital-skills-training-featured.jpg",
+      src: "/images/services/computer-support-featured.jpg",
       alt: "Illustrative photo of an instructor guiding adult learners during digital-skills training.",
     },
     "computer-support": {
@@ -435,7 +435,7 @@ function FeaturedVisual({
       alt: "Illustrative photo of a technician setting up a computer network in a small office.",
     },
     hotel: {
-      src: "/images/services/hotel-management-featured.jpg",
+      src: "/images/services/school-management-featured.jpg",
       alt: "Illustrative photo of hotel staff reviewing operations at a reception desk.",
     },
   };
@@ -641,7 +641,7 @@ function ProductMediaFeature() {
           id="product-media-heading"
           className="text-3xl font-semibold leading-[1.04] tracking-tight text-black sm:text-4xl lg:text-5xl"
         >
-          See practical technology in motion
+          A look at how ideas take shape
         </h3>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-black/65 sm:text-base">
           Explore the kind of product experience VEXNOVA LABS can shape around a real business need.
@@ -731,7 +731,7 @@ export function Services() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search systems, solutions or training"
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent py-4 text-base text-black outline-none placeholder:text-black/45"
+                className="min-w-0 flex-1 bg-transparent py-4 text-base text-black outline-none placeholder:text-black/70"
               />
               {query && (
                 <button
