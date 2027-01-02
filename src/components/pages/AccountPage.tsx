@@ -34,7 +34,7 @@ declare global {
 
 type View = "loading" | "unavailable" | "error" | "signed-out" | "signed-in";
 type Notice = { tone: "ok" | "error"; text: string } | null;
-type AccountUser = { id: string; email: string; suggestedName: string; avatarUrl?: string };
+type AccountUser = { id: string; email: string; suggestedName: string; avatarUrl?: string | undefined };
 
 const COOLDOWN_SECONDS = 60;
 const SESSION_CHECK_TIMEOUT_MS = 8_000;
@@ -314,7 +314,7 @@ export default function AccountPage() {
         id: session.user.id,
         email: session.user.email ?? "",
         suggestedName: suggestDisplayName(session.user.user_metadata),
-        avatarUrl: typeof session.user.user_metadata?.avatar_url === "string" ? session.user.user_metadata.avatar_url : undefined,
+        avatarUrl: typeof session.user.user_metadata?.["avatar_url"] === "string" ? session.user.user_metadata["avatar_url"] : undefined,
       });
       setView("signed-in");
     };

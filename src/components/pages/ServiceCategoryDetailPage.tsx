@@ -11,6 +11,9 @@ const categoryIndexes: Record<ServiceCategory, number> = {
 
 export function ServiceCategoryDetailPage({ category }: { category: ServiceCategory }) {
   const content = solutionDivisions[categoryIndexes[category]];
+  if (!content) {
+    return null;
+  }
   const whatsappHref = `https://wa.me/254798303978?text=${encodeURIComponent(
     `Hello VEXNOVA LABS, I would like to discuss ${content.title}.`,
   )}`;
